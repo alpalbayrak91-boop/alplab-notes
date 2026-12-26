@@ -1,0 +1,47 @@
+name: Verify Planar Vizing Delta=6 Certificates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "planar-vizing6-opp565-obstruction/**"
+      - "planar-vizing6-c-reducibility/**"
+      - ".github/workflows/verify-planar-vizing6.yml"
+  pull_request:
+    paths:
+      - "planar-vizing6-opp565-obstruction/**"
+      - "planar-vizing6-c-reducibility/**"
+      - ".github/workflows/verify-planar-vizing6.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-opp565-and-lean4:
+    name: C++17 + Python SAT + Pure-Init Lean 4.37.1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify frozen SHA-256 manifests (opp 5-6-5 v2 and primary C-reducibility)
+        run: |
+          python3 -c "import hashlib, pathlib; d = hashlib.sha256(pathlib.Path('planar-vizing6-opp565-obstruction/zenodo/SHA256SUMS.txt').read_bytes()).hexdigest(); assert d == 'ce15f9010a0a9a59271036104a9e577e6e16b921d0a670549ea73403e97c2e17', d"
+          cd planar-vizing6-opp565-obstruction/zenodo && sha256sum -c SHA256SUMS.txt
+          cd ../../planar-vizing6-c-reducibility/zenodo && sha256sum -c SHA256SUMS.txt
+
+      - name: Install Python verification dependencies
+        run: python3 -m pip install --upgrade pip networkx python-sat
+
+      - name: Run C++17 reducer/cap-maximal (475,217 graphs) and Python -O SAT/duality verifiers
+        working-directory: planar-vizing6-opp565-obstruction/zenodo
+        run: bash run_all.sh --quick
+
+      - name: Install Lean 4 (v4.37.1) and verify Pure-Init parity invariants
+        working-directory: planar-vizing6-opp565-obstruction
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          ~/.elan/bin/lean --version
+          ~/.elan/bin/lean Vizing6Opp565Invariants.lean

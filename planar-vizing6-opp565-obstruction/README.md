@@ -1,5 +1,8 @@
 # C-Irreducibility Obstruction for Opposite 5-6-5 and Class-1 Decompositions of C96* and C110*
 
+[![Verify Planar Vizing Delta=6 Certificates](https://github.com/alpalbayrak91-boop/alplab-notes/actions/workflows/verify-planar-vizing6.yml/badge.svg)](https://github.com/alpalbayrak91-boop/alplab-notes/actions/workflows/verify-planar-vizing6.yml)
+
+- **Tagged Release:** [`vizing6-opp565-v2.0.0`](https://github.com/alpalbayrak91-boop/alplab-notes/releases/tag/vizing6-opp565-v2.0.0)
 - **Related Primary Record:** Supplement to [`10.5281/zenodo.25625141`](https://doi.org/10.5281/zenodo.25625141) (*Parity-Preserving C-Reducibility for Planar Vizing's Conjecture (Delta = 6)*, v1.0.0; sibling archive [`../planar-vizing6-c-reducibility/`](../planar-vizing6-c-reducibility/))
 - **Frozen Verification Archive (byte-for-byte, 9 files):** [`./zenodo/`](zenodo/) (`SHA256SUMS.txt` SHA-256: `ce15f9010a0a9a59271036104a9e577e6e16b921d0a670549ea73403e97c2e17`)
 - **Companion Pure-Init Lean 4 Invariants Proof:** [`./Vizing6Opp565Invariants.lean`](Vizing6Opp565Invariants.lean)

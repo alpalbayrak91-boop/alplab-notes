@@ -2,6 +2,7 @@
 
 - **Former/Source Zenodo Record:** `10.5281/zenodo.25625141` (v1.0.0, 2026-12-25)
 - **Original Files (byte-for-byte):** [`./zenodo/`](zenodo/)
+- **Companion Follow-Up Archive (Opposite 5-6-5 C-Irreducibility, C96*/C110*, Pure-Init Lean 4):** [`../planar-vizing6-opp565-obstruction/`](../planar-vizing6-opp565-obstruction/)
 - **License:** Prose and metadata under CC-BY-4.0; C++17, Python, and shell scripts under MIT (see root [`LICENSE`](../LICENSE)).
 
 ## What is shown
@@ -12,7 +13,7 @@ Self-contained C++17 certificate exporters and independent zero-shared-code Pyth
 - File checksums verified 16/16 against Zenodo MD5s and `zenodo/SHA256SUMS.txt`.
 
 ## What was not verified
-- **Does not solve Planar Vizing's Conjecture (`Delta = 6`):** These are local reducibility exclusions only; no global discharging proof is achieved, and obstructions in opposite `5-6-5` triangle clusters remain unresolved.
+- **Does not solve Planar Vizing's Conjecture (`Delta = 6`):** These are local reducibility exclusions only; no global discharging proof is achieved; in the companion archive [`../planar-vizing6-opp565-obstruction/`](../planar-vizing6-opp565-obstruction/), the opposite `5-6-5` cluster is subsequently proved 1-step C-irreducible across all simple disk-planar reducers with `|V'| < 11` (`475,217` cap-maximal graphs across all 65 boundary partitions).
 - No Lean 4 / Coq formalization of the planar embedding or Kempe-chain parity arguments is included.
 - No external journal peer review or typeset LaTeX/PDF manuscript is included.
 
