@@ -1,0 +1,49 @@
+# Delay-Induced Variance Crossover in Delayed Kalman–Bucy Control vs. Topology-Dependent Over-Filtering Hopf Cutoffs in 2D Sequestration Oscillators
+
+**Version:** 1.0.0 | **Date:** 2026-12-25 | **License:** MIT | **Language:** English
+
+## Summary
+
+Two linear feedback families — delayed scalar Kalman–Bucy / LQG control with measurement-effort trade-off and rank-1 sequestration-coupled Markovian biochemical oscillators (1D $M=24$ ring and 2D $M=196$ chiral lattice) — share the same scalar rank-1 Nyquist characteristic form $L(s) + 1 = 0$. Despite this structural similarity, their delay and low-pass filtering transitions are mathematically distinct:
+
+1. **Delayed Kalman–Bucy / LQG variance crossover is not a Hopf bifurcation.** In the baseline regime ($k=3, \mathrm{El}=0.5, \alpha=b=\sigma_w=\sigma_v=1$), the 2D delayed characteristic equation is unconditionally stable ($\tau_{\mathrm{Hopf,2D}} = +\infty$) for all $m \le m_{\mathrm{crit}} = 5.856406$, and even the high-gain limit satisfies $\tau_{\mathrm{Hopf},\infty} = 0.675511$. The performance crossover $V_{\mathrm{exact}}(m, \tau_{\mathrm{perf}}(m)) = V_0$ occurs inside the strictly stable regime.
+2. **Dimensionless reduction and exact 1D ($\kappa \to +\infty$) Küchler–Mensch theorem (PROVED).** All six physical parameters reduce to $(\kappa = bk/\alpha, \mathrm{El})$. The small-$m$ crossover limit is
+   $$\alpha\tau_0(\kappa, \mathrm{El}) = \lim_{\tilde{m} \to 0^+} \alpha\tau_{\mathrm{perf}}(\tilde{m}) = \ln\!\left(\frac{2\kappa(1+\kappa)}{\mathrm{El}^2(1+\kappa)(2+\kappa) + \kappa^2}\right)$$
+   ($\ln(12/7) = 0.53899650$ at $\kappa=3, \mathrm{El}=0.5$). We prove algebraically:
+   - **Zero-delay usefulness equivalence (all $\kappa > 0, \mathrm{El} \ge 0$):** $\exists\,\tilde{m}>0: V(\tilde{m},0) < V_0 \iff \mathrm{El}^2 < \frac{\kappa}{1+\kappa} \iff \tau_0(\kappa, \mathrm{El}) > 0$.
+   - **Local supremum on the useful branch ($\kappa > 0, \mathrm{El} \ge 0, \mathrm{El}^2 < \frac{\kappa}{1+\kappa}$):** Defining the dimensionless effort ratio $u_{\mathrm{El}} \equiv \mathrm{El}^2 / \bigl(\frac{\kappa}{1+\kappa} - \mathrm{El}^2\bigr) \ge 0$ on the useful branch $\mathrm{El}^2 < \frac{\kappa}{1+\kappa}$, the $\tilde{m} \to 0^+$ asymptotic quadratic Taylor coefficient $V_2(\kappa, \mathrm{El}, \alpha\tau_0) \equiv \lim_{\tilde{m} \to 0^+} \tilde{m}^{-2}\bigl(V(\tilde{m}, \tau_0)/V_0 - 1\bigr)$ satisfies the strict rational bound
+     $$V_2(\kappa, \mathrm{El}, \alpha\tau_0) > V_{2,\mathrm{lower}}(\kappa, u_{\mathrm{El}}) \equiv \frac{\kappa\bigl[\kappa^3(1+4u_{\mathrm{El}}) + 4\kappa^2(1+5u_{\mathrm{El}}+u_{\mathrm{El}}^2) + 12\kappa u_{\mathrm{El}}(2+u_{\mathrm{El}}) + 16u_{\mathrm{El}}(1+u_{\mathrm{El}})\bigr]}{8(1+\kappa)^4(2+\kappa)^2(1+u_{\mathrm{El}})^2} > 0,$$
+     so $\tau_{\mathrm{perf}}(\tilde{m})$ approaches $\tau_0 > 0$ strictly from below as $\tilde{m} \to 0^+$. At the critical boundary $\mathrm{El}^2 = \frac{\kappa}{1+\kappa}$ ($\tau_0 = 0$, $u_{\mathrm{El}} \to +\infty$), the linear term still vanishes and $V_2\bigl(\kappa, \sqrt{\frac{\kappa}{1+\kappa}}, 0\bigr) = \frac{\kappa}{2(1+\kappa)^2} > \lim_{u_{\mathrm{El}}\to+\infty} V_{2,\mathrm{lower}} = \frac{\kappa(\kappa^2+3\kappa+4)}{2(1+\kappa)^4(2+\kappa)^2} > 0$; above threshold ($\mathrm{El}^2 > \frac{\kappa}{1+\kappa}$, $\tau_0 < 0$), zero-delay dominance $V(\tilde{m}, 0) > V_0$ already holds at first order $V_1(\kappa, \mathrm{El}, 0) = \frac{\mathrm{El}^2(1+\kappa)-\kappa}{2(1+\kappa)} > 0$, so no positive crossover $\tau_{\mathrm{perf}}(\tilde{m}) > 0$ exists (and the quadratic Taylor coefficient $V_2(\kappa, \mathrm{El}, 0) = \frac{\kappa(1-\mathrm{El}^2)}{2(1+\kappa)}$ is neither dominant nor bounded below by $V_{2,\mathrm{lower}}$, changing sign at $\mathrm{El}=1$). Note that $V_{2,\mathrm{lower}}(\kappa, u_{\mathrm{El}})$ is an $\tilde{m} \to 0^+$ asymptotic quadratic-coefficient lower bound rather than a global finite-$\tilde{m}$ bound on $\tilde{m}^{-2}\bigl(V(\tilde{m}, \tau_0)/V_0 - 1\bigr)$ when $\tilde{m} \gg \kappa$ (where negative $O(\tilde{m}^3)$ terms can pull the finite-$\tilde{m}$ quotient slightly below $V_{2,\mathrm{lower}}$ while $V(\tilde{m}, \tau_0) > V_0$ remains strictly positive).
+   - **Complete 1D ($\kappa \to +\infty$) global bound (all stable $K > 0$, $\mathrm{El} \in [0, 1)$):** Using the exact Küchler–Mensch stationary variance factor $I(K, \tau)$ and reference $I_1(K, \tau) = \frac{1+K\sinh\tau}{1+K\cosh\tau}$, we prove $I(K, \tau) > I_1(K, \tau)$ for all $K \in (0, 1]$ across all $\tau > 0$ (hyperbolic decomposition $\Delta_{\mathrm{hyp}} = K(A_{\mathrm{hyp}} + K B_{\mathrm{hyp}}) > 0$ with $r = \sqrt{1-K^2}$, and $N''(\tau) = (1+\tau)\cosh\tau > 0$ at $K=1$) and for all stable $K > 1$ (with $\omega_K = \sqrt{K^2-1}$ and $\vartheta = \omega_K\tau \in (0, \pi - \arccos(1/K))$: direct factor dominance for $\vartheta \ge \pi/2$, and $\Delta = K(A + KB) > 0$ via $\tan(\omega_K\tau)/\omega_K > \tau > \tanh\tau$ and $c_1(\vartheta) = \vartheta\sin\vartheta - (1-\cos\vartheta) = 2\sin\phi\cos\phi\,(2\phi - \tan\phi) > 0$ with $\vartheta = 2\phi$, $\phi \in (0, \pi/4)$, for $\vartheta \in (0, \pi/2)$). Combined with the positive rational factorization of $\frac{K(K+1)}{\tilde{m}}I_1(K, \tau_0) - 1 > 0$ for all $K > 0$ and $\mathrm{El} \in [0, 1)$, this proves $V_{\mathrm{1D}}(\tilde{m}, \tau_0) > V_0$ on the entire stable 1D branch.
+   - **Small-$\kappa$ asymptotics and open finite-$(\kappa, \tilde{m})$ conjecture (explicit boundary):** At $\mathrm{El} = 0$ and arbitrary fixed $\tilde{m} > 0$ ($K = \sqrt{1+2\tilde{m}} - 1 > 0$), as $\kappa \to 0^+$ the $O(\kappa)$ and $O(\kappa^2)$ terms vanish identically and $\bigl(V(\tilde{m}, \tau_0(\kappa, 0)) - V_0\bigr)/V_0 = \frac{K^2(K+3)}{2(K+2)^3}\,\kappa^3 - \frac{K^2}{4(K+2)^2}\,\kappa^4\ln(1/\kappa) + O(\kappa^4) > 0$. For general finite $\kappa > 0$ and arbitrary finite $\tilde{m} > 0$, global $V(\tilde{m}, \tau_0) \ge V_0$ in the stable region is evaluated via an exact quadrature-free 2D Küchler–Mensch boundary-value solver (eliminating quadrature truncation and promoting near-degenerate modes $\kappa + K < 0.1$, small-excess points $|V/V_0 - 1| < 10^{-7}$, and near-boundary small-delay points $\tau_0 < 10^{-7}$ to 84-digit exact IEEE-754 decimal arithmetic, including exact decimal $\tau_0(\kappa, \mathrm{El})$ evaluation; 0 counterexamples across global sweeps) and remains a **sweep-supported conjecture**.
+3. **Topology-dependent over-filtering Hopf cutoff in 2D $M=196$ chiral sequestration lattices.** Adding a first-order low-pass filter $H(s) = (1 + s\tau_f)^{-1}$ to the 2D $M=196$ (`7x7x4`) sequestration lattice produces a U-shaped critical coherence curve $R_1^*(\tau_f)$ and a finite over-filtering Hopf cutoff $\tau_{f,\mathrm{cutoff}}(\rho)$ verified via the exact `197x197` augmented Jacobian (`|maxRe| < 2e-10` at all base and cutoff Hopf points, and `|maxRe| < 1e-9` across all points including the $\rho=2.0$ filter U-minimum `opt_maxRe_197 = -6.2447e-10`; `sat = False`):
+
+| $\rho$ | $R_{1,\max}^{\mathrm{2D}}$ (% of $\cot\frac{\pi}{28}=8.875245$) | Base $R_1^*$ / $T_{0,\mathrm{single}}$ | $\tau_{f,\mathrm{opt}}/T_0$ ($\Delta R_1^*$) | $\tau_{f,\mathrm{cutoff}}$ ($\tau_{f,\mathrm{cutoff}}/T_0$) |
+|---:|---:|---:|---:|---:|
+| 2.0 | `3.345695` (37.70%) | `1.986675` / `378.45` | `0.0301` (-2.325%) | `142.934` (`0.3777`) |
+| 3.0 | `5.392282` (60.76%) | `1.961756` / `967.25` | `0.0190` (-0.950%) | `605.694` (`0.6262`) |
+| 4.0 | `7.146801` (80.53%) | `1.952802` / `2557.93` | `0.0151` (-0.606%) | `2027.978` (`0.7928`) |
+| 5.0 | `8.146410` (91.79%) | `1.949707` / `6877.12` | `0.0138` (-0.503%) | `6007.189` (`0.8735`) |
+
+As $\rho$ suppresses bulk leakage ($e^{-\rho}$), the 2D coherence ceiling approaches the 28-step outer chiral ring limit $\cot(\pi/28) = 8.875245$ and $\tau_{f,\mathrm{cutoff}}/T_0$ shifts monotonically from `0.378` toward the 1D $M=24$ ring cutoff (`1.092` at benchmark $R_1 = 7.55$; `1.101` as $R_1 \to \cot(\pi/24)$).
+
+4. **Finite-$N$ stochastic period-variance scaling up to $N = 2 \times 10^4$.** Exact-exit Binomial tau-leaping across all 728 directed reactions on the 2D $M=196$ lattice with long burn-in (`4000` at $\rho=2$, `10000` at $\rho=3$) and three consecutive sub-windows (`W1/W2/W3`, all saturated with `W3/W2` in `[0.966, 1.003]`) confirms canonical $N^{-1/2}$ ($\gamma \approx 0.50$) scaling across $N \in \{5000, 10000, 20000\}$:
+   - Near-threshold ($\rho=2, \mu=3.0, \tau_f=0$, 10 seeds, ~40.7 cyc/seed): $\gamma = 0.5187\ [0.4486, 0.5889]$.
+   - Near-cutoff filter ($\rho=2, \mu=4.5, \tau_f=80$, 8 seeds, 36.0 cyc/seed): $\gamma = 0.4700\ [0.3889, 0.5524]$ (6-point combined `0.5131 [0.4966, 0.5320]`); apparent sub-diffusive slopes at shorter horizons are transient-decay artifacts.
+   - Higher-$\rho$ filtered ($\rho=3, \mu=4.5, \tau_f=200$, 8 seeds, ~28.6 cyc/seed): $\gamma = 0.5016\ [0.4088, 0.5942]$ (`dt=0.15` vs `0.05` period bias `+1.05%`, `dt=0.075` vs `0.05` `+0.20%` and `CV_T` `+0.04%`).
+
+## Quickstart Verification
+
+Requirements: Python 3.10+, `numpy`, `scipy`, `sympy`.
+
+```bash
+python3 verify_delay_hopf_bridge.py
+python3 -O verify_delay_hopf_bridge.py
+```
+
+Expected output ends with `ALL_CHECKS_PASS` (~20–30 s on CPU; all runtime checks remain active under `python3 -O`).
+
+## Scope & Limitations
+
+- Global finite-$(\kappa, \tilde{m})$ non-crossing for the 2D delayed Kalman–Bucy system remains a sweep-supported conjecture (proved globally for $\kappa \to +\infty$, locally as $\tilde{m} \to 0^+$ on the useful/boundary regime $\mathrm{El}^2 \le \frac{\kappa}{1+\kappa}$ for all $\kappa > 0$, and asymptotically as $\kappa \to 0^+$ at $\mathrm{El} = 0$ for all $\tilde{m} > 0$).
+- Stochastic high-$N$ runs are only summarized in this note and are not reproduced by `verify_delay_hopf_bridge.py`, which reproduces all deterministic, symbolic (SymPy), closed-form 2D Küchler–Mensch / Parseval, Nyquist, RK4, and `197x197` Jacobian checks.

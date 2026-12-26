@@ -18,6 +18,8 @@ Technical notes, formal verification artifacts, experimental protocols, datasets
 | [AI-Assisted Integer Sequence Candidates & Salted Commitments (v1.0.0)](oeis-candidates-commitments/) | Open archive of 1,160 AI-assisted integer sequence candidates (plus 111 quarantined entries and 291/1,271 bounded verification logs) and 30 salted SHA-256 priority commitments published in lieu of bulk OEIS submission. | Dataset & hash-commitment archive (22.9% verified; majority unreviewed) |
 | [risky-choice-compact-formula (v1.0.0)](risky-choice-compact-formula/) | 8-parameter and 12-parameter closed-form behavioral formulas fitted on choices13k (9,831 risky-choice problems, 50 splits) and evaluated zero-shot out-of-distribution on the 2018 CPC18 calibration benchmark. | Software & empirical model snapshot (active repo: alpalbayrak91-boop/risky-choice-compact-formula) |
 
+| [Delay-Induced Variance Crossover vs. Over-Filtering Hopf Cutoffs (v1.0.0)](delay-hopf-bridge/) | Algebraic proof of the 1D Kuchler-Mensch global variance crossover bound in delayed Kalman-Bucy control, dimensionless local-supremum and small-kappa asymptotics, 84-digit exact IEEE-754 decimal 2D boundary-value verification (4,183 random stable points, 0 counterexamples), and 2D M=196 chiral sequestration over-filtering Hopf cutoffs (`197x197` Jacobian). | Technical note & verification archive (Rev. 8; no PDF) |
+
 ## License and Citation
 
 - **Text, documentation, protocols, and AlpLab-authored datasets:** [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/) — attribution required.

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this verification suite or note, please cite it as below."
+title: "Delay-Induced Variance Crossover in Delayed Kalman-Bucy Control vs. Topology-Dependent Over-Filtering Hopf Cutoffs in 2D Sequestration Oscillators"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: MIT
+authors:
+  - family-names: "Albayrak"
+    given-names: "Alp"

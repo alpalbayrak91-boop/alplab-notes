@@ -1,0 +1,23 @@
+{
+  "title": "Delay-Induced Variance Crossover in Delayed Kalman-Bucy Control vs. Topology-Dependent Over-Filtering Hopf Cutoffs in 2D Sequestration Oscillators",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "description": "Algebraic proof of the 1D Kuchler-Mensch global variance crossover bound in delayed Kalman-Bucy control, dimensionless local-supremum and small-kappa asymptotic theorems, and topology-dependent over-filtering Hopf cutoff + canonical N^-1/2 stochastic scaling in 2D M=196 sequestration-coupled chiral oscillators. Global non-crossing for general finite (kappa, m_tilde) remains a sweep-supported conjecture, and the verification script does not reproduce the high-N stochastic runs (which are only summarized in the note).",
+  "creators": [
+    {
+      "name": "Albayrak, Alp"
+    }
+  ],
+  "license": "mit",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "delay differential equations",
+    "Kalman-Bucy filter",
+    "Kuchler-Mensch",
+    "Hopf bifurcation",
+    "sequestration oscillator",
+    "KaiABC",
+    "finite-N scaling"
+  ]
+}

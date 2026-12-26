@@ -1,0 +1,47 @@
+name: Verify Delay-Hopf Bridge (Rev. 8)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "delay-hopf-bridge/**"
+      - ".github/workflows/verify-delay-hopf-bridge.yml"
+  pull_request:
+    paths:
+      - "delay-hopf-bridge/**"
+      - ".github/workflows/verify-delay-hopf-bridge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-delay-hopf-bridge:
+    name: SHA-256 + Python -B / -B -O Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify frozen Rev. 8 SHA-256 manifest
+        working-directory: delay-hopf-bridge/zenodo
+        run: |
+          python3 -B -c "import hashlib, pathlib; d = hashlib.sha256(pathlib.Path('SHA256SUMS.txt').read_bytes()).hexdigest(); assert d == 'deca7cd5d8bb83c89d8e07c227d92783f455e109164420f4a509efe6933d5774', d"
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install Python verification dependencies
+        run: python3 -m pip install --upgrade pip numpy sympy
+
+      - name: Run verify_delay_hopf_bridge.py under -B and -B -O
+        working-directory: delay-hopf-bridge/zenodo
+        run: |
+          python3 -B verify_delay_hopf_bridge.py | tee /tmp/out_b.txt
+          tail -n 1 /tmp/out_b.txt | grep -qx "ALL_CHECKS_PASS"
+          python3 -B -O verify_delay_hopf_bridge.py | tee /tmp/out_bo.txt
+          tail -n 1 /tmp/out_bo.txt | grep -qx "ALL_CHECKS_PASS"
