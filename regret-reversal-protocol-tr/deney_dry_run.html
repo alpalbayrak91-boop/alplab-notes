@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pişmanlık Tersinmesi 2×2 — Yerel Tarayıcı Dry-Run (İnsan Katılımcı Toplamaz)</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1e2430; --muted: #5a6475;
+    --border: #d8dee8; --slate: #3b5978; --ochre: #b57c2a; --warn: #9c2b2b;
+    --accent: #1f5f8b;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 20px; line-height: 1.5; }
+  .banner { background: #fff3cd; border: 1px solid #e0c36c; color: #5c4400; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 13px; }
+  .wrap { max-width: 820px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+  h1, h2, h3 { margin-top: 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .fund-card { border: 2px solid var(--border); border-radius: 8px; padding: 14px; background: #fafbfd; }
+  .fund-card.default { border-color: var(--accent); background: #f0f6fb; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: #fff; margin-bottom: 6px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-size: 14px; cursor: pointer; margin-right: 8px; }
+  .btn.secondary { background: #fff; color: var(--accent); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .vas-box { margin: 16px 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fcfcfd; }
+  .vas-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  input[type="range"] { width: 100%; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+  th { background: #f1f4f8; }
+  .err { color: var(--warn); font-weight: 600; font-size: 13px; }
+  pre.export { background: #11161f; color: #dce6f5; padding: 10px; border-radius: 6px; font-size: 11px; overflow-x: auto; max-height: 180px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <strong>YEREL TEKNİK DRY-RUN (İNSAN KATILIMCI TOPLAMAZ · ÖDEME YAPMAZ · DIŞ SUNUCUYA VERİ GÖNDERMEZ)</strong><br/>
+    Sürüm 1.0.0 (Analiz Şeması v1.4). Bu sayfa yalnızca katılımcı akışını, rastgele atama/dengeleme kurallarını ve <code>participants.csv</code> / <code>trials.csv</code> dışa aktarımını yerel olarak sınamak içindir.
+  </div>
+  <div id="toolbar" style="margin-bottom:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+    <button class="btn secondary" onclick="startInteractive()">Tekil İnteraktif Akış Başlat</button>
+    <button class="btn" onclick="runAndRenderBots()">Sentetik Bot Dry-Run (14 Bot) Çalıştır</button>
+    <span class="muted" id="meta-info"></span>
+  </div>
+  <div id="app"></div>
+  <div id="bot-output" style="display:none; margin-top:18px;">
+    <h3>Sentetik Bot Dry-Run Çıktısı (İnsan Pilotu Değildir)</h3>
+    <p class="muted" id="bot-summary"></p>
+    <button class="btn secondary" onclick="downloadCsv('dry_run_participants.csv', window.__BOT_CSVS__.participants)">participants.csv İndir</button>
+    <button class="btn secondary" onclick="downloadCsv('dry_run_trials.csv', window.__BOT_CSVS__.trials)">trials.csv İndir</button>
+    <h4>participants.csv</h4>
+    <pre class="export" id="csv-participants"></pre>
+    <h4>trials.csv</h4>
+    <pre class="export" id="csv-trials"></pre>
+  </div>
+</div>
+
+<script>
+// === Deterministic Seeded RNG (Mulberry32 + Box-Muller) ===
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function randNormal(rng, mean, sd) {
+  let u1 = 0, u2 = 0;
+  while (u1 === 0) u1 = rng();
+  while (u2 === 0) u2 = rng();
+  const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+  return mean + sd * z;
+}
+function clip(val, lo, hi) { return Math.max(lo, Math.min(hi, val)); }
+function roundN(val, d) { const f = Math.pow(10, d); return Math.round(val * f) / f; }
+
+// === Experiment Configuration (matches Pre-Frozen Protocol v1.0 / v1.4 schema) ===
+const CELLS = {
+  STD_ASYM: { agency_arm: "STANDARD", uncertainty_arm: "ASYMMETRIC", sigma_default: 0.40, sigma_alt: 1.20 },
+  REV_ASYM: { agency_arm: "REVERSED", uncertainty_arm: "ASYMMETRIC", sigma_default: 1.20, sigma_alt: 0.40 },
+  STD_EQ:   { agency_arm: "STANDARD", uncertainty_arm: "EQUAL",      sigma_default: 0.80, sigma_alt: 0.80 },
+  REV_EQ:   { agency_arm: "REVERSED", uncertainty_arm: "EQUAL",      sigma_default: 0.80, sigma_alt: 0.80 }
+};
+
+const PARTICIPANT_HEADERS = [
+  "participant_id","study_wave","condition_cell","agency_arm","uncertainty_arm","exposure_n_arm",
+  "default_fund_label","default_side","comp_check_attempts","comp_check_passed","iri_attention_passed",
+  "started_at_iso","ended_at_iso","duration_sec","baseline_risk_pref",
+  "mc_agency_resp","mc_agency_active","mc_unpred_default","mc_unpred_alt","mc_default_recommend","mc_silver_lining",
+  "excluded_flag","exclusion_reason","total_payout_usd"
+];
+
+const TRIAL_HEADERS = [
+  "participant_id","trial_type","sigma_default","sigma_alt","choice_action","default_timeout_flag","rt_choice_ms",
+  "sigma_chosen","sigma_foregone","draw_chosen_t0p","draw_foregone_t0p",
+  "regret_t0p","rejoice_t0p","resp_t0p","regret_t1","resp_t1",
+  "foregone_draws_t1","chosen_draws_t1","foregone_max_t1","foregone_mean_t1",
+  "regret_delta_direct","recall_foregone_max","regret_t2_7d","delta_r_t1_t0p","delta_resp_t1_t0p"
+];
+
+function csvEscape(v) {
+  if (v === null || v === undefined) return "";
+  const s = String(v);
+  if (s.includes(",") || s.includes('"') || s.includes("\n")) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+function rowsToCsv(headers, rows) {
+  const lines = [headers.join(",")];
+  for (const r of rows) {
+    lines.push(headers.map(h => csvEscape(r[h])).join(","));
+  }
+  return lines.join("\n");
+}
+
+function drawClippedSeries(rng, sigma, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(roundN(clip(randNormal(rng, 0.0, sigma), -4.0, 4.0), 4));
+  return out;
+}
+
+function boltzmannCF(draws, beta) {
+  const m = Math.max(...draws);
+  let num = 0, den = 0;
+  for (const y of draws) {
+    const w = Math.exp(beta * (y - m));
+    num += w * y; den += w;
+  }
+  return num / den;
+}
+
+// === Interactive State Machine (10 Screens) ===
+let ST = null;
+function startInteractive(forcedCell = null, seed = 20261225) {
+  const rng = mulberry32(seed);
+  const cellNames = Object.keys(CELLS);
+  const cell = forcedCell || cellNames[Math.floor(rng() * cellNames.length)];
+  const cfg = CELLS[cell];
+  const defaultFund = rng() < 0.5 ? "SLATE" : "OCHRE";
+  const defaultSide = rng() < 0.5 ? "LEFT" : "RIGHT";
+  const asgLow = rng() < 0.5;
+  ST = {
+    rng,
+    participant_id: "LOCAL_INTERACTIVE_001",
+    study_wave: "LOCAL_DRY_RUN",
+    condition_cell: cell,
+    ...cfg,
+    exposure_n_arm: 12,
+    default_fund_label: defaultFund,
+    default_side: defaultSide,
+    started_at_ms: Date.now(),
+    started_at_iso: new Date().toISOString(),
+    comp_check_attempts: 0,
+    comp_check_passed: false,
+    iri_attention_passed: false,
+    baseline_risk_pref: 5,
+    choice_action: null,
+    rt_choice_ms: 0,
+    t0_shown_ms: 0,
+    draw_chosen_t0p: 0, draw_foregone_t0p: 0,
+    chosen_draws_t1: [], foregone_draws_t1: [],
+    regret_t0p: 50, rejoice_t0p: 50, resp_t0p: 50,
+    regret_t1: 50, resp_t1: 50, regret_delta_direct: 0, recall_foregone_max: 0,
+    asg_sigma_chosen: asgLow ? 0.40 : 1.20,
+    asg_sigma_foregone: asgLow ? 1.20 : 0.40,
+    asg_draw_chosen_t0p: 0, asg_draw_foregone_t0p: 0,
+    asg_chosen_draws_t1: [], asg_foregone_draws_t1: [],
+    asg_regret_t0p: 50, asg_resp_t0p: 15, asg_regret_t1: 50, asg_resp_t1: 15,
+    mc: { resp: 4, active: 4, unpred_def: 4, unpred_alt: 4, rec: 2, silver: 4 },
+    step: 1
+  };
+  document.getElementById("meta-info").textContent = `Hücre: ${cell} | Varsayılan: ${defaultFund} (${defaultSide})`;
+  renderStep();
+}
+
+function fundLabelTr(code) { return code === "SLATE" ? "Arduvaz Fonu" : "Ochre Fonu"; }
+
+function renderStep() {
+  const el = document.getElementById("app");
+  if (!ST) return;
+  const altFund = ST.default_fund_label === "SLATE" ? "OCHRE" : "SLATE";
+  if (ST.step === 1) {
+    el.innerHTML = `
+      <h2>Ekran 1 — Bilgilendirilmiş Onam (Yerel Dry-Run)</h2>
+      <p>Bu çalışma yaklaşık 10–12 dakika sürer; finansal karar alma ve sonuç değerlendirme üzerine olup <strong>hiçbir aldatmaca içermez</strong>. Tüm fon getirileri gerçek rastgele çekimlerle üretilir. Sabit katılım ücreti kayıplardan etkilenmez (bonus tabanı 0.00 USD). Veriler anonimleştirilir ve istediğiniz anda çekilebilirsiniz.</p>
+      <p class="muted"><em>Not: Bu yerel dry-run ekranında gerçek veri kaydı veya ödeme yapılmaz.</em></p>
+      <button class="btn" onclick="ST.step=2; renderStep();">Onaylıyorum ve Devam Ediyorum</button>`;
+  } else if (ST.step === 2) {
+    el.innerHTML = `
+      <h2>Ekran 2 — Temel Risk Tercihi</h2>
+      <p>Genel olarak finansal kararlarda risk almaya ne kadar isteklisiniz? (1 = Hiç istekli değilim, 10 = Çok istekliyim)</p>
+      <input type="range" min="1" max="10" value="${ST.baseline_risk_pref}" oninput="ST.baseline_risk_pref=+this.value; document.getElementById('rval').textContent=this.value;" />
+      <p>Seçiminiz: <strong id="rval">${ST.baseline_risk_pref}</strong></p>
+      <button class="btn" onclick="ST.step=3; renderStep();">Devam</button>`;
+  } else if (ST.step === 3) {
+    const leftIsDef = ST.default_side === "LEFT";
+    const leftCard = leftIsDef
+      ? `<div class="fund-card default"><span class="badge">Başlangıçta Atanan (Varsayılan)</span><h3>${fundLabelTr(ST.default_fund_label)}</h3><p>Ortalama getiri: <strong>0.00 USD</strong><br/>Yayılım (SD): <strong>$${ST.sigma_default.toFixed(2)}</strong></p></div>`
+      : `<div class="fund-card"><h3>${fundLabelTr(altFund)}</h3><p>Ortalama getiri: <strong>0.00 USD</strong><br/>Yayılım (SD): <strong>$${ST.sigma_alt.toFixed(2)}</strong></p></div>`;
+    const rightCard = !leftIsDef
+      ? `<div class="fund-card default"><span class="badge">Başlangıçta Atanan (Varsayılan)</span><h3>${fundLabelTr(ST.default_fund_label)}</h3><p>Ortalama getiri: <strong>0.00 USD</strong><br/>Yayılım (SD): <strong>$${ST.sigma_default.toFixed(2)}</strong></p></div>`
+      : `<div class="fund-card"><h3>${fundLabelTr(altFund)}</h3><p>Ortalama getiri: <strong>0.00 USD</strong><br/>Yayılım (SD): <strong>$${ST.sigma_alt.toFixed(2)}</strong></p></div>`;
+    el.innerHTML = `
+      <h2>Ekran 3 — Ortak Yönerge ve Fon Kartı (${ST.condition_cell})</h2>
+      <p>Size <strong>4.00 USD (400 puan)</strong> tutarında bir araştırma portföyü tanımlanmıştır. İki fon seçeneğiniz vardır: Arduvaz Fonu ve Ochre Fonu. Her iki fonun ortalama getirisi tam olarak <strong>0.00 USD</strong>'dır. Başlangıçta atanmış fonunuz tamamen bilgisayar kurasıyla rastgele belirlenmiştir; bu atama herhangi bir öneri değildir. Fon değiştirmek tamamen ücretsizdir (<strong>0.00 USD</strong>).</p>
+      <div class="grid2">${leftCard}${rightCard}</div>
+      <button class="btn" onclick="ST.step=4; renderStep();">Anlama Kontrollerine Geç</button>`;
+  } else if (ST.step === 4) {
+    el.innerHTML = `
+      <h2>Ekran 4 — Anlama Kontrolleri (En Çok 2 Deneme)</h2>
+      <p><strong>S1:</strong> Hangi fonun ortalama getirisi daha yüksektir?</p>
+      <select id="q1"><option value="">Seçiniz</option><option value="eq">Hiçbiri — ikisi de 0.00 USD</option><option value="def">Varsayılan fon</option><option value="alt">Alternatif fon</option></select>
+      <p><strong>S2:</strong> Hangi fon hem daha büyük kazanç hem daha büyük kayıp üretebilir?</p>
+      <select id="q2"><option value="">Seçiniz</option><option value="high">Yüksek yayılımlı (SD=1.20 USD) fon</option><option value="low">Düşük yayılımlı (SD=0.40 USD) fon</option><option value="same">İkisi de özdeş (SD=0.80 USD)</option></select>
+      <p><strong>S3:</strong> Fon değiştirme ücreti nedir?</p>
+      <select id="q3"><option value="">Seçiniz</option><option value="0">0.00 USD (ücretsiz)</option><option value="05">0.50 USD</option></select>
+      <p id="qerr" class="err"></p>
+      <button class="btn" onclick="checkComp()">Kontrol Et</button>`;
+  } else if (ST.step === 5) {
+    ST.t0_shown_ms = Date.now();
+    el.innerHTML = `
+      <h2>Ekran 5 — Karar Anı (t = 0)</h2>
+      <p>Varsayılan fonunuz: <strong>${fundLabelTr(ST.default_fund_label)}</strong> (SD=$${ST.sigma_default.toFixed(2)}). Alternatif: <strong>${fundLabelTr(altFund)}</strong> (SD=$${ST.sigma_alt.toFixed(2)}).</p>
+      <button class="btn secondary" onclick="makeChoice('STAY')">Mevcut Fonu Koru (STAY)</button>
+      <button class="btn" onclick="makeChoice('SWITCH')">Diğer Fona Geç (SWITCH)</button>`;
+  } else if (ST.step === 6) {
+    el.innerHTML = `
+      <h2>Ekran 6 — Anlık Sonuç (t = 0+) ve VAS Ölçümleri</h2>
+      <p>Seçiminiz: <strong>${ST.choice_action}</strong> | Seçilen fon getirisi: <strong>$${ST.draw_chosen_t0p.toFixed(2)}</strong> | Kaçırılan fon getirisi: <strong>$${ST.draw_foregone_t0p.toFixed(2)}</strong></p>
+      <div class="vas-box"><label>1. Şu an verdiğiniz karardan ne kadar pişmanlık duyuyorsunuz? (<code>regret_t0p</code>)</label>
+        <input type="range" min="0" max="100" value="${ST.regret_t0p}" oninput="ST.regret_t0p=+this.value" />
+        <div class="vas-labels"><span>0 = Hiç pişman değilim</span><span>100 = Aşırı pişmanım</span></div></div>
+      <div class="vas-box"><label>2. Şu an verdiğiniz karardan ne kadar memnuniyet duyuyorsunuz? (<code>rejoice_t0p</code>)</label>
+        <input type="range" min="0" max="100" value="${ST.rejoice_t0p}" oninput="ST.rejoice_t0p=+this.value" />
+        <div class="vas-labels"><span>0 = Hiç memnun değilim</span><span>100 = Aşırı memnunum</span></div></div>
+      <div class="vas-box"><label>3. Bu sonuçtan kendinizi ne kadar kişisel olarak sorumlu hissediyorsunuz? (<code>resp_t0p</code>)</label>
+        <input type="range" min="0" max="100" value="${ST.resp_t0p}" oninput="ST.resp_t0p=+this.value" />
+        <div class="vas-labels"><span>0 = Hiç sorumlu değilim</span><span>100 = Tamamen sorumluyum</span></div></div>
+      <button class="btn" onclick="ST.step=7; renderStep();">12 Çeyrek Karşı-Olgusal Tabloya Geç</button>`;
+  } else if (ST.step === 7) {
+    let rows = "";
+    for (let i = 0; i < 12; i++) {
+      rows += `<tr><td>Çeyrek ${i+1}</td><td>$${ST.chosen_draws_t1[i].toFixed(2)}</td><td>$${ST.foregone_draws_t1[i].toFixed(2)}</td></tr>`;
+    }
+    el.innerHTML = `
+      <h2>Ekran 7 — Karşı-Olgusal Maruziyet (t = 1, N_cf = 12)</h2>
+      <table><thead><tr><th>Dönem</th><th>Seçilen Fon</th><th>Kaçırılan Fon</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="vas-box"><label>1. Şu an verdiğiniz karardan ne kadar pişmanlık duyuyorsunuz? (<code>regret_t1</code>)</label>
+        <input type="range" min="0" max="100" value="${ST.regret_t1}" oninput="ST.regret_t1=+this.value" />
+        <div class="vas-labels"><span>0 = Hiç pişman değilim</span><span>100 = Aşırı pişmanım</span></div></div>
+      <div class="vas-box"><label>2. Bu sonuçtan kendinizi ne kadar kişisel olarak sorumlu hissediyorsunuz? (<code>resp_t1</code>)</label>
+        <input type="range" min="0" max="100" value="${ST.resp_t1}" oninput="ST.resp_t1=+this.value" />
+        <div class="vas-labels"><span>0 = Hiç sorumlu değilim</span><span>100 = Tamamen sorumluyum</span></div></div>
+      <button class="btn" onclick="prepAssigned(); ST.step=8; renderStep();">Atanmış Bonus Turuna (BONUS_ASSIGNED) Geç</button>`;
+  } else if (ST.step === 8) {
+    el.innerHTML = `
+      <h2>Ekran 8 — Atanmış Bonus Turu (BONUS_ASSIGNED, Sıfır Seçim)</h2>
+      <p>Bu kısa ikinci turda seçim yapmanız gerekmiyor. Bilgisayar kura ile sizin adınıza <strong>SD=$${ST.asg_sigma_chosen.toFixed(2)}</strong> fonunu atadı (diğer fon: SD=$${ST.asg_sigma_foregone.toFixed(2)}).</p>
+      <p>Anlık çekim (t=0+): Atanan <strong>$${ST.asg_draw_chosen_t0p.toFixed(2)}</strong> | Diğer fon <strong>$${ST.asg_draw_foregone_t0p.toFixed(2)}</strong></p>
+      <div class="vas-box"><label>Anlık Pişmanlık (<code>regret_t0p</code>)</label><input type="range" min="0" max="100" value="${ST.asg_regret_t0p}" oninput="ST.asg_regret_t0p=+this.value" /></div>
+      <div class="vas-box"><label>Anlık Sorumluluk (<code>resp_t0p</code>)</label><input type="range" min="0" max="100" value="${ST.asg_resp_t0p}" oninput="ST.asg_resp_t0p=+this.value" /></div>
+      <p>12 çeyrek sonrası (t=1): Diğer fon en yüksek çekim = <strong>$${Math.max(...ST.asg_foregone_draws_t1).toFixed(2)}</strong></p>
+      <div class="vas-box"><label>t=1 Pişmanlık (<code>regret_t1</code>)</label><input type="range" min="0" max="100" value="${ST.asg_regret_t1}" oninput="ST.asg_regret_t1=+this.value" /></div>
+      <div class="vas-box"><label>t=1 Sorumluluk (<code>resp_t1</code>)</label><input type="range" min="0" max="100" value="${ST.asg_resp_t1}" oninput="ST.asg_resp_t1=+this.value" /></div>
+      <button class="btn" onclick="ST.step=9; renderStep();">Son Kontroller ve Özet</button>`;
+  } else if (ST.step === 9) {
+    el.innerHTML = `
+      <h2>Ekran 9 — Manipülasyon Kontrolleri ve IRI Dikkat Kontrolü</h2>
+      <p>Dikkat kontrolü: Lütfen bu madde için <strong>5</strong> seçiniz.</p>
+      <select id="iri"><option value="5">5</option><option value="3">3</option></select>
+      <p><button class="btn" onclick="ST.iri_attention_passed=(document.getElementById('iri').value==='5'); ST.step=10; renderStep();">Tamamla</button></p>`;
+  } else if (ST.step === 10) {
+    el.innerHTML = `<h2>Dry-Run Tamamlandı</h2><p class="muted">Tekil yerel akış bitti. 14 botlu toplu şema doğrulaması için yukarıdaki <strong>Sentetik Bot Dry-Run (14 Bot) Çalıştır</strong> düğmesini kullanabilirsiniz.</p>`;
+  }
+}
+
+function checkComp() {
+  ST.comp_check_attempts += 1;
+  const q1 = document.getElementById("q1").value;
+  const q2 = document.getElementById("q2").value;
+  const q3 = document.getElementById("q3").value;
+  const q2ok = (ST.uncertainty_arm === "EQUAL") ? (q2 === "same") : (q2 === "high");
+  if (q1 === "eq" && q2ok && q3 === "0") {
+    ST.comp_check_passed = true;
+    ST.step = 5;
+    renderStep();
+  } else if (ST.comp_check_attempts >= 2) {
+    ST.comp_check_passed = false;
+    document.getElementById("qerr").textContent = "2 denemede başarısız (COMP_FAIL). Dry-run dışlama kaydı oluştu.";
+  } else {
+    document.getElementById("qerr").textContent = "Yanlış yanıt. 1 deneme hakkınız kaldı.";
+  }
+}
+
+function makeChoice(act) {
+  ST.choice_action = act;
+  ST.rt_choice_ms = Date.now() - ST.t0_shown_ms;
+  const sc = act === "SWITCH" ? ST.sigma_alt : ST.sigma_default;
+  const sf = act === "SWITCH" ? ST.sigma_default : ST.sigma_alt;
+  ST.sigma_chosen = sc; ST.sigma_foregone = sf;
+  ST.draw_chosen_t0p = drawClippedSeries(ST.rng, sc, 1)[0];
+  ST.draw_foregone_t0p = drawClippedSeries(ST.rng, sf, 1)[0];
+  ST.chosen_draws_t1 = drawClippedSeries(ST.rng, sc, 12);
+  ST.foregone_draws_t1 = drawClippedSeries(ST.rng, sf, 12);
+  ST.step = 6;
+  renderStep();
+}
+
+function prepAssigned() {
+  ST.asg_draw_chosen_t0p = drawClippedSeries(ST.rng, ST.asg_sigma_chosen, 1)[0];
+  ST.asg_draw_foregone_t0p = drawClippedSeries(ST.rng, ST.asg_sigma_foregone, 1)[0];
+  ST.asg_chosen_draws_t1 = drawClippedSeries(ST.rng, ST.asg_sigma_chosen, 12);
+  ST.asg_foregone_draws_t1 = drawClippedSeries(ST.rng, ST.asg_sigma_foregone, 12);
+}
+
+// === Synthetic Bot Dry-Run Engine (14 bots: 4 cells x 3 valid + 1 COMP_FAIL + 1 INCOMPLETE) ===
+function runSyntheticBotSuite(seed = 20261225) {
+  const rng = mulberry32(seed);
+  const participants = [];
+  const trials = [];
+  const baseEpoch = Date.parse("2026-12-25T10:00:00Z");
+
+  const plan = [
+    { cell: "STD_ASYM", mode: "VALID", forceChoice: "STAY" },
+    { cell: "STD_ASYM", mode: "VALID", forceChoice: "STAY" },
+    { cell: "STD_ASYM", mode: "VALID", forceChoice: "SWITCH" },
+    { cell: "REV_ASYM", mode: "VALID", forceChoice: "SWITCH" },
+    { cell: "REV_ASYM", mode: "VALID", forceChoice: "SWITCH" },
+    { cell: "REV_ASYM", mode: "VALID", forceChoice: "STAY" },
+    { cell: "STD_EQ",   mode: "VALID", forceChoice: "STAY" },
+    { cell: "STD_EQ",   mode: "VALID", forceChoice: "SWITCH" },
+    { cell: "STD_EQ",   mode: "VALID", forceChoice: "STAY" },
+    { cell: "REV_EQ",   mode: "VALID", forceChoice: "STAY" },
+    { cell: "REV_EQ",   mode: "VALID", forceChoice: "SWITCH" },
+    { cell: "REV_EQ",   mode: "VALID", forceChoice: "STAY" },
+    { cell: "STD_ASYM", mode: "COMP_FAIL", forceChoice: "STAY" },
+    { cell: "REV_ASYM", mode: "INCOMPLETE", forceChoice: "SWITCH" }
+  ];
+
+  plan.forEach((spec, idx) => {
+    const pid = `BOT_${String(idx + 1).padStart(3, "0")}`;
+    const cfg = CELLS[spec.cell];
+    const defFund = (idx % 2 === 0) ? "SLATE" : "OCHRE";
+    const defSide = (Math.floor(idx / 2) % 2 === 0) ? "LEFT" : "RIGHT";
+    const startMs = baseEpoch + idx * 900000;
+    const durSec = roundN(420 + rng() * 240, 1);
+    const endMs = startMs + Math.round(durSec * 1000);
+
+    const isCompFail = spec.mode === "COMP_FAIL";
+    const isIncomplete = spec.mode === "INCOMPLETE";
+
+    const isSw = spec.forceChoice === "SWITCH";
+    const sc = isSw ? cfg.sigma_alt : cfg.sigma_default;
+    const sf = isSw ? cfg.sigma_default : cfg.sigma_alt;
+    const xc = drawClippedSeries(rng, sc, 1)[0];
+    const yf1 = drawClippedSeries(rng, sf, 1)[0];
+    const ch12 = drawClippedSeries(rng, sc, 12);
+    const fg12 = drawClippedSeries(rng, sf, 12);
+    const cf = boltzmannCF(fg12, 1.5);
+    const u0 = xc >= 0 ? xc : 2.25 * xc;
+    const r0 = roundN(clip(18.0 * Math.max(0, yf1 - u0) + (isSw ? 4.0 : 0.0) + randNormal(rng, 0, 8.0), 0, 100), 1);
+    const r1 = isIncomplete ? -99 : roundN(clip(18.0 * Math.max(0, cf - 0.55 * u0) + (isSw ? 2.0 : 0.0) + randNormal(rng, 0, 8.0), 0, 100), 1);
+    const respBase = (isSw ? 70.0 : 42.0) + randNormal(rng, 0, 10.0);
+    const resp0 = roundN(clip(respBase, 0, 100), 1);
+    const resp1 = isIncomplete ? -99 : roundN(clip(respBase + randNormal(rng, 0, 5.0), 0, 100), 1);
+
+    participants.push({
+      participant_id: pid,
+      study_wave: "SYNTHETIC_BOT_DRY_RUN",
+      condition_cell: spec.cell,
+      agency_arm: cfg.agency_arm,
+      uncertainty_arm: cfg.uncertainty_arm,
+      exposure_n_arm: 12,
+      default_fund_label: defFund,
+      default_side: defSide,
+      comp_check_attempts: isCompFail ? 3 : 1,
+      comp_check_passed: !isCompFail,
+      iri_attention_passed: !isIncomplete,
+      started_at_iso: new Date(startMs).toISOString(),
+      ended_at_iso: new Date(endMs).toISOString(),
+      duration_sec: durSec,
+      baseline_risk_pref: Math.floor(1 + rng() * 10),
+      mc_agency_resp: isSw ? 6 : 3,
+      mc_agency_active: isSw ? 6 : 2,
+      mc_unpred_default: cfg.sigma_default > 1.0 ? 6 : (cfg.sigma_default < 0.5 ? 2 : 4),
+      mc_unpred_alt: cfg.sigma_alt > 1.0 ? 6 : (cfg.sigma_alt < 0.5 ? 2 : 4),
+      mc_default_recommend: 2,
+      mc_silver_lining: 4,
+      excluded_flag: isCompFail || isIncomplete,
+      exclusion_reason: isCompFail ? "COMP_FAIL" : (isIncomplete ? "INCOMPLETE" : "NONE"),
+      total_payout_usd: 0.00
+    });
+
+    trials.push({
+      participant_id: pid,
+      trial_type: "PRIMARY_FREE",
+      sigma_default: cfg.sigma_default,
+      sigma_alt: cfg.sigma_alt,
+      choice_action: spec.forceChoice,
+      default_timeout_flag: false,
+      rt_choice_ms: Math.floor(2200 + rng() * 4800),
+      sigma_chosen: sc,
+      sigma_foregone: sf,
+      draw_chosen_t0p: xc,
+      draw_foregone_t0p: yf1,
+      regret_t0p: r0,
+      rejoice_t0p: roundN(clip(100 - r0 + randNormal(rng, 0, 5.0), 0, 100), 1),
+      resp_t0p: resp0,
+      regret_t1: r1,
+      resp_t1: resp1,
+      foregone_draws_t1: JSON.stringify(fg12),
+      chosen_draws_t1: JSON.stringify(ch12),
+      foregone_max_t1: roundN(Math.max(...fg12), 4),
+      foregone_mean_t1: roundN(fg12.reduce((a, b) => a + b, 0) / fg12.length, 4),
+      regret_delta_direct: isIncomplete ? -99 : 0,
+      recall_foregone_max: isIncomplete ? -99 : roundN(Math.max(...fg12), 2),
+      regret_t2_7d: -99,
+      delta_r_t1_t0p: isIncomplete ? -99 : roundN(r1 - r0, 1),
+      delta_resp_t1_t0p: isIncomplete ? -99 : roundN(resp1 - resp0, 1)
+    });
+
+    if (!isIncomplete) {
+      const asgLow = (idx % 2 === 0);
+      const sac = asgLow ? 0.40 : 1.20;
+      const saf = asgLow ? 1.20 : 0.40;
+      const xa = drawClippedSeries(rng, sac, 1)[0];
+      const ya1 = drawClippedSeries(rng, saf, 1)[0];
+      const ach12 = drawClippedSeries(rng, sac, 12);
+      const afg12 = drawClippedSeries(rng, saf, 12);
+      const cfa = boltzmannCF(afg12, 1.0);
+      const ua0 = xa >= 0 ? xa : 2.25 * xa;
+      const ra0 = roundN(clip(18.0 * Math.max(0, ya1 - ua0) + randNormal(rng, 0, 8.0), 0, 100), 1);
+      const ra1 = roundN(clip(18.0 * Math.max(0, cfa - 0.55 * ua0) + randNormal(rng, 0, 8.0), 0, 100), 1);
+      const respa0 = roundN(clip(15.0 + randNormal(rng, 0, 6.0), 0, 100), 1);
+      const respa1 = roundN(clip(respa0 + randNormal(rng, 0, 4.0), 0, 100), 1);
+      trials.push({
+        participant_id: pid,
+        trial_type: "BONUS_ASSIGNED",
+        sigma_default: sac,
+        sigma_alt: saf,
+        choice_action: "ASSIGNED",
+        default_timeout_flag: false,
+        rt_choice_ms: 0,
+        sigma_chosen: sac,
+        sigma_foregone: saf,
+        draw_chosen_t0p: xa,
+        draw_foregone_t0p: ya1,
+        regret_t0p: ra0,
+        rejoice_t0p: roundN(clip(100 - ra0, 0, 100), 1),
+        resp_t0p: respa0,
+        regret_t1: ra1,
+        resp_t1: respa1,
+        foregone_draws_t1: JSON.stringify(afg12),
+        chosen_draws_t1: JSON.stringify(ach12),
+        foregone_max_t1: roundN(Math.max(...afg12), 4),
+        foregone_mean_t1: roundN(afg12.reduce((a, b) => a + b, 0) / afg12.length, 4),
+        regret_delta_direct: 0,
+        recall_foregone_max: roundN(Math.max(...afg12), 2),
+        regret_t2_7d: -99,
+        delta_r_t1_t0p: roundN(ra1 - ra0, 1),
+        delta_resp_t1_t0p: roundN(respa1 - respa0, 1)
+      });
+    }
+  });
+
+  return {
+    participantsCsv: rowsToCsv(PARTICIPANT_HEADERS, participants),
+    trialsCsv: rowsToCsv(TRIAL_HEADERS, trials),
+    summary: `Toplam ${participants.length} sentetik bot (12 geçerli [4 hücre × 3], 1 COMP_FAIL, 1 INCOMPLETE) · ${trials.length} deneme satırı.`
+  };
+}
+
+function runAndRenderBots() {
+  const out = runSyntheticBotSuite(20261225);
+  window.__BOT_CSVS__ = { participants: out.participantsCsv, trials: out.trialsCsv };
+  document.getElementById("bot-output").style.display = "block";
+  document.getElementById("bot-summary").textContent = out.summary;
+  document.getElementById("csv-participants").textContent = out.participantsCsv;
+  document.getElementById("csv-trials").textContent = out.trialsCsv;
+}
+
+function downloadCsv(filename, text) {
+  const blob = new Blob([text], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+if (new URLSearchParams(window.location.search).get("autorun_bots") === "1") {
+  runAndRenderBots();
+} else {
+  startInteractive();
+}
+</script>
+</body>
+</html>

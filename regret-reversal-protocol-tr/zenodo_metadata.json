@@ -1,0 +1,25 @@
+{
+  "title": "Pişmanlık Tersinmesi İçin 2×2 (Varsayılan-Eşleme × Belirsizlik + Atanmış Kontrol) Önceden Dondurulmuş Deney Protokolü, Yerel Tarayıcı Aracı ve Tobit Model Geri-Kazanım Paketi",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Albayrak, Alp",
+      "affiliation": "Independent Researcher, Istanbul, Turkey"
+    }
+  ],
+  "description": "Önceden dondurulmuş (Pre-Frozen) 2×2 + sıfır-failiyetli atanmış kontrollü (BONUS_ASSIGNED) pişmanlık tersinmesi deney protokolü, tam Türkçe katılımcı materyalleri, yerel tarayıcı dry-run aracı (deney_dry_run.html), 14 sentetik bot doğrulayıcısı ve çalıştırılabilir Python analiz/güç/Tobit model geri-kazanım betiği (pismanlik_2x2_analiz.py v1.4). Paket hiçbir insan katılımcı verisi içermez; yalnızca simülasyon ve teknik doğrulama çıktılarını sunar. Seçime koşullanmayan 4 birincil nedensel test (P1–P4, Holm m=4, n=244/hücre, N=976 geçerli / 1.220 toplama) ile belirsizlik asimetrisini varsayılan-eylem eşlemesinden ayırır; ikincil S6 modülünde [0,100] sansürlü Gauss (Tobit) olabilirliğiyle Boltzmann, top-1 ve top-2 karşı-olgusal ağırlıklandırma modellerini karşılaştırır (BIC %90–100 doğru model seçimi, yansız beta geri-kazanımı; top-1 = lim_{beta->inf} Boltzmann iç-içe sınır uyarısıyla). Yapay zekâ kullanım beyanı: Kuramsal türetmeler, simülasyon/analiz betikleri, yerel tarayıcı aracı ve protokol metni büyük dil modellerinin desteğiyle hazırlanmış; kapsam, denetim ve editoryal sorumluluk Alp Albayrak tarafından üstlenilmiştir.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "regret reversal",
+    "omission bias",
+    "counterfactual uncertainty",
+    "experimental protocol",
+    "Tobit model recovery",
+    "Boltzmann weighting"
+  ],
+  "language": "tur",
+  "version": "1.0.0"
+}

@@ -1,0 +1,121 @@
+{
+  "stage": "fullbrain_71721_neurons_c256_global_l1_exact",
+  "context": 256,
+  "horizon": 32,
+  "baseline": "global",
+  "loss": "l1_exact",
+  "warm_start": "fullbrain_ridge_alpha_1000",
+  "n_params": 8224,
+  "n_neurons": 71721,
+  "n_chunks": 141,
+  "n_train_neuron_windows": 197663076,
+  "bytes_downloaded": 2365587456,
+  "pass1_download_and_gram_sec": 303.481,
+  "l1_finetune_sec": 128.239,
+  "l1_steps": 500,
+  "cosine_total_steps": 600,
+  "last_train_batch_l1": 0.025012,
+  "pass2_eval_sec": 204.762,
+  "total_elapsed_sec": 636.482,
+  "frozen_model_test": {
+    "summary": {
+      "macro_MAE_in_dist_8": 0.025356736254215848,
+      "macro_MAE_all_9": 0.025630608934634827,
+      "taxis_MAE": 0.02782159037798664,
+      "dark_MAE": 0.022408608761130617,
+      "macro_MSE_in_dist_8": 0.001957951882183201,
+      "taxis_MSE": 0.0025412090378618647
+    },
+    "per_condition": {
+      "gain": {
+        "MAE": 0.026862843040979814,
+        "MSE": 0.0022993125833057444,
+        "n_elements": 224917056
+      },
+      "dots": {
+        "MAE": 0.024311367502437533,
+        "MSE": 0.0017384099465472863,
+        "n_elements": 741308256
+      },
+      "flash": {
+        "MAE": 0.024253683040581422,
+        "MSE": 0.0017706292139540395,
+        "n_elements": 227212128
+      },
+      "turning": {
+        "MAE": 0.030796657766111606,
+        "MSE": 0.003143597988569001,
+        "n_elements": 530161632
+      },
+      "position": {
+        "MAE": 0.02275302148667744,
+        "MSE": 0.001465782497191895,
+        "n_elements": 197376192
+      },
+      "open loop": {
+        "MAE": 0.024035704105629,
+        "MSE": 0.0017153027425070805,
+        "n_elements": 378686880
+      },
+      "rotation": {
+        "MAE": 0.027432004330179352,
+        "MSE": 0.0022230496363046287,
+        "n_elements": 227212128
+      },
+      "dark": {
+        "MAE": 0.022408608761130617,
+        "MSE": 0.0013075304490859328,
+        "n_elements": 201966336
+      },
+      "taxis": {
+        "MAE": 0.02782159037798664,
+        "MSE": 0.0025412090378618647,
+        "n_elements": 844586496
+      }
+    }
+  },
+  "official_combined_json_C256": {
+    "linear": {
+      "macro_MAE_in_dist_8": 0.025481034238802082,
+      "macro_MAE_all_9": 0.0257629730787037,
+      "taxis_MAE": 0.02801848379791667,
+      "dark_MAE": 0.022663157178124994
+    },
+    "mean": {
+      "macro_MAE_in_dist_8": 0.028398497161328126,
+      "macro_MAE_all_9": 0.02856720754444445,
+      "taxis_MAE": 0.029916890609375,
+      "dark_MAE": 0.022609251090624997
+    },
+    "stimulus": {
+      "macro_MAE_in_dist_8": 0.030211956334374998,
+      "macro_MAE_all_9": 0.02983562927083333,
+      "taxis_MAE": 0.026825012762500003,
+      "dark_MAE": 0.026815580084375002
+    },
+    "tide": {
+      "macro_MAE_in_dist_8": 0.024256555895833337,
+      "macro_MAE_all_9": 0.02815043308298611,
+      "taxis_MAE": 0.05930145058020834,
+      "dark_MAE": 0.021370738706250003
+    },
+    "time-mix": {
+      "macro_MAE_in_dist_8": 0.024214035492578126,
+      "macro_MAE_all_9": 0.02456021639224537,
+      "taxis_MAE": 0.02732966358958333,
+      "dark_MAE": 0.021502203384375
+    },
+    "tsmixer": {
+      "macro_MAE_in_dist_8": 0.024193059714453125,
+      "macro_MAE_all_9": 0.024532403243287038,
+      "taxis_MAE": 0.02724715147395833,
+      "dark_MAE": 0.021474838665625
+    },
+    "unet": {
+      "macro_MAE_in_dist_8": 0.024049722137239583,
+      "macro_MAE_all_9": 0.024416357842592593,
+      "taxis_MAE": 0.027349443485416663,
+      "dark_MAE": 0.021650695631250005
+    }
+  }
+}
