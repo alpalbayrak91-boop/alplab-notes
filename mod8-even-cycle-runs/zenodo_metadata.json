@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Sublinear Refutation of Linear Lower Bounds for Consecutive Even Cycle Runs in 3-Connected Cubic Graphs (with Reproducible Seed, 3-Sum, and Arithmetic Certificates)",
+    "upload_type": "publication",
+    "publication_type": "workingpaper",
+    "publication_date": "2026-12-25",
+    "description": "Working draft and reproducible computational/formal verification bundle studying the maximum run length RE(e) of consecutive even cycle lengths through an edge e of a 3-connected cubic graph. While exhaustive computation for n = 4..22 (5,909,292 3-connected cubic graphs and 3,599 bipartite graphs at n = 22) shows equality with the proved upper bounds r(n) <= floor(n/6) + 1 and r_b(n) <= floor(n/4) + 1, this paper refutes the corresponding linear lower-bound conjectures along explicit infinite sequences n_k via iterated 3-sum constructions seeded by the Petersen graph (n_k = 10*9^(k-1), k >= 10) and the 50-vertex bipartite non-Hamiltonian Georges-Kelmans graph GK50 (n_k = 50*49^(k-1), k >= 17). Includes a self-contained classical proof (Lemmas R-A, R-B, R-C), a repaired Menger-based proof of RE(e) >= 1 (with the 5-vertex Bowtie counterexample to a cycle-space coset argument), standalone Python/C++ seed and G2 (n = 90, n = 2450) verifiers with JSON certificates, and a Pure-Init Lean 4 arithmetic threshold module (0 Mathlib, 0 sorry, 12 theorems). The questions r(n) -> infinity, r_b(n) -> infinity, RE(e) >= 2 (G != K_4), and 0 mod 8 cycle existence remain open. AI disclosure: AI language models assisted in drafting, certificate generation, and Lean 4 formalization; all computational and arithmetic checks were mechanically verified, and the author takes full responsibility. Intended strictly for peaceful, non-military open mathematical research.",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Türkiye"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "cubic graphs",
+      "3-connected graphs",
+      "cycle lengths",
+      "consecutive even cycles",
+      "circumference",
+      "Petersen graph",
+      "Georges-Kelmans graph",
+      "3-sum",
+      "Lean 4",
+      "graph theory"
+    ],
+    "version": "1.0.1",
+    "language": "eng"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "title": "Arbitrarily Large 2-Connected Cubic Graphs Without Cycles of Length Divisible by k (k >= 5): Pure-Init Lean 4 Formalization",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "publication_date": "2026-12-25",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Türkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "<p>This archive provides a self-contained, Mathlib-free (Pure-Init) Lean 4 formalization (<code>leanprover/lean4:v4.37.0-rc1</code>, 29 modules, 7,447 lines, zero external dependencies) and an independent Python brute-force verification script (<code>verify_chains_30.py</code>, 30 explicit cubic graphs) proving the complete <em>m</em> = 0 avoidance direction of the closing question of Lyngsie and Merker (<em>Advances in Combinatorics</em> 2021:3, DOI 10.19086/aic.18971, arXiv:1904.05076):</p><p><strong>Main theorem (<code>KolL.kilit_SomutM0</code>):</strong> For every integer <em>k</em> &ge; 5 and every natural number <em>N</em>, there exists a finite simple, cubic (3-regular), 2-vertex-connected graph <em>G</em> on at least <em>N</em> + 8 vertices such that no simple cycle in <em>G</em> has length divisible by <em>k</em>.</p><p><strong>Verification:</strong> All 29 Lean 4 modules compile from <code>Init</code> alone with zero <code>sorry</code>, <code>admit</code>, or <code>native_decide</code>, using strictly the standard axioms <code>[propext, Classical.choice, Quot.sound]</code>. The end-to-end concrete theorem (3,853 kernel declarations) has been replayed and accepted by six independent Lean 4 kernel checkers (<code>Lean default</code>, <code>Lean paranoid</code>, <code>lean4lean</code>, <code>nanoda</code>, <code>con-leche</code>, <code>con-ron</code>), accompanied by a formal <em>K</em><sub>4</sub> non-vacuity calibration module (<code>KolL/KalibrasyonK4.lean</code>) and 30 explicit graph checks.</p><p><strong>Scope boundaries:</strong> (1) Strictly covers the <em>m</em> = 0 avoidance direction for <em>k</em> &ge; 5; (2) the <em>k</em> &le; 4 necessity direction (Chen and Saito 1994; Dean, Lesniak, and Saito 1993) is external literature and not formalized here; (3) non-zero residues (<em>m</em> &ge; 1) and conditional necessity theorems for <em>k</em> &ge; 5 are separate; (4) graphs are formalized directly on elementary adjacency structures without a Mathlib <code>SimpleGraph</code> bridge; (5) not yet reviewed by an external human referee.</p><p><strong>Authorship and AI disclosure:</strong> Sole author: Alp Albayrak (Independent Researcher, Istanbul, Türkiye; ORCID 0009-0008-9737-4477). AI models assisted in drafting the Lean 4 proofs, verification script, and documentation, and executing automated multi-kernel compilation checks; Alp Albayrak directed the scope, set the verification standards, and takes sole responsibility for this record.</p><p><strong>Terms of Use and record positioning:</strong> Released strictly for open, non-military scientific research in compliance with Zenodo Terms of Use v1.3, and linked via <code>isSupplementTo</code> to DOI 10.5281/zenodo.25422221 as the standalone Pure-Init Lean 4 formalization of the complete 2-connected cubic <em>m</em> = 0 (<em>k</em> &ge; 5) avoidance theorem.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "version": "1.0.1",
+    "related_identifiers": [
+      {
+        "identifier": "10.19086/aic.18971",
+        "relation": "cites",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.25422221",
+        "relation": "isSupplementTo",
+        "scheme": "doi"
+      }
+    ],
+    "keywords": [
+      "Lean 4",
+      "formal verification",
+      "cubic graphs",
+      "2-connected graphs",
+      "cycle lengths modulo k",
+      "Lyngsie-Merker question",
+      "graph theory"
+    ]
+  }
+}

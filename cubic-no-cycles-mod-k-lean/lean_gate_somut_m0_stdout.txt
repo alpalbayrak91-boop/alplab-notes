@@ -1,0 +1,64 @@
+HUKUM=GECTI
+worker=cloud-4core-15gb
+is=12250438-lean-kapisi-somutm0-teslim-cd0f
+---
+kapi 2026-12-25T01:38:27+00:00 teslim=<cleanroom>/teslim
+toolchain leanprover/lean4:v4.37.0-rc1 mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+== KolL/Tanim.lean sha256 9e522872b6e7bbaafe52ff8929b080275488f059155774f1348abdda4d115491 satir 58
+derleme rc=0 sure=1s
+== KolL/Ifade.lean sha256 535fde6e96e45886d22894172cfc6de06051b1a8b092e2629b8440539322a707 satir 43
+derleme rc=0 sure=1s
+== KolL/T31.lean sha256 f8ab42cd3faf852bb0287f7eacbbfb840124e7071b1216a285465bc978255876 satir 169
+derleme rc=0 sure=2s
+== KolL/T33.lean sha256 dd633920d944ffb1b074060443ec19d2d9973061fe0f0c0d0d17ac35e70cd20e satir 346
+derleme rc=0 sure=2s
+== KolL/T34.lean sha256 13b30926bc7f4a4c74c86a3eb63f0615c7d04faf73bffbfe3463f092f91c3923 satir 319
+derleme rc=0 sure=2s
+== KolL/T35.lean sha256 59028e83f3d291384d84ebc6fe71022b4f9fcece4a21106755cc7e3001ee9892 satir 458
+derleme rc=0 sure=4s
+== KolL/T37.lean sha256 0195e76093b002b2fee109ac47659c4a73cc2c33fc19f991dcb488aee221ba47 satir 147
+derleme rc=0 sure=2s
+== KolL/T38.lean sha256 8a18221c0aab6ae002cb645e51dce9360807a77075e5551443e77d983c1a09d9 satir 169
+derleme rc=0 sure=2s
+== KolL/Ifade2.lean sha256 0db22a09b65c20c476b58f86346301053046f7181c8866cf19e8efba099ee9c2 satir 38
+derleme rc=0 sure=1s
+== KolL/T32.lean sha256 2e2eb7c6ceab4f11aa97421b51d13202505b513180d13ae5bf417bba87e6b9b4 satir 42
+derleme rc=0 sure=2s
+== KolL/K9.lean sha256 309a734087419412b6cdda213529486f4a60a8544f44fe2e254b315e38a1ff14 satir 244
+derleme rc=0 sure=1s
+== KolL/K10.lean sha256 9cad8239daa1551214db9c0b2f20f21e00151e2d81766609646143b9710cf8a3 satir 197
+derleme rc=0 sure=2s
+== KolL/M0.lean sha256 e5c7790407e60133b7838459db9eb43c87f3afd07ba006723a9bba412b345389 satir 240
+derleme rc=0 sure=2s
+== KolL/CizgeTanim.lean sha256 2ce1c9d55edff0390742cb607a7092b1df6a2367b559a0d519d31f6db34c1e73 satir 212
+derleme rc=0 sure=1s
+== KolL/CizgeIfade.lean sha256 b3e5c689a7e806ac81b9ea59eca70a906b5b2835820d6c4671a0793e215f6e27 satir 60
+derleme rc=0 sure=2s
+== KolL/LA05a.lean sha256 5f7dee0b3de0e92511a63b493f679e8a05019212266c872fc772cd5b35fcbdf8 satir 551
+derleme rc=0 sure=3s
+== KolL/LA05b.lean sha256 42a31a296de5a9e97785e6912f191d019901798be4d33296e814ef6a14742a48 satir 3712
+derleme rc=0 sure=13s
+== KolL/LA05c.lean sha256 f28f086b8ea99c44811a4c7f0c1ee732cf814be948280472089cdf7b09fd0c6d satir 264
+derleme rc=0 sure=2s
+== KolL/SomutIfade.lean sha256 812edff20f3f3123e2fb9ca8d62a83c9f8b9d6ca03e9618a2a635ba4749fa012 satir 27
+derleme rc=0 sure=1s
+== KolL/SomutM0.lean sha256 78d190ee2616b870a4f79400ac0e8e9d8aad3c1bcd9dc7cd0febbc72eacabede satir 28
+derleme rc=0 sure=3s
+== KolL/KilitSomutM0.lean sha256 fd79240f3d7832bab3c32424624c6e66331e7a71f4419a114d7c45d76b43b9db satir 5
+derleme rc=0 sure=2s
+== aksiyom dokumu
+'KolL.kilit_SomutM0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KolL.kilit_SomutM0_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+== bagimsiz cekirdekler
+disa aktarim rc=0 satir=705826 sure=4s
+cekirdek Lean default: KABUL 
+cekirdek Lean paranoid: KABUL 
+cekirdek lean4lean: KABUL checked 3850 declarations
+cekirdek nanoda: KABUL 
+cekirdek con-leche: KABUL con-leche: accepted 3853 declarations (--verified)
+cekirdek con-ron: KABUL con-ron: accepted 3853 declarations (--verified)
+cekirdek aksiyomlari: Uses axioms: propext, Classical.choice, Quot.sound | success
+cekirdek suresi 87s
+worker=cloud-4core-15gb, 4 çekirdek, 15 GB bellek; iş 12250438-lean-kapisi-somutm0-teslim-cd0f
+ozet_karsilastirma=AYNI (21 dosya)
+KAPI=GECTI (yalniz mekanik kosullar; ifade denetimi okurun isidir)
