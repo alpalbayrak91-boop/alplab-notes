@@ -1,0 +1,36 @@
+name: Verify Modular Rado Certificates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "modular-rado-green21-primes-p83/**"
+      - ".github/workflows/verify-modular-rado-green21.yml"
+  pull_request:
+    paths:
+      - "modular-rado-green21-primes-p83/**"
+      - ".github/workflows/verify-modular-rado-green21.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-modular-rado-and-lean4:
+    name: C++17 + Python -O + Pure-Init Lean 4.37.1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run C++17 exact solver and Python -O 23-prime + p=79/89 verifier
+        working-directory: modular-rado-green21-primes-p83/archive
+        run: bash run_all.sh
+
+      - name: Install Lean 4 (v4.37.1) and verify Pure-Init invariants
+        working-directory: modular-rado-green21-primes-p83
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          ~/.elan/bin/lean --version
+          ~/.elan/bin/lean -DwarningAsError=true ModularRadoInvariants.lean
