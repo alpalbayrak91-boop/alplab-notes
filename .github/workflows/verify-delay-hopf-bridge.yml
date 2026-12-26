@@ -36,7 +36,7 @@ jobs:
           sha256sum -c SHA256SUMS.txt
 
       - name: Install Python verification dependencies
-        run: python3 -m pip install --upgrade pip numpy sympy
+        run: python3 -m pip install --upgrade pip numpy scipy sympy
 
       - name: Run verify_delay_hopf_bridge.py under -B and -B -O
         working-directory: delay-hopf-bridge/zenodo
