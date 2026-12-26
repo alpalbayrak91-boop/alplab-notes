@@ -1,0 +1,163 @@
+{
+  "configuration": "T_565_int",
+  "V": 11,
+  "E": 22,
+  "boundary_vertices_cw": [3, 4, 5, 6, 7, 8, 9, 10],
+  "b_profile": [2, 2, 3, 3, 2, 2, 3, 3],
+  "CAP_profile": [4, 4, 3, 3, 4, 4, 3, 3],
+  "H_half_edges": 20,
+  "D_deficit": 2,
+  "key_encoding": "little_endian_pack_cols_sum_sorted_c_i_shl_8i",
+  "edges": [
+    [1, 0], [1, 3], [1, 4], [1, 2], [1, 7], [1, 8],
+    [2, 4], [2, 5], [2, 6], [2, 7],
+    [0, 8], [0, 9], [0, 10], [0, 3],
+    [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 3]
+  ],
+  "orbit_census": {
+    "raw_enumerated_S6_orbits": 11456256,
+    "unique_S6_orbits": 11456256,
+    "mm_histogram_post_unique": {
+      "0": 364544,
+      "1": 0,
+      "2": 5363584,
+      "3": 0,
+      "4": 5363584,
+      "5": 0,
+      "6": 364544
+    },
+    "parity_valid_mm_le_2": 5728128,
+    "canonical_internal_6_colorings": 9741968,
+    "G0_C_orbits": 2897219,
+    "G0_C_mm_gt_2_orbits": 0
+  },
+  "kempe_closure": {
+    "standard_mode_A_levels": [2897219, 4852815, 5153204, 5154744],
+    "planar_mode_B_levels": [2897219, 4876906, 5153690, 5154744],
+    "set_difference_L_std_vs_L_pln": 0,
+    "certified_mm0": 327020,
+    "uncertified_mm0": 37524,
+    "certified_mm2": 4827724,
+    "uncertified_mm2": 535860,
+    "certified_mm4_or_6_in_full_11456256": 0,
+    "total_uncertified_mm_le_2": 573384
+  },
+  "c_reducer_scan_verdict": {
+    "is_1step_planar_C_reducible_for_Vp_lt_11": false,
+    "unmerged_V9_E16_D2_count": 0,
+    "merged_noncrossing_partitions_tested": 64,
+    "merged_euler_feasible_P_Vp_pairs": 124,
+    "merged_euler_feasible_subdisk_allocations": 228,
+    "merged_real_D_le_2_planar_reducers": 0,
+    "unmerged_V8_E13_D2_count": 2,
+    "unmerged_V8_E13_canonical_mm_le_2_orbits": 0,
+    "unmerged_V8_E13_canonical_trapped_mm_gt_2_orbits": 250194,
+    "unmerged_V9_E15_D4_count": 30,
+    "unmerged_V9_E15_consecutive_spoke_count": 30,
+    "unmerged_V9_E15_uncertified_on_mm_le_2": 0,
+    "unmerged_V9_E15_canonical_trapped_mm_gt_2_orbit_range": [391122, 987948],
+    "unmerged_saturated_V10_E18_D4_deg44_count": 1,
+    "capmax_internally_reduced_all65_Vp_lt_11": {
+      "partitions_total": 65,
+      "unmerged_kP8_by_Vp": {
+        "8": 1163,
+        "9": 18911,
+        "10": 183655
+      },
+      "unmerged_kP8_total": 203729,
+      "merged_64_by_m_tot": {
+        "0": 788,
+        "1": 6083,
+        "2": 37779,
+        "3": 198326,
+        "4": 27932,
+        "5": 580
+      },
+      "merged_64_total": 271488,
+      "merged_64_fallback_exact_dfs": 52,
+      "grand_total_capmax_graphs": 475217,
+      "failures": 0
+    }
+  },
+  "first_failing_witnesses": {
+    "best_V9_E15_reducer": {
+      "name": "V9_E15_k3_s28_2",
+      "V_prime": 9,
+      "E_prime": 15,
+      "D_prime": 4,
+      "edges_on_0_7_and_u8": [
+        [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0],
+        [8, 2], [8, 3], [8, 4],
+        [0, 5], [0, 6], [1, 4], [1, 5]
+      ],
+      "G0_canonical_mm_le_2_certified": "393912 / 393912 (100%)",
+      "G0_canonical_mm_gt_2_trapped_orbits": 391122,
+      "minimal_mm4_failing_orbit": {
+        "packed_key_hex": "0xc080806f5c3f",
+        "mm": 4,
+        "canonical_cols_hex": ["0x3f", "0x5c", "0x6f", "0x80", "0x80", "0xc0"],
+        "realized_B_0_to_7": [
+          [3, 5], [3, 5], [3, 4, 5], [3, 4, 5], [3, 4], [3, 5], [2, 4, 5], [0, 1, 2]
+        ],
+        "reducer_15_edge_coloring": [0, 1, 2, 0, 1, 0, 3, 4, 0, 1, 5, 2, 1, 2, 4],
+        "missing_color_at_bdry7": 5
+      }
+    },
+    "minimal_uncertified_mm_le_2_orbits_by_le_packed_key": [
+      {
+        "le_mm_le_2_id": 7,
+        "le_full_id": 7,
+        "mm": 0,
+        "packed_key_hex": "0x8080807f6d5e",
+        "canonical_cols_hex": ["0x5e", "0x6d", "0x7f", "0x80", "0x80", "0x80"],
+        "B_0_to_7": [
+          [1, 2], [0, 2], [0, 1, 2], [0, 1, 2], [0, 2], [1, 2], [0, 1, 2], [3, 4, 5]
+        ]
+      },
+      {
+        "le_mm_le_2_id": 0,
+        "le_full_id": 0,
+        "mm": 2,
+        "packed_key_hex": "0x8080807c6f5f",
+        "canonical_cols_hex": ["0x5f", "0x6f", "0x7c", "0x80", "0x80", "0x80"],
+        "B_0_to_7": [
+          [0, 1], [0, 1], [0, 1, 2], [0, 1, 2], [0, 2], [1, 2], [0, 1, 2], [3, 4, 5]
+        ]
+      }
+    ],
+    "lex_first_canonical_cols_uncertified_mm_le_2_orbits": [
+      {
+        "le_mm_le_2_id": 5499447,
+        "le_full_id": 10979092,
+        "mm": 0,
+        "packed_key_hex": "0xfbfbc8040404",
+        "canonical_cols_hex": ["0x04", "0x04", "0x04", "0xc8", "0xfb", "0xfb"],
+        "B_0_to_7": [
+          [4, 5], [4, 5], [0, 1, 2], [3, 4, 5], [4, 5], [4, 5], [3, 4, 5], [3, 4, 5]
+        ]
+      },
+      {
+        "le_mm_le_2_id": 5499432,
+        "le_full_id": 10979075,
+        "mm": 2,
+        "packed_key_hex": "0xfbfac9040404",
+        "canonical_cols_hex": ["0x04", "0x04", "0x04", "0xc9", "0xfa", "0xfb"],
+        "B_0_to_7": [
+          [3, 5], [4, 5], [0, 1, 2], [3, 4, 5], [4, 5], [4, 5], [3, 4, 5], [3, 4, 5]
+        ]
+      }
+    ],
+    "overfull_6_critical_host_H15_43": {
+      "V": 15,
+      "E": 43,
+      "overfull_threshold_6_floor_15_div_2": 42,
+      "extra_21_edges": [
+        [11, 12], [11, 13], [11, 14], [12, 13], [12, 14], [13, 14],
+        [5, 9], [6, 10], [5, 10], [6, 9], [3, 7],
+        [4, 11], [4, 12], [8, 13], [8, 14], [3, 11], [5, 12], [6, 13], [7, 14], [9, 11], [10, 12]
+      ],
+      "host_6_colorable": false,
+      "single_edge_deletions_6_colorable": "43 / 43"
+    }
+  }
+}

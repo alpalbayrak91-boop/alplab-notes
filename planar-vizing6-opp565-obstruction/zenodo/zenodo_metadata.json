@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "title": "C-Irreducibility Obstruction for Opposite 5\u20136\u20135 and Class-1 Decompositions of C96* and C110* (Supplement to Planar Vizing \u0394=6)",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "publication_date": "2026-12-26",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, T\u00fcrkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "<p>Companion technical note and self-contained verification archive supplementing <a href=\"https://doi.org/10.5281/zenodo.25625141\">Zenodo 10.5281/zenodo.25625141</a> (<em>Parity-Preserving C-Reducibility for Planar Vizing\u2019s Conjecture (&Delta; = 6)</em>, v1.0.0).</p><ul><li><strong>Proposition 1:</strong> Elementary proof that no simple planar (5,6)-triangulation contains a separating 3-cycle, removing that hypothesis from Theorems 2\u20135 of 10.5281/zenodo.25625141.</li><li><strong>Theorem 1 (<code>T_565_int</code> Negative Result, |<em>V</em>&#39;| &lt; 11):</strong> Exhaustive Kempe closure across all 5,728,128 parity-valid (11,456,256 deduplicated canonical total) <em>S</em><sub>6</sub> boundary orbits yields |<em>G</em><sub>0</sub>| = 2,897,219 and identical Mode A / Mode B fixed point <em>L</em><sub>3</sub> = 5,154,744 (89.9900%, zero set difference; 573,384 open: 37,524 at mm=0 and 535,860 at mm=2; 0 orbits with mm &isin; {4,6} closing). Under CAP = (4,4,3,3,4,4,3,3), zero simple disk-planar <em>D</em>(<em>C</em>&#39;) &le; 2 reducers exist for odd |<em>V</em>&#39;| &isin; {5,7,9} (0 unmerged <em>V</em>&#39;=9, <em>E</em>&#39;&ge;16; 0/64 non-crossing boundary identifications across 124 Euler-feasible (<em>P</em>,<em>V</em>&#39;) pairs and 228 sub-disk allocations), while the 2 outerplanar <em>V</em>&#39;=8, <em>E</em>&#39;=13 (<em>D</em>=2) reducers realize 0 mm &le; 2 and 250,194 canonical mm &isin; {4,6} orbits each, and all 30 consecutive-spoke <em>V</em>&#39;=9, <em>E</em>&#39;=15 (<em>D</em>=4) reducers close 100% of mm &le; 2 yet trap 391,122&ndash;987,948 canonical mm &isin; {4,6} orbits (391,122 on <code>V9_E15_k3_s28_2</code>). Unconditional 3-step reduction (degree &le; 1 interior peeling, Vizing pure-interior component peeling, and spanning-subgraph monotonicity) plus exhaustive verification across all 475,217 internally-reduced cap-maximal simple disk-planar graphs over all 65 boundary partitions (203,729 unmerged + 271,488 merged, 0 failures) establishes 1-step C-irreducibility for all |<em>V</em>&#39;| &lt; 11. Explicit little-endian witnesses (<code>0xc080806f5c3f</code>, <code>0x8080807f6d5e</code>, <code>0x8080807c6f5f</code>, <code>0xfbfbc8040404</code>, <code>0xfbfac9040404</code>) and overfull 6-critical host <em>H</em>(15, 43) (UNSAT itself, 43/43 edge deletions 6-colorable) are included.</li><li><strong>Class-1 Subcubic Decomposition Package (<code>C96*</code>, <em>n</em>=50 &amp; <code>C110*</code>, <em>n</em>=57):</strong> Verified <code>graph6</code> strings, planar duality dual(<em>G</em>) &cong; <em>F</em>, clockwise rotation systems matching oriented facial triangles (<em>V</em>&minus;<em>E</em>+<em>F</em>=2), <em>O</em>(3) symmetries (<em>D</em><sub>6<em>d</em></sub>, |Aut|=24; chiral <em>D</em><sub>3</sub>, |Aut|=6), 6-edge-colorings, a 0-defect Tait pair on <em>C</em><sub>96</sub>*, and an algebraic-minimum 3-defect planar bridgeless Class-1 split on <em>C</em><sub>110</sub>*.</li></ul><p><strong>Scope boundaries:</strong> Not a proof of Planar Vizing\u2019s Conjecture (&Delta;=6); covers 1-step simple disk-planar reducers with |<em>V</em>&#39;| &lt; 11. Has not undergone external journal peer review. Reproducible via <code>bash run_all.sh</code>.</p><p><strong>Authorship and AI usage disclosure:</strong> Sole human author Alp Albayrak (ORCID: 0009-0008-9737-4477). AI models assisted in drafting the scripts, verifiers, and documentation. All reported counts are deterministically verified by the included scripts.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "version": "1.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25625141",
+        "relation": "isSupplementTo",
+        "resource_type": "publication-technicalnote",
+        "scheme": "doi"
+      }
+    ],
+    "keywords": [
+      "Vizing's Planar Graph Conjecture",
+      "edge coloring",
+      "C-reducibility",
+      "Kempe chains",
+      "fullerene duals",
+      "Tait coloring",
+      "computer-assisted proof",
+      "independent verification"
+    ]
+  }
+}
