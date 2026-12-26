@@ -1,0 +1,5 @@
+'SundaramRevlex.weakDec_insertDesc' depends on axioms: [propext]
+'SundaramRevlex.revlex_insert_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramRevlex.revlex_insertMulti_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramRevlex.partSum_sub_length_insertDesc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramRevlex.hockey_stick' depends on axioms: [propext, Classical.choice, Quot.sound]

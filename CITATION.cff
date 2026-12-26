@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use any note, proof, dataset, or software from this repository, please cite it using the metadata below (and the subfolder DOI where applicable)."
+title: "AlpLab Notes: Technical Notes, Formal Verification Artifacts, Protocols, and Software Snapshots"
+type: dataset
+authors:
+  - family-names: Albayrak
+    given-names: Alp
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+    affiliation: "AlpLab (Independent Researcher, Istanbul, Turkiye)"
+repository-code: "https://github.com/alpalbayrak91-boop/alplab-notes"
+url: "https://github.com/alpalbayrak91-boop/alplab-notes"
+license:
+  - CC-BY-4.0
+  - MIT
+date-released: "2026-12-26"
+version: "1.0.0"
+keywords:
+  - combinatorics
+  - graph-theory
+  - lean4
+  - formal-verification
+  - computational-neuroscience
+  - behavioral-economics

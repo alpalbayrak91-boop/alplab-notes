@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "title": "Power-TRACE on the PERM Four-Tissue Benchmark (v1.0.0): Methodological Commentary on Clone-Size Dilution, State-Axis False Positives, and Expression-Depth Confounding",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "publication_date": "2026-12-25",
+    "version": "1.0.0",
+    "language": "eng",
+    "license": "cc-by-4.0",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Turkey",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "keywords": [
+      "single-cell RNA-seq",
+      "lineage reconstruction",
+      "heritable memory genes",
+      "Power-TRACE",
+      "Power-Seek",
+      "PERM benchmark",
+      "binomial thinning",
+      "Poisson signal-to-noise ratio",
+      "spectral clustering"
+    ],
+    "description": "<p>This deposit provides a concise English methodological commentary and accompanying full benchmark appendix evaluating Power-TRACE and Power-Seek (Ghosh et al., 2026, bioRxiv 10.64898/2026.12.05.771560) across the four lineage-barcoded scRNA-seq datasets curated in PERM (Büschel et al., 2026, bioRxiv 10.64898/2026.11.28.769752; Zenodo 10.5281/zenodo.24590499). Key findings include: (1) why the raw covariance power-law exponent alpha fails to track clustering ARI across nine unadjusted groups via two distinct mechanisms—singleton/clone-size dilution in Bandler in vivo mouse forebrain and a differentiation/state-axis false-positive regime in Michaels hPSC progenitors; (2) clone-disjoint cross-group transfer at fixed gene count (G = 200, 0% clone overlap), where PERM consensus genes (Cons_ge2) outperform Power-Seek in 7/7 group-level directions (1.28x-4.39x) and 9/9 within-state directions while trailing at least one single barcoded selector (CORAL or ClonePair) in 6/7 and 8/9 directions; and (3) binomial UMI thinning of fixed top-200 expressed genes (Top_1-200) down to detection/CV-matched background depth (DetCVMatch), closing 94.0%-100%+ of the Top_1-200 vs. DetCVMatch ARI gap in 6/6 tested cohorts under global thinning (and 62.4%-100%+ in 5/6 under gene-wise thinning), isolating UMI depth / Poisson SNR as the dominant driver of the TopExpr premium over DetCVMatch while barcoded memory genes still clearly outperform both baselines in Weinreb and Bandler.</p><p><strong>Contents and Scope:</strong> English methodological commentary (<code>powertrace_perm_methodological_note.md</code>), full benchmark report appendix (<code>appendix_full_benchmark_report.md</code>), the four preserved Python scripts covering the Section 8 inductive/within-state/mechanism/binomial-thinning controls (<code>exp5b_topexpr_split.py</code>, <code>exp5c_within_state_genesets.py</code>, <code>exp5d_topexpr_mechanism.py</code>, <code>exp5e_binomial_thinning.py</code>), archive documentation (<code>README.md</code>), metadata (<code>zenodo_metadata.json</code>), and cryptographic checksums (<code>SHA256SUMS.txt</code>). This archive is not a full end-to-end reproduction package for Appendix Experiments 1-4 and does not redistribute raw PERM .h5ad datasets (linked via upstream DOI 10.5281/zenodo.24590499).</p><p><strong>AI Assistance Disclosure:</strong> Large language models assisted with designing the diagnostic controls, writing and checking the archived Python scripts, verifying summary arithmetic, and drafting/editing the English commentary and appendix. All numerical results and primary bibliographic citations were verified directly against recorded outputs and official APIs; final scientific responsibility rests solely with the author.</p><p><strong>Terms of Use and New Record Justification:</strong> Released exclusively for civilian, non-military open-science research purposes in accordance with Zenodo Terms of Use v1.3. Because no prior Zenodo record exists for this evaluation, v1.0.0 is published as a new record.</p>"
+  }
+}

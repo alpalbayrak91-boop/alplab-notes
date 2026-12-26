@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use or submit any sequence from this dataset to the OEIS, please cite it using the metadata below."
+title: "AlpLab Open Archive of AI-Assisted Integer Sequence Candidates & Salted Priority Commitments"
+type: dataset
+version: "1.0.0"
+date-released: "2026-12-20"
+license: "CC-BY-4.0"
+authors:
+  - family-names: "Albayrak"
+    given-names: "Alp"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+    city: "Istanbul"
+    country: "TR"
+doi: "10.5281/zenodo.25528373"
+repository-code: "https://github.com/alpalbayrak91-boop/alplab-oeis-candidates"
+keywords:
+  - integer sequences
+  - OEIS
+  - combinatorics
+  - priority commitments
+  - AI-assisted mathematics

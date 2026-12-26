@@ -1,0 +1,104 @@
+kapi 2026-12-25T02:45:27+00:00 teslim=<archive_root>
+toolchain leanprover/lean4:v4.37.0-rc1 mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+== divnorm_thompson_core.lean sha256 6590d40c2032a618a911d142cf80927c813ca80717da5f61113c9c73825e71d7 satir 795
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/kapi.fyVbpk/divnorm_thompson_core.lean:342:11: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/kapi.fyVbpk/divnorm_thompson_core.lean:342:14: warning: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/kapi.fyVbpk/divnorm_thompson_core.lean:362:11: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/kapi.fyVbpk/divnorm_thompson_core.lean:368:11: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DivNormThompson.DivNormSys.F_antitone' depends on axioms: [propext]
+'DivNormThompson.DivNormSys.two_step_trapping' depends on axioms: [propext]
+'DivNormThompson.DivNormSys.box_invariant' depends on axioms: [propext]
+'DivNormThompson.DivNormSys.ratio_contraction_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormThompson.DivNormSys.fixed_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormThompson.period2_iff_vieta' depends on axioms: [propext]
+'DivNormThompson.duality_n1_n2' does not depend on any axioms
+'DivNormThompson.partial_sigma_n2_linear_escape' depends on axioms: [propext]
+'DivNormThompson.partial_sigma_n3_bits78_contraction' depends on axioms: [propext]
+'DivNormThompson.witness_sigma0_period2' does not depend on any axioms
+'DivNormThompson.witness_p2_bifurcation_and_wta' does not depend on any axioms
+'DivNormThompson.witness_qL_fails_on_LU' does not depend on any axioms
+derleme rc=0 sure=3s
+== divnorm_real_banach.lean sha256 6a2aac2a3c532266623c85c8e65d6c7afd878a9d7479b88c1f6d9bc409bc9adb satir 661
+'DivNormReal.System.p_eq_one_recovers_qW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormReal.System.dT_contraction_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormReal.System.exists_fixed_point_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormReal.System.exists_unique_fixed_point_and_global_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DivNormReal.sharpness_at_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+derleme rc=0 sure=11s
+== divnorm_p_gt_1_spectral.lean sha256 30ad95dd6f1d124a0c1d92d5393d20a029df5c5ff5a169a9f2a63d905307535b satir 1163
+'DivNormPgt1.jacobian_partial_at_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.similarity_eigenvalue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.period_doubling_eigenvalue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_threshold_p2_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_period2_global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_period2_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.witness_n3_qU_not_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.witness_n2_local_not_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+derleme rc=0 sure=34s
+== aksiyom dokumu
+'DivNormThompson.DivNormSys.F_antitone' depends on axioms: [propext]
+'DivNormThompson.DivNormSys.two_step_trapping' depends on axioms: [propext]
+'DivNormThompson.DivNormSys.box_invariant' depends on axioms: [propext]
+'DivNormThompson.DivNormSys.ratio_contraction_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormThompson.DivNormSys.fixed_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormThompson.period2_iff_vieta' depends on axioms: [propext]
+'DivNormThompson.duality_n1_n2' does not depend on any axioms
+'DivNormThompson.partial_sigma_n2_linear_escape' depends on axioms: [propext]
+'DivNormThompson.partial_sigma_n3_bits78_contraction' depends on axioms: [propext]
+'DivNormThompson.witness_sigma0_period2' does not depend on any axioms
+'DivNormThompson.witness_p2_bifurcation_and_wta' does not depend on any axioms
+'DivNormThompson.witness_qL_fails_on_LU' does not depend on any axioms
+'DivNormReal.System.p_eq_one_recovers_qW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormReal.System.dT_contraction_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormReal.System.exists_fixed_point_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormReal.System.exists_unique_fixed_point_and_global_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DivNormReal.sharpness_at_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.jacobian_partial_at_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.similarity_eigenvalue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.period_doubling_eigenvalue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_threshold_p2_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_period2_global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.n1_period2_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.witness_n3_qU_not_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivNormPgt1.witness_n2_local_not_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+== bagimsiz cekirdekler
+disa aktarim rc=0 satir=3237866 sure=20s
+cekirdek Lean default: KABUL 
+cekirdek Lean paranoid: KABUL 
+cekirdek lean4lean: KABUL checked 28158 declarations
+cekirdek nanoda: KABUL 
+cekirdek con-leche: KABUL con-leche: accepted 28161 declarations (--verified)
+cekirdek con-ron: KABUL con-ron: accepted 28161 declarations (--verified)
+cekirdek aksiyomlari: Uses axioms: propext, Classical.choice, Quot.sound | success
+cekirdek suresi 163s
+KAPI=GECTI (yalniz mekanik kosullar; ifade denetimi okurun isidir)

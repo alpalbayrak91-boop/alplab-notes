@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0",
+  "title": "Priority Commitments for Held-Back OEIS Sequence Candidates",
+  "author": "Alp Albayrak (Istanbul, Türkiye)",
+  "orcid": "0009-0008-9737-4477",
+  "date": "2026-12-20",
+  "algorithm": "SHA-256",
+  "salt_bits": 256,
+  "preimage_format": "canonical JSON {\"date\",\"definition\",\"salt_hex\",\"terms\"} (UTF-8 NFC, sort_keys=True, separators=(',',':'), ensure_ascii=False)",
+  "terms_capped_at": 30,
+  "count": 30,
+  "description": "Salted cryptographic timestamp commitments for 30 curated integer sequence candidates held privately while being manually reviewed and submitted to the OEIS (subject to the 3-pending-submission account limit). Each commitment hashes a canonical UTF-8 NFC JSON object containing a private 256-bit random salt_hex, the first up to 30 terms, the normalized definition, and the commitment date. Both the salt and preimage are disclosed upon manual submission or upon reasonable priority-verification request.",
+  "commitments": [
+    {
+      "commitment_id": "CMT-01",
+      "sha256": "230342df1fd2477ef2328ce798333f971c08660972856173e8a495525b44d7e8",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-02",
+      "sha256": "a6b08b374ed6db6d35ecc3fabbe72133c78eec24edfaf942d26ed16a821e6188",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-03",
+      "sha256": "6a29a7b45a92a3fa968718976bb2be0548eb692183a627a8f2796a354a01c084",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-04",
+      "sha256": "948543f964d0a6d606a00e4c972562de66d959baf4d75870cdb3333c58a69fc3",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-05",
+      "sha256": "bbd61b3dd5c06700fe072a26ac2f4035b9a676c792661a68573e53594b5325e4",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-06",
+      "sha256": "6a2fb495aa0bbd63042ffb5097a692eebf72516fef13329f14bc2dfde54c8502",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-07",
+      "sha256": "844b78ee9e37b65ddb5a3a9b762ecbe7e21926d4f9a03d9ef0c876e6d03f4f80",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-08",
+      "sha256": "ca2e6f9da0564f2f2e50e764ed9aaf057f30a99d88965b6b26e92ad5af341817",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-09",
+      "sha256": "b085f2a2921349d3f593df67e957cd4e812a305fa4775f5f1e2d439a601416cf",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-10",
+      "sha256": "08697334f76f4459fbc66a01a33047d0893cd09ff9d48be108772cd70218cca5",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-11",
+      "sha256": "9d3a9cef4e30f629b640eedeb13f15942e9d81e3d0286485c133b8ea41cc9ada",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-12",
+      "sha256": "5969840feb05ec80b2890732a795995d3d760313491372d3656928b052434d3f",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-13",
+      "sha256": "733c010eb17ea3cf702ef32c75a2fe2abcbf8d6deef40c52433a53824a2fb4f4",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-14",
+      "sha256": "fd1b4b90456457f09d2f6738c983eefe8ac1bffe1b59d245525b0da5cd615ec5",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-15",
+      "sha256": "7c84a0c88f5a2c42ed3e0f46cfe556342f47763b2a9ffb5cf87a79f85784dfef",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-16",
+      "sha256": "9289ec463a1b59765aadfa2a68958eee58feac5d55b57d49cb33429134f484cb",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-17",
+      "sha256": "cd73645b4af90bf9b356a14740cb1c31d28f6ed5b66f0bfe96e54e03ef8e4dff",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-18",
+      "sha256": "d47079146cb949cdfce91e7ae32f2a8315b180a41961579d94e9cf61753faa8d",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-19",
+      "sha256": "2fa21eb1bd6fd140e25f7d3e88691fa3c68c58238dfadcc73da8f0d0e63b0164",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-20",
+      "sha256": "ec57585bc50bbfb7d9a6db5922dfa3ea57498b2c71aa9dfcafc909ece97657dc",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-21",
+      "sha256": "6ae3c0fb73f8cfbf4cdb2dfb031378e65c245212000a61752fc35a45ef4c6776",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-22",
+      "sha256": "343b41bf6beb47bc72ebc9f54047bcbfc1275dbea8a99a6fe661e6c6b32dcdbb",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-23",
+      "sha256": "279d8948d76bac31527e258bc7371b0633bdda966a1507ad66c8d98b5f5fff2e",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-24",
+      "sha256": "f7a7717157e587c6154dfa513aa5bb795b3031ccb47227ef3e33b9a7dc4d4766",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-25",
+      "sha256": "605adc630a08bf4c603783393f35ced2fe487ac74a267bfcedaed5a30e3b58c2",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-26",
+      "sha256": "d36d6276cf3b42dd0d9a79826a435965b5031b61343162890255069d86061cc9",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-27",
+      "sha256": "e336833bb6b2b39fe9d8db4bd24841b2077f127f828ddd1bb9bd1e1197f9cf08",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-28",
+      "sha256": "8ef37f6f8b516c0534ae40b91d8a52f8f190e00b1c50a981504587deb7a573f6",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-29",
+      "sha256": "417de43256309f33189ad96f2031e2b1faffd2e307ac7d02076d1dc9ce45eb4f",
+      "date": "2026-12-20"
+    },
+    {
+      "commitment_id": "CMT-30",
+      "sha256": "54b2a010d0911735ebacfd5bc4f6a7ee89064dddc87cf30b734df5de1f6efcee",
+      "date": "2026-12-20"
+    }
+  ]
+}

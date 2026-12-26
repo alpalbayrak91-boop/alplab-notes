@@ -1,0 +1,40 @@
+[p=1] cases=5346, pairs=32076, alg_viol=0, max_alg=0.999999999661, log_viol=0, max_log=0.999999999894
+[p=0.1 ] viol=0, max(dF/(p*q_p*d))=0.999999998872
+[p=0.25] viol=0, max(dF/(p*q_p*d))=0.999999998790
+[p=0.5 ] viol=0, max(dF/(p*q_p*d))=0.999999999656
+[p=0.75] viol=0, max(dF/(p*q_p*d))=0.999999999945
+[p=0.9 ] viol=0, max(dF/(p*q_p*d))=0.999999999985
+[p=0.99] viol=0, max(dF/(p*q_p*d))=0.999999999987
+[sigma=0, p=1, n=1] b=1, sigma=0, v=1: 2 <-> 1/2 (EXACT)
+[sigma>0, p=2, n=1&2] b=6, sigma=2, v=1: 1 <-> 2; b^2*v=36 > 4*sigma^3=32 (EXACT)
+[q_L failure on [L,U]] qL=110/131 < emp=9/10 < qU=10/11 (EXACT)
+n=2, sigma=[1,0]: {'escape_zero_row': 4, 'period2': 4, 'converge': 6, 'escape_0_inf_slow': 2}
+n=3, sigma=[1,1,0]: {'escape_zero_row': 64, 'period2': 64, 'converge': 320, 'escape_0_inf_slow': 64}
+n=3, sigma=[1,0,0]: {'escape_zero_row': 120, 'period2': 112, 'escape_0_inf_slow': 100, 'converge': 178, 'escape_0_inf': 2}
+[global_rates 0<p<=1] trials=473, v_rate1=0, v_rate2=0, v_rate3=0
+[sharpness_at_U p=0.25] target=0.146446609407, emp=0.146446604843, ratio=0.999999968836
+[sharpness_at_U p=0.5 ] target=0.333333333333, emp=0.333333332048, ratio=0.999999996143
+[sharpness_at_U p=0.75] target=0.554097093777, emp=0.554097088351, ratio=0.999999990207
+[sharpness_at_U p=1.0 ] target=0.800000000000, emp=0.799999991252, ratio=0.999999989065
+[jacobian_identity p>1] systems=450, max_fd_err=9.295e-10
+[n=1 p=1.25] thresh=29.906976, below_gap=1.40e-05, above_2cycle=(1.69626,5.97355), resid=0.00e+00
+[n=1 p=1.5 ] thresh=10.392305, below_gap=6.50e-06, above_2cycle=(0.94236,2.80849), resid=4.44e-16
+[n=1 p=2.0 ] thresh=4.000000, below_gap=4.00e-06, above_2cycle=(0.64823,1.54266), resid=0.00e+00
+[n=1 p=2.5 ] thresh=2.390730, below_gap=3.49e-06, above_2cycle=(0.58664,1.20636), resid=1.11e-16
+[n=1 p=3.0 ] thresh=1.687500, below_gap=3.38e-06, above_2cycle=(0.57371,1.06420), resid=2.22e-16
+[n=1 p=4.0 ] thresh=1.053498, below_gap=3.51e-06, above_2cycle=(0.58610,0.94844), resid=1.11e-16
+[n=3 primitive witness] b=(7,7,7), sigma=(4,4,4), V=J3, p=2: x*=(1,1,1), p*qU=294/211 (1.393365) > 1, p*qL=1.220391 > 1, p*rho(A*)=6/7 (0.857143) < 1, conv_err=2.22e-16
+[n=3 nilpotent witness] b=(2,2,2), sigma=(1,1,1), V=shift, p=2: p*qU=8/5 > 1, p*rho(A*)=0 < 1, 3-step exact err=0.00e+00
+[n=2 symmetric saddle] x_sym=1.456164246136, p*rho(A*_sym)=1.029223835909 > 1
+[n=2 fixed point (1,2)] A*=[[0,2/3],[1/3,0]], rho^2=2/9, p*rho(A*)=2*sqrt(2)/3=0.942809041582 < 1
+[n=2 fixed point (2,1)] A*=[[0,1/3],[2/3,0]], rho^2=2/9, p*rho(A*)=2*sqrt(2)/3=0.942809041582 < 1
+[n=2 basin Q2 (x1<x_sym<x2) -> (1,2)] 108/108
+[n=2 basin Q4 (x2<x_sym<x1) -> (2,1)] 108/108
+[n=2 basin Q1_Q3 (same side of x_sym) -> (1,1)<->(2,2)] 360/360
+[n=2 basin max_err] {'(1,2)': 3.1086244689504383e-15, '(2,1)': 3.1086244689504383e-15, '(1,1)<->(2,2)': 3.1086244689504383e-15}
+[n=2 traj Q2_to_1_2] x0=[0.5, 3.0] -> x1500=(1.000000000000,2.000000000000), x1501=(1.000000000000,2.000000000000)
+[n=2 traj Q2_extreme] x0=[0.01, 100.0] -> x1500=(1.000000000000,2.000000000000), x1501=(1.000000000000,2.000000000000)
+[n=2 traj Q4_to_2_1] x0=[3.0, 0.5] -> x1500=(2.000000000000,1.000000000000), x1501=(2.000000000000,1.000000000000)
+[n=2 traj Q4_extreme] x0=[100.0, 0.01] -> x1500=(2.000000000000,1.000000000000), x1501=(2.000000000000,1.000000000000)
+[n=2 traj Q3_to_p2] x0=[0.5, 0.6] -> x1500=(1.000000000000,1.000000000000), x1501=(2.000000000000,2.000000000000)
+[n=2 traj Q1_to_p2] x0=[3.0, 4.0] -> x1500=(2.000000000000,2.000000000000), x1501=(1.000000000000,1.000000000000)

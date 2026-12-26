@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "title": "Effective Long-Column Strips for Sundaram's Conjecture (v1.0.2): Unconditional Hook Strip, κ ≤ 4 Closure, Lean 4 RevLex Core, and Reduction of T4 Positivity to a Single Open Block",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "publication_date": "2026-12-25",
+    "version": "1.0.2",
+    "language": "eng",
+    "license": "cc-by-4.0",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Türkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "keywords": [
+      "Sundaram's conjecture",
+      "symmetric group character table",
+      "partial row sums",
+      "reverse-lexicographic order",
+      "Jacobi-Trudi identity",
+      "Lean 4",
+      "formal verification",
+      "combinatorial injection",
+      "integer partitions"
+    ],
+    "description": "<p>This archive provides a research summary note and partial verification package addressing the effective long-column strip λ = (n − κ, α)' of Sundaram's Conjecture on unweighted partial row sums in the character table of S_n (Sundaram 2018/2019, arXiv:1808.01416; asymptotic form proved by Lijie Yang, Dec 2026, arXiv:2612.28218v1 without an effective long-column threshold). Full proofs of Theorems 1–8D and the multi-branch combinatorial injections appear in the companion manuscript.</p><p><strong>Summary of unconditional results:</strong> (1) Pure Lean 4 Core formalization (0 Mathlib imports, 0 sorry, standard axioms only) of Universal Reverse-Lexicographic Insertion Monotonicity, sign-parity shift, and the Hockey-Stick identity; (2) complete unconditional closure of κ = 2, 3, 4 (10 infinite families) for all n ≥ 1; (3) Effective Fixed-κ Long-Column Theorem; (4) universal SYT descent/subshape bounds G_α(φ⁻¹) ≥ 0.135956 f^α φ^κ &gt; 0 and positive tail c_s(α) &gt; 0 for s ≥ ⌈3.5κ⌉; (5) unconditional effective strip κ ≤ (1/2) ln n (for n ≥ C_0 κ² 2^{7κ/4} with explicit computable constant C_0 &gt; 0) for the hook family α = (1^κ); and (6) reduction of T_4(m, τ) ≥ 0 (m ≥ 5) to four pure-β_k inequalities (A)–(D) with unconditional proofs of (A), (B), (C) for all k ≥ 1, plus (D) for k ≤ 17 and boundary b = k for all odd k ≥ 19.</p><p><strong>Single remaining open block:</strong> The general-α effective strip κ ≤ (1/2) ln n (Theorem 8D) remains conditional solely on the open interior block (D-Interior) (odd k ≥ 19, odd 3 ≤ b ≤ k − 2, N ≥ k + 1 + b). Exact local-kernel and shifted-injection obstructions are documented.</p><p><strong>Scope of bundled verification &amp; AI-Assistance Disclosure:</strong> Large language models assisted with proof drafting, Lean 4 formalization, and verification scripting. Every Lean theorem in sundaram_revlex_mono.lean was independently verified by the Lean 4 kernel (exit_code = 0, zero sorry, standard axioms only). The zero-dependency Python script verify_sundaram_effective_strip.py independently verifies six computational blocks from Sections 4–6: T_4 DP for 5 ≤ m ≤ 35, the Theorem 9.1 polynomial P(q) and finite d_j(M) for j ∈ [18,22], M ∈ [4,35], Corollary 9.4 base cases up to N ≤ 3700 (including F_{T_4}(k,m) ≥ 0 for k ≤ 17, m ∈ [5,3700], even-k d_k(M) for M ≥ 16, 45 (C) pairs, and 36 (D) pairs), Open Block (D-Interior) boundary margins for k ∈ {19,21,25}, the K(k,b;q) kernel and single-layer d_j(M) monotonicity obstructions, and the Section 4 hook-family coefficient identity c_s((1^κ)) = (−1)^{κ−s} q_odd(s) (κ ≤ 12) together with Q_odd(φ⁻¹) ≈ 3.9854 and φ_4⁴ ≈ 3.6297. Final scientific responsibility rests with the author.</p><p><strong>Terms of Use &amp; New Record Justification:</strong> Published strictly for civilian, non-military open science under Zenodo Terms of Use v1.3. No prior Zenodo record exists for this study, so v1.0.2 is created as a new record.</p>"
+  }
+}

@@ -1,17 +1,25 @@
-# AlpLab notes
+# AlpLab Notes
 
-Smaller works and work in progress.
+Technical notes, formal verification artifacts, experimental protocols, datasets, and software snapshots from AlpLab (`Alp Albayrak`). Each folder contains a concise English `README.md` (with English translations where the original note was in Turkish) and the byte-for-byte original archive files under `zenodo/`.
 
-| Folder | What it is | Status |
+| Title | Result | Status |
 |---|---|---|
-| [zapbench-cpu-linear-baseline](zapbench-cpu-linear-baseline) | A linear model for the ZAPBench zebrafish brain activity benchmark that runs on 2 CPU cores in about 11 minutes. Slightly better than the official linear baseline (MAE 0.02536 vs 0.02548), behind the nonlinear models. One seed. | Finished |
-| [regret-reversal-protocol-tr](regret-reversal-protocol-tr) | Plan, participant materials and analysis code for a regret experiment. In Turkish. | No participant data collected |
-| [mod8-even-cycle-runs](mod8-even-cycle-runs) | Two linear lower bounds for runs of consecutive even cycle lengths through an edge of a 3-connected cubic graph fail along explicit infinite sequences. Written proof, graph certificates and Python checks; Lean covers only the arithmetic. | Not peer reviewed |
-| [cubic-no-cycles-mod-k-lean](cubic-no-cycles-mod-k-lean) | Lean 4 proof that for every k ≥ 5 there are arbitrarily large 2-connected cubic graphs with no cycle of length divisible by k, with a Python check on 30 graphs. | Not peer reviewed |
-| [xladder-cycle-lengths-lean](xladder-cycle-lengths-lean) | Lean 4 (Mathlib) description of all cycle lengths of the X-ladder graphs, with a brute-force Python check. | Not peer reviewed |
+| [X-Ladder Cubic Graphs (G_M) in Lean 4](xladder-cycle-lengths-lean/) | Lean 4 + Mathlib proof of the exact cycle-length spectrum, 2-connectivity, and mod-k cycle avoidance (including odd-M mod 8) for 2-connected cubic X-ladder graphs G_M. | Complete Lean 4 + Mathlib formalization (6-kernel verified; no PDF) |
+| [ogham-audit (v0.1.2)](ogham-audit-v012/) | Zero-dependency Python CLI auditing early medieval Ogham stroke cost, stone-clustered editorial bracketing bias (21 vs. 4 stones, p = 9.11e-4), and 3D arris-vs-face roughness (N = 24 stones; N = 18 dimension-verified). | Software snapshot (active repo: alpalbayrak91-boop/ogham-audit) |
+| [Effective Long-Column Strips for Sundaram's Conjecture (v1.0.2)](sundaram-effective-strips/) | Research summary note with a pure Lean 4 Core reverse-lexicographic monotonicity lemma, an unconditional logarithmic hook strip, and a reduction of T_4 positivity to one open interior block (D-Interior). | Partial proof & summary note (D-Interior block open in v1.0.2; no PDF) |
+| [Power-TRACE on the PERM Four-Tissue Benchmark (v1.0.0)](powertrace-perm-commentary/) | Methodological evaluation of Power-TRACE across four lineage-barcoded scRNA-seq tissues in PERM, isolating clone-size dilution, state-axis false positives, and expression-depth confounding via raw-UMI binomial thinning. | Methodological commentary & diagnostic scripts (companion to marrlab/PERM#1; no PDF) |
+| [Sublinear Refutation of Even Cycle Run Bounds in 3-Connected Cubic Graphs](mod8-even-cycle-runs/) | Refutes conjectured linear lower bounds on consecutive even cycle runs through an edge in general and bipartite 3-connected cubic graphs via iterated 3-sums from Petersen and Georges-Kelmans GK50 seeds. | Complete proof note + certificates + arithmetic Lean 4 checks (no PDF) |
+| [2-Connected Cubic Graphs Avoiding Cycles Divisible by k (k >= 5) in Pure-Init Lean 4](cubic-no-cycles-mod-k-lean/) | Mathlib-free Pure-Init Lean 4 formalization (29 modules, 7,447 lines, 6-kernel verified) proving arbitrarily large 2-connected cubic graphs without cycles of length 0 mod k exist for every k >= 5. | Complete Pure-Init Lean 4 formalization (Zenodo 25632710 retracted 2026-12-26; preserved here) |
+| [ZAPBench CPU-Only Exact-Gram Ridge + L1 Linear Baseline](zapbench-cpu-linear-baseline/) | Two-core CPU streaming Ridge warm-start plus 500-step L1 linear model (10.6 min) slightly improves on the official ICLR 2025 JAX C=256 linear baseline across all four MAE summary metrics (in8 0.02536 vs 0.02548), behind nonlinear baselines. | Finished baseline note (Zenodo 25628909 retracted 2026-12-26; single seed) |
+| [Parity-Preserving C-Reducibility for Planar Vizing's Conjecture (Delta = 6)](planar-vizing6-c-reducibility/) | C++17 certificate generators and zero-shared-code Python/C++ verifiers establishing parity-preserving C-reducibility exclusions (24 (5,5)-triangle configurations, 2,520 consecutive 5-5-5 states, and 1,719 degree-2 triangle-cluster states) for planar Delta = 6 edge-coloring. | Partial structural reduction & computational certificates (open opp 5-6-5 cluster remains; no PDF) |
+| [Regret Reversal 2x2 Pre-Frozen Experimental Protocol & Tobit Recovery](regret-reversal-protocol-tr/) | Pre-frozen 2x2 + zero-agency experimental protocol, participant materials (EN + original TR), local browser dry-run tool, and synthetic Tobit model-recovery script (90-100% BIC recovery across Boltzmann, top-1, and top-2; zero human data). | Pre-frozen protocol only — no human participant data collected (Zenodo 25622559 retracted 2026-12-26) |
+| [Divisive Normalization–Thompson Bridge (v1.0.0)](divnorm-thompson-bridge/) | 26 Lean 4 theorems (6-kernel verified) connecting discrete-time Carandini-Heeger divisive normalization to Thompson-metric contraction, plus an exact rational V > 0 unique-fixed-point counterexample to global convergence (EN + original TR). | Technical note & Lean 4 archive (EN translation + TR original; no PDF) |
+| [AI-Assisted Integer Sequence Candidates & Salted Commitments (v1.0.0)](oeis-candidates-commitments/) | Open archive of 1,160 AI-assisted integer sequence candidates (plus 111 quarantined entries and 291/1,271 bounded verification logs) and 30 salted SHA-256 priority commitments published in lieu of bulk OEIS submission. | Dataset & hash-commitment archive (22.9% verified; majority unreviewed) |
+| [risky-choice-compact-formula (v1.0.0)](risky-choice-compact-formula/) | 8-parameter and 12-parameter closed-form behavioral formulas fitted on choices13k (9,831 risky-choice problems, 50 splits) and evaluated zero-shot out-of-distribution on the 2018 CPC18 calibration benchmark. | Software & empirical model snapshot (active repo: alpalbayrak91-boop/risky-choice-compact-formula) |
 
-The last three folders were first published on Zenodo on 25 and 26 December 2026 (records 25634301, 25632710 and 25650981) and were moved here on 26 December 2026. Their files are unchanged, so `sha256sum -c SHA256SUMS.txt` still works in each folder. All three are under CC BY 4.0.
+## License and Citation
 
-AI models helped write the code and the text. Each folder says how, and lists its licence.
-
-Alp Albayrak, Istanbul
+- **Text, documentation, protocols, and AlpLab-authored datasets:** [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/) — attribution required.
+- **Software, scripts, and Lean 4 formalizations:** [MIT License](LICENSE).
+- **Third-party derived data:** Upstream license and attribution terms are preserved where noted in subfolder `README.md` / `LICENSE` files.
+- **How to cite:** Use [`CITATION.cff`](CITATION.cff) (or GitHub's *Cite this repository* button), citing Alp Albayrak and the specific subfolder or archival DOI.
