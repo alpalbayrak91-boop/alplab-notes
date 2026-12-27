@@ -1,0 +1,77 @@
+{
+  "cohort_id": "dandi000008_room_temp_25C_v2",
+  "diagnostic_v1_strict_on_v2_cohort": "22/129 (17.05%)",
+  "downloaded_ok_n": 135,
+  "eligible_n": 129,
+  "enrolled_n": 135,
+  "exploratory_global3_holm": {
+    "H1_v2": 8.367752861258086e-09,
+    "H2_v2": 1.3156423117050674e-09,
+    "H4_v2": 8.367752861258086e-09
+  },
+  "ineligible_n": 6,
+  "manifest_sha256": "548c2af9f8bb031baf6ce20b363c89e77edb5cd04cba2b4603b2114691815e6f",
+  "plan_sha256": "cbfa951e0b99cc4157e45fd8fff5305f2d7e87879474a378b76433a8bef07e80",
+  "primary_endpoint": {
+    "confirmed_primary_alpha_0_05": true,
+    "exploratory_p_holm_global3": 8.367752861258086e-09,
+    "id": "H4_v2",
+    "k": 16,
+    "metric": "REV_CLEAN_V2",
+    "n": 129,
+    "p_raw": 8.227608932220947e-09,
+    "pct": 12.4,
+    "wilson_95": [
+      7.78,
+      19.2
+    ]
+  },
+  "rev_clean_v2_subjects": [
+    "sub-mouse-ANUPT",
+    "sub-mouse-DFYAE",
+    "sub-mouse-DMKCA",
+    "sub-mouse-DOFVQ",
+    "sub-mouse-DYNRZ",
+    "sub-mouse-EFCUW",
+    "sub-mouse-ELRNU",
+    "sub-mouse-HDBFV",
+    "sub-mouse-JYRHH",
+    "sub-mouse-NGMHT",
+    "sub-mouse-PEXPN",
+    "sub-mouse-SOYWW",
+    "sub-mouse-TYCES",
+    "sub-mouse-VUFAE",
+    "sub-mouse-ZQHAI",
+    "sub-mouse-ZWNGI"
+  ],
+  "secondary_endpoints_holm": [
+    {
+      "confirmed_secondary_fwer_0_05": true,
+      "id": "H1_v2",
+      "k": 122,
+      "n": 129,
+      "p_holm_secondary": 4.183876430629043e-09,
+      "p_raw": 4.183876430629043e-09,
+      "pct": 94.57,
+      "wilson_95": [
+        89.22,
+        97.35
+      ]
+    },
+    {
+      "confirmed_secondary_fwer_0_05": true,
+      "id": "H2_v2",
+      "k": 57,
+      "n": 129,
+      "p_holm_secondary": 8.770948744700448e-10,
+      "p_raw": 4.385474372350224e-10,
+      "pct": 44.19,
+      "wilson_95": [
+        35.91,
+        52.8
+      ]
+    }
+  ],
+  "total_bytes": 1210308368,
+  "total_qc_pos_sweeps": 9152
+}

@@ -1,0 +1,45 @@
+{
+  "cohort_id": "allen_celltypes_long_square_v1",
+  "family_wise_error_control": "Holm-Bonferroni across H1-H4 at alpha = 0.05",
+  "frozen_before_audit_download_utc": "2026-12-23T00:58:00Z",
+  "frozen_hypotheses_sha256": "ef12bc04936b99d4a9de71b23fab6d22d01798e00ddec6d428dfc015489ced27",
+  "hypotheses": [
+    {
+      "alternative": "p(REV_CLEAN) < 0.10",
+      "discovery_observed": "0/47 (0.0%, donor-boot 95% CI [0.0%, 0.0%])",
+      "id": "H1",
+      "metric": "REV_CLEAN proportion among eligible cells",
+      "name": "Rarity of unconfounded steady-state ISI reversal (REV_CLEAN < 10%)",
+      "null": "p(REV_CLEAN) >= 0.10",
+      "test": "One-sided donor-cluster bootstrap / exact binomial test against p0=0.10"
+    },
+    {
+      "alternative": "p(I_min == I_max_sust) > 0.75",
+      "discovery_observed": "44/47 (93.6%)",
+      "id": "H2",
+      "metric": "Proportion of eligible cells with no higher sustained sweep above I_min (I - I_min >= 20 pA)",
+      "name": "Allen Long Square dynamic-range ceiling (I_min == I_max_sust > 75%)",
+      "null": "p(I_min == I_max_sust) <= 0.75",
+      "test": "One-sided exact binomial + donor-cluster bootstrap against p0=0.75"
+    },
+    {
+      "alternative": "median(slope_hi / slope_lo) < 1.0",
+      "discovery_observed": "35/47 (74.5%) sublinear, median ratio 0.685",
+      "id": "H3",
+      "metric": "slope_hi / slope_lo of f_ss(I) = 1000/ISI_ss(I) over upper vs lower half of sustained current range",
+      "name": "Widespread steady-state f-I sublinearity / rate saturation (slope_hi/slope_lo < 1.0)",
+      "null": "median(slope_hi / slope_lo) >= 1.0",
+      "test": "One-sided Wilcoxon signed-rank on donor-averaged log(slope_hi/slope_lo) < 0"
+    },
+    {
+      "alternative": "p(within_sweep_adapt >= 1.5x) > p(REV_SS_10)",
+      "discovery_observed": "39/46 (84.8%, med 2.27x) vs 1/47 (2.1%)",
+      "id": "H4",
+      "metric": "Paired difference between within-sweep adaptation (ISI_late/ISI_first >= 1.5x at I_min) and REV_SS_10",
+      "name": "Within-sweep adaptation dominates over across-current steady-state reversal",
+      "null": "p(within_sweep_adapt >= 1.5x) <= p(REV_SS_10)",
+      "test": "One-sided paired exact McNemar test (and donor-level paired sign test)"
+    }
+  ],
+  "plan_sha256": "d89449dfb1c0a54dc5af5fb1ba19fbf92218e1c49f7da2f31dd039e145462cfc"
+}

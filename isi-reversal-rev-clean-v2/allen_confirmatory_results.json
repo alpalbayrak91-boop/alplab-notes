@@ -1,0 +1,100 @@
+{
+  "audit": {
+    "H1": {
+      "confirmed": true,
+      "k_clean_cells": "0/48",
+      "k_clean_donors": "0/42",
+      "p_cell": 0.006363,
+      "p_donor": 0.011973,
+      "p_donor_holm": 0.011973,
+      "wilson_95ci": [
+        0.0,
+        0.0741
+      ]
+    },
+    "H2": {
+      "confirmed": true,
+      "donor_boot_95ci": [
+        0.8667,
+        1.0
+      ],
+      "k_ceiling_cells": "45/48 (93.8%)",
+      "k_ceiling_donors": "39/42 (92.9%)",
+      "p_cell": 0.000788,
+      "p_donor": 0.003031,
+      "p_donor_holm": 0.006062
+    },
+    "H3": {
+      "confirmed": true,
+      "iqr_ratio": [
+        0.5867,
+        0.9304
+      ],
+      "median_ratio": 0.7287,
+      "n_donors_pos_ratio": 40,
+      "n_sublinear_cells": "38/48 (79.2%)",
+      "p_donor_holm": 3e-06,
+      "p_donor_wilcoxon": 1e-06
+    },
+    "H4": {
+      "adapt_only_vs_rev_only_cells": "39 vs 0",
+      "confirmed": true,
+      "donor_pos_vs_neg": "35 vs 0",
+      "p_cell_mcnemar": 0.0,
+      "p_donor_holm": 1e-10,
+      "p_donor_sign": 0.0
+    },
+    "n_elig_cells": 48,
+    "n_elig_donors": 42,
+    "split": "audit"
+  },
+  "discovery": {
+    "H1": {
+      "confirmed": true,
+      "k_clean_cells": "0/47",
+      "k_clean_donors": "0/42",
+      "p_cell": 0.00707,
+      "p_donor": 0.011973,
+      "p_donor_holm": 0.011973,
+      "wilson_95ci": [
+        0.0,
+        0.0756
+      ]
+    },
+    "H2": {
+      "confirmed": true,
+      "donor_boot_95ci": [
+        0.8605,
+        1.0
+      ],
+      "k_ceiling_cells": "44/47 (93.6%)",
+      "k_ceiling_donors": "39/42 (92.9%)",
+      "p_cell": 0.00099,
+      "p_donor": 0.003031,
+      "p_donor_holm": 0.006062
+    },
+    "H3": {
+      "confirmed": true,
+      "iqr_ratio": [
+        0.5029,
+        1.0122
+      ],
+      "median_ratio": 0.6846,
+      "n_donors_pos_ratio": 41,
+      "n_sublinear_cells": "35/47 (74.5%)",
+      "p_donor_holm": 0.000545,
+      "p_donor_wilcoxon": 0.000182
+    },
+    "H4": {
+      "adapt_only_vs_rev_only_cells": "39 vs 0",
+      "confirmed": true,
+      "donor_pos_vs_neg": "35 vs 0",
+      "p_cell_mcnemar": 0.0,
+      "p_donor_holm": 1e-10,
+      "p_donor_sign": 0.0
+    },
+    "n_elig_cells": 47,
+    "n_elig_donors": 42,
+    "split": "discovery"
+  }
+}

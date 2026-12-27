@@ -1,0 +1,59 @@
+{
+  "REV_CLEAN_V2_rules": {
+    "baseline": "I_min_v2 = argmin(isi_ss_ms) over full_reg (ties by lowest amp_pa); requires >= 2 sweeps in full_reg",
+    "full_reg": "sustained AND t_last_rel >= 0.51s AND n_spikes >= 8 AND isi_ss_ms is not None AND isi_all_ms is not None AND 0.5 <= (isi_ss_ms / isi_all_ms) <= 2.0",
+    "guards": "|ap_peak_med(min) - ap_peak_med(rev)| < 10.0 mV AND within_sweep_ap_drop(rev) < 15.0 mV AND |trough_med(rev) - trough_med(min)| < 5.0 mV AND |pre_vm(rev) - pre_vm(min)| <= 5.0 mV AND n_spikes(rev) <= n_spikes(min) AND isi_all_ms(rev) >= isi_all_ms(min)",
+    "reversal": "Exists I_rev in full_reg with I_rev - I_min_v2 >= 20 pA AND isi_ss_ms(I_rev) >= 1.10 * isi_ss_ms(I_min_v2)"
+  },
+  "calibration_verified_on": "DANDI:000008 sub-mouse-ANUPT sample-4 (I_min=1020.0 pA, ISI_min=52.44 ms, n_clean=10, first_I_rev=1060.0 pA, ratio=1.1045, ap_drop=+1.16 mV)",
+  "cell_inclusion": {
+    "min_current_span_pa": 60.0,
+    "min_sustained_current_levels": 4
+  },
+  "cohort_id": "dandi000035_phys_temp_34C",
+  "confirmatory_hypotheses": [
+    {
+      "description": "REV_CLEAN_V2 survives at physiological temperature (33-34 C): cell-level prevalence > 0.02 (one-sided exact binomial), plus mouse-level consistency across 8 mice",
+      "id": "H1_pt",
+      "test": "exact_binomial_greater(p0=0.02)"
+    },
+    {
+      "description": "Burstiness (m1_patchseq_phys_temp_ephys_features.csv) is higher in REV_CLEAN_V2+ than REV_CLEAN_V2- cells at 33-34 C (external replication of T3)",
+      "id": "H2_pt",
+      "test": "mannwhitneyu_greater"
+    },
+    {
+      "description": "Access Resistance (MOhm) confounder test: check whether REV_CLEAN_V2+ differs from REV_CLEAN_V2- in Access Resistance",
+      "id": "H3_pt",
+      "test": "mannwhitneyu_two_sided"
+    }
+  ],
+  "dandiset": "DANDI:000035/0.211014.0808",
+  "mouse_overlap_with_000008": 0,
+  "multiplicity": "Holm-Bonferroni across H1_pt, H2_pt (confirmatory directional endpoints) at FWER <= 0.05; H3_pt reported unadjusted (conservative for confounder detection, two-sided) and also in global Holm-3",
+  "plan_sha256": "7498c4d8beea7667a24012afb25794e9483b4a49775a8c244cffd3db34571d89",
+  "pre_stated_limitations": [
+    "Only 8 unique mice (185 cells clustered within 8 mice): cell-level tests will be paired with mouse-level breakdown and cluster-aware checks.",
+    "Zero Lamp5 cells in DANDI:000035 (Sst=110, IT=43, ET=12, Pvalb=10, NP=2, low_quality=8): Lamp5 enrichment cannot be tested in this dataset."
+  ],
+  "reference_room_temp_dandiset": "DANDI:000008/0.211014.0809",
+  "sweep_inclusion": {
+    "positive_current_only": true,
+    "pre_vm_mv_range": [
+      -95.0,
+      -40.0
+    ],
+    "steady_state_min_isis": 2,
+    "steady_state_window_rel_s": [
+      0.15,
+      0.6
+    ],
+    "step_duration_s_range": [
+      0.55,
+      0.65
+    ],
+    "sustained_firing_min_last_spike_rel_s": 0.3,
+    "sustained_firing_min_spikes": 5
+  },
+  "temperature_condition_c": "33-34"
+}

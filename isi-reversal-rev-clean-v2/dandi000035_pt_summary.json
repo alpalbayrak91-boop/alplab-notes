@@ -1,0 +1,295 @@
+{
+  "H1_pt_binom_p_raw": 0.023203652739889395,
+  "H1_pt_high_quality_only": {
+    "binom_p_gt_002": 0.11265,
+    "k": 6,
+    "n": 164,
+    "rate": 0.0366
+  },
+  "H1_pt_holm2": 0.023203652739889395,
+  "H1_pt_holm3": 0.04640730547977879,
+  "H1_pt_verdict": "Borderline significant in pre-frozen cell-level test (p=0.0232); fragile in sensitivity analyses because excluding low-quality RNA cells yields 6/164 (3.66%, p=0.1127) and the 8-mouse cluster-bootstrap 95% CI lower bound is 1.87% ([1.87%, 7.14%]).",
+  "H2_pt_burstiness": {
+    "post_hoc_cluster_sensitivity": {
+      "cluster_bootstrap_8mice_20000": {
+        "auc_95_ci": [
+          0.5177,
+          0.9006
+        ],
+        "auc_p_le_05": 0.0165,
+        "degenerate_k0_fraction": 0.0005,
+        "mean_diff_95_ci": [
+          0.0137,
+          0.4663
+        ],
+        "mean_diff_p_le_0": 0.0186,
+        "med_diff_95_ci": [
+          0.0,
+          0.5518
+        ],
+        "med_diff_p_le_0": 0.0446
+      },
+      "leave_one_mouse_out": [
+        {
+          "auc": 0.7219,
+          "dropped_mouse": "mouse_INETJ",
+          "k_dropped": 0,
+          "mean_diff": 0.2307,
+          "n_neg": 140,
+          "n_pos": 7,
+          "p_one_sided": 0.01674
+        },
+        {
+          "auc": 0.8146,
+          "dropped_mouse": "mouse_KIYRP",
+          "k_dropped": 1,
+          "mean_diff": 0.3211,
+          "n_neg": 151,
+          "n_pos": 6,
+          "p_one_sided": 0.00232
+        },
+        {
+          "auc": 0.7582,
+          "dropped_mouse": "mouse_MITSU",
+          "k_dropped": 1,
+          "mean_diff": 0.2695,
+          "n_neg": 143,
+          "n_pos": 6,
+          "p_one_sided": 0.00733
+        },
+        {
+          "auc": 0.726,
+          "dropped_mouse": "mouse_NDKCQ",
+          "k_dropped": 0,
+          "mean_diff": 0.2329,
+          "n_neg": 146,
+          "n_pos": 7,
+          "p_one_sided": 0.0151
+        },
+        {
+          "auc": 0.7681,
+          "dropped_mouse": "mouse_SCEAC",
+          "k_dropped": 2,
+          "mean_diff": 0.3126,
+          "n_neg": 141,
+          "n_pos": 5,
+          "p_one_sided": 0.00892
+        },
+        {
+          "auc": 0.7634,
+          "dropped_mouse": "mouse_UEQOU",
+          "k_dropped": 0,
+          "mean_diff": 0.2775,
+          "n_neg": 144,
+          "n_pos": 7,
+          "p_one_sided": 0.00355
+        },
+        {
+          "auc": 0.7062,
+          "dropped_mouse": "mouse_WPOGH",
+          "k_dropped": 1,
+          "mean_diff": 0.2113,
+          "n_neg": 139,
+          "n_pos": 6,
+          "p_one_sided": 0.03417
+        },
+        {
+          "auc": 0.6771,
+          "dropped_mouse": "mouse_ZUDOB",
+          "k_dropped": 2,
+          "mean_diff": 0.1649,
+          "n_neg": 144,
+          "n_pos": 5,
+          "p_one_sided": 0.07268
+        }
+      ],
+      "mouse_level_paired_5mice": {
+        "mean_of_mouse_diffs": 0.2033,
+        "n_positive_diffs": 3,
+        "sign_p_one_sided": 0.5,
+        "wilcoxon_p_one_sided": 0.1562
+      },
+      "n_mice_total": 8,
+      "n_mice_with_valid_pos": 5,
+      "per_mouse_valid_burstiness": [
+        {
+          "diff_mean": null,
+          "k_pos": 0,
+          "mouse_id": "mouse_INETJ",
+          "n_valid": 24,
+          "neg_mean": 0.0689,
+          "pos_vals": []
+        },
+        {
+          "diff_mean": -0.0989,
+          "k_pos": 1,
+          "mouse_id": "mouse_KIYRP",
+          "n_valid": 14,
+          "neg_mean": 0.0989,
+          "pos_vals": [
+            0.0
+          ]
+        },
+        {
+          "diff_mean": 0.1404,
+          "k_pos": 1,
+          "mouse_id": "mouse_MITSU",
+          "n_valid": 22,
+          "neg_mean": 0.3687,
+          "pos_vals": [
+            0.5091
+          ]
+        },
+        {
+          "diff_mean": null,
+          "k_pos": 0,
+          "mouse_id": "mouse_NDKCQ",
+          "n_valid": 18,
+          "neg_mean": 0.0341,
+          "pos_vals": []
+        },
+        {
+          "diff_mean": -0.051,
+          "k_pos": 2,
+          "mouse_id": "mouse_SCEAC",
+          "n_valid": 25,
+          "neg_mean": 0.4704,
+          "pos_vals": [
+            0.1433,
+            0.6956
+          ]
+        },
+        {
+          "diff_mean": null,
+          "k_pos": 0,
+          "mouse_id": "mouse_UEQOU",
+          "n_valid": 20,
+          "neg_mean": 0.3743,
+          "pos_vals": []
+        },
+        {
+          "diff_mean": 0.4974,
+          "k_pos": 1,
+          "mouse_id": "mouse_WPOGH",
+          "n_valid": 26,
+          "neg_mean": 0.0544,
+          "pos_vals": [
+            0.5518
+          ]
+        },
+        {
+          "diff_mean": 0.5288,
+          "k_pos": 2,
+          "mouse_id": "mouse_ZUDOB",
+          "n_valid": 22,
+          "neg_mean": 0.1229,
+          "pos_vals": [
+            0.817,
+            0.4864
+          ]
+        }
+      ],
+      "subgroup_checks": {
+        "excl_low_quality_p_one_sided": 0.02506,
+        "within_Sst_mouse_spread": "4/4 Sst positives in 4 distinct mice (KIYRP=0.0, SCEAC=0.6956, WPOGH=0.5518, ZUDOB=0.8170)",
+        "within_Sst_only_p_one_sided": 0.001
+      },
+      "within_mouse_stratified_permutation_50000": {
+        "mean_diff_p_one_sided": 0.02422,
+        "van_elteren_ranksum_p_one_sided": 0.04612
+      }
+    },
+    "pre_frozen_cell_level": {
+      "auc": 0.7443,
+      "mean_diff": 0.2538,
+      "mean_neg": 0.2038,
+      "mean_pos": 0.4576,
+      "med_neg": 0.0,
+      "med_pos": 0.5091,
+      "n_neg": 164,
+      "n_pos": 7,
+      "p_holm2": 0.016128612853603612,
+      "p_holm3": 0.024192919280405418,
+      "p_raw": 0.008064306426801806
+    },
+    "verdict": "Significant in pre-frozen cell-level Mann-Whitney test (n=7 vs 164; 8th positive cell 20200406_sample_4 in mouse_WPOGH has Burstiness=NaN; p_holm2=0.0161), and supported by within-mouse stratified permutation (p=0.0242/0.0461) and mean/AUC cluster bootstrap; however partially fragile under leave-one-mouse-out (dropping mouse_ZUDOB gives p=0.0727), paired mouse-level tests (3/5 positive mice, sign test p=0.5000, exact one-sided Wilcoxon signed-rank p=5/32=0.15625), median-difference cluster-bootstrap CI [0.0000, +0.5518] touching 0, and small sample size (n=7 positive cells across 8 mice)."
+  },
+  "H3_pt_access_resistance": {
+    "med_neg_mohm": 18.27,
+    "med_pos_mohm": 21.0,
+    "n_neg": 164,
+    "n_pos": 8,
+    "p_holm3": 0.15620418491022564,
+    "p_raw_two_sided": 0.15620418491022564
+  },
+  "cross_cohort_rate_association_000035_vs_000008": {
+    "all_25C_000008": "30/257 (11.67%)",
+    "all_34C": "8/172 (4.65%)",
+    "fisher_or_all": 0.369,
+    "fisher_or_subtype_matched": 0.371,
+    "fisher_p_all": 0.014427914078413389,
+    "fisher_p_subtype_matched": 0.049935452232311474,
+    "interpretation_caveat": "Cross-cohort observational association only; NOT direct Q10 channel-kinetics evidence due to potential differences in recording selection, protocol details, and 8-mouse sample composition.",
+    "subtype_matched_25C_Sst_IT_ET_Pvalb": "17/181 (9.39%)",
+    "subtype_matched_34C_Sst_IT_ET_Pvalb": "6/162 (3.70%)"
+  },
+  "dandi000636_lamp5_3nwb_gate": {
+    "cells": [
+      {
+        "I_max_pa": 110.0,
+        "db_collapse": false,
+        "donor": "H17.06.013",
+        "n_supra_1s": 3,
+        "nwb_id": 643599465,
+        "sha256_16": "847a188db452ac30",
+        "t_type": "Inh L1-4 LAMP5 LCP2"
+      },
+      {
+        "I_max_pa": 110.0,
+        "db_collapse": false,
+        "donor": "H17.06.015",
+        "n_supra_1s": 3,
+        "nwb_id": 652068601,
+        "sha256_16": "23d65d921ad68d3a",
+        "t_type": "Inh L1-4 LAMP5 LCP2"
+      },
+      {
+        "I_max_pa": 120.0,
+        "db_collapse": false,
+        "donor": "H17.26.005",
+        "n_supra_1s": 3,
+        "nwb_id": 653043901,
+        "sha256_16": "5bebf6d10158478d",
+        "t_type": "Inh L2-6 LAMP5 CA1"
+      }
+    ],
+    "gate_criteria": "I_max>=800-1000 pA + 6-8 suprathreshold steps + DB_COLLAPSE",
+    "status": "FAILED_0_OF_3_CLOSED_NO_SUITABLE_DATASET"
+  },
+  "downloaded_ok": 185,
+  "ephys_matched": 184,
+  "k_db_collapse": 146,
+  "k_rev_clean_v2": 8,
+  "k_rev_ss_10": 62,
+  "manifest_sha256": "82e939aac8c1e7c1091b913084ced3c7b9cbc619efe7f513e7d54677729ebbb8",
+  "meta_matched": 185,
+  "mouse_clustering": {
+    "cluster_bootstrap_95_ci": [
+      0.0187,
+      0.0714
+    ],
+    "cluster_bootstrap_p_le_002": 0.0314,
+    "n_mice_elig": 8,
+    "n_mice_with_rev_pos": 5
+  },
+  "n_eligible": 172,
+  "plan_sha256": "7498c4d8beea7667a24012afb25794e9483b4a49775a8c244cffd3db34571d89",
+  "rate_db_collapse": 0.8488,
+  "rate_rev_clean_v2": 0.0465,
+  "rate_rev_ss_10": 0.3605,
+  "total_assets": 185,
+  "wilson_95_ci": [
+    0.0238,
+    0.0891
+  ]
+}

@@ -1,0 +1,49 @@
+name: Verify ISI Reversal REV_CLEAN_V2 (v1.0.0)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "isi-reversal-rev-clean-v2/**"
+      - ".github/workflows/verify-isi-reversal-rev-clean-v2.yml"
+  pull_request:
+    paths:
+      - "isi-reversal-rev-clean-v2/**"
+      - ".github/workflows/verify-isi-reversal-rev-clean-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-isi-reversal:
+    name: SHA-256 + Python -B / -B -O & Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify frozen v1.0.0 SHA-256 manifest
+        working-directory: isi-reversal-rev-clean-v2
+        run: |
+          python3 -B -c "import hashlib, pathlib; d = hashlib.sha256(pathlib.Path('SHA256SUMS.txt').read_bytes()).hexdigest(); assert d == '9f4c6d752e9969d174d8488526f86754254d3a64b3d37563d7c94a74d8ee7e5a', d"
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install Python verification dependencies
+        run: python3 -m pip install --upgrade pip numpy scipy
+
+      - name: Run dual-mode statistical & hygiene verifier and clean-room unit tests
+        working-directory: isi-reversal-rev-clean-v2
+        run: |
+          python3 -B verify_stats_and_package.py | tee /tmp/out_b.txt
+          grep -q "^ALL_CHECKS_PASS:" /tmp/out_b.txt
+          python3 -B -O verify_stats_and_package.py | tee /tmp/out_bo.txt
+          grep -q "^ALL_CHECKS_PASS:" /tmp/out_bo.txt
+          diff -u /tmp/out_b.txt /tmp/out_bo.txt
+          python3 -B -m unittest -v allen_test_pipeline.py

@@ -1,0 +1,83 @@
+{
+  "cell_inclusion": {
+    "min_current_span_pa": 60.0,
+    "min_sustained_current_levels": 4
+  },
+  "cohort_id": "dandi000008_room_temp_25C_v2",
+  "dandiset": "DANDI:000008/0.211014.0809",
+  "doi": "10.48324/dandi.000008/0.211014.0809",
+  "method_dev_excluded_subjects_count": 101,
+  "objective_v2_qc_rules_REV_CLEAN_V2": {
+    "baseline_definition": "I_min_v2 = argmin(isi_ss_ms) over full_reg (ties broken by lowest I_pa); requires >= 2 sweeps in full_reg",
+    "burst_mode_transition_guards": "|ap_peak_med_mv(I_min_v2) - ap_peak_med_mv(I_rev)| < 10.0 mV AND within_sweep_ap_drop_mv(I_rev) < 15.0 mV AND |trough_med_mv(I_rev) - trough_med_mv(I_min_v2)| < 5.0 mV AND |pre_vm(I_rev) - pre_vm(I_min_v2)| <= 5.0 mV",
+    "full_regular_sweep_set": "Both baseline I_min_v2 and candidate I_rev must belong to full_reg: sustained AND t_last_rel >= 0.51s (85% of 0.60s) AND n_spikes >= 8 AND isi_ss_ms is not None AND isi_all_ms is not None AND 0.5 <= (isi_ss_ms / isi_all_ms) <= 2.0 (excludes burst-only/early-stop baselines)",
+    "late_adaptation_rising_rate_guard": "n_spikes(I_rev) <= n_spikes(I_min_v2) AND isi_all_ms(I_rev) >= isi_all_ms(I_min_v2) (rules out late-sweep adaptation where total spike count or full-sweep firing rate actually increases)",
+    "reversal_condition": "Exists I_rev in full_reg with I_rev - I_min_v2 >= 20 pA AND isi_ss_ms(I_rev) >= 1.10 * isi_ss_ms(I_min_v2)"
+  },
+  "overlap_with_v1_and_calibration": 0,
+  "plan_sha256": "cbfa951e0b99cc4157e45fd8fff5305f2d7e87879474a378b76433a8bef07e80",
+  "power_calculation": {
+    "actual_alpha_at_target_n": 0.034099,
+    "assumed_min_eligibility_rate": 0.9,
+    "design_p_alt": 0.08,
+    "enrolled_n_mice": 135,
+    "expected_eligible_at_90pct": 121.5,
+    "expected_eligible_at_v1_95pct": 128.2,
+    "k_crit_at_target_n": 6,
+    "null_p0": 0.02,
+    "one_sided_alpha": 0.05,
+    "power_at_design_p_alt_0_08": 0.924744,
+    "power_at_method_dev_p_0_1579": 0.999938,
+    "power_at_p_alt_0_10": 0.98396,
+    "target_n_eligible": 120
+  },
+  "primary_endpoint": {
+    "alpha": 0.05,
+    "hypothesis": "p(REV_CLEAN_V2) > 0.02",
+    "id": "H4_v2",
+    "metric": "REV_CLEAN_V2",
+    "multiplicity": "Sole primary confirmatory endpoint (alpha = 0.05, unadjusted)",
+    "test": "exact_binomial_greater"
+  },
+  "secondary_endpoints": {
+    "family_fwer": "Holm-Bonferroni across 2 secondary endpoints at FWER <= 0.05",
+    "tests": [
+      {
+        "hypothesis": "p(DB_COLLAPSE) > 0.75",
+        "id": "H1_v2",
+        "metric": "db_collapse_above_max_sust",
+        "p0": 0.75,
+        "test": "exact_binomial_greater"
+      },
+      {
+        "hypothesis": "p(REV_SS_10) > 0.20",
+        "id": "H2_v2",
+        "metric": "REV_SS_10",
+        "p0": 0.2,
+        "test": "exact_binomial_greater"
+      }
+    ]
+  },
+  "seed_v2": 2026122302,
+  "sweep_inclusion": {
+    "positive_current_only": true,
+    "pre_vm_mv_range": [
+      -95.0,
+      -40.0
+    ],
+    "steady_state_min_isis": 2,
+    "steady_state_window_rel_s": [
+      0.15,
+      0.6
+    ],
+    "step_duration_s_range": [
+      0.55,
+      0.65
+    ],
+    "sustained_firing_min_last_spike_rel_s": 0.3,
+    "sustained_firing_min_spikes": 5
+  },
+  "untouched_pool_subjects_count": 165,
+  "v2_cohort_subjects_count": 135,
+  "v2_manifest_sha256": "548c2af9f8bb031baf6ce20b363c89e77edb5cd04cba2b4603b2114691815e6f"
+}

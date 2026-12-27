@@ -1,0 +1,55 @@
+{
+  "audit_control": "Holm-Bonferroni FWER <= 0.05 across all frozen confirmatory hypotheses; donor-cluster bootstrap (2000 resamples) and donor-level permutation tests (2000 permutations).",
+  "cell_inclusion": {
+    "min_current_span_pa": 60.0,
+    "min_sustained_current_levels": 4
+  },
+  "cohort_id": "allen_celltypes_long_square_v1",
+  "cohort_sizes": {
+    "audit_cells": 60,
+    "audit_donors": 51,
+    "discovery_cells": 60,
+    "discovery_donors": 51,
+    "donor_overlap": 0
+  },
+  "confounder_definitions": {
+    "CONF_ADAPTATION": "ISI_early(I_rev) <= 1.05 * ISI_early(I_min) AND (ISI_late/ISI_early) increases >=25% from I_min to I_rev",
+    "CONF_DB_CESSATION": "Higher sweep I > I_min drops <5 spikes or stops <0.75s, OR at I_rev t_last < 0.85s, OR AP peak drops >=10 mV vs I_min, OR within-sweep AP peak drops >=15 mV (last 3 vs first 3 spikes), OR trough Vm depolarizes >=5 mV",
+    "CONF_DROPOUT": "n_spikes(I_rev) < n_spikes(I_min)",
+    "CONF_ELECTRODE": "bridge_balance_mohm > 25.0 OR |pre_vm(I_rev) - pre_vm(I_min)| > 5.0 mV",
+    "REV_CLEAN": "REV_SS_10 AND t_last(I_rev) >= 0.85s AND ap_peak_drop_vs_min_mv < 10.0 AND within_sweep_ap_drop_mv < 15.0 AND bridge_balance <= 25.0 AND |pre_vm_drift| <= 5.0"
+  },
+  "plan_sha256": "d89449dfb1c0a54dc5af5fb1ba19fbf92218e1c49f7da2f31dd039e145462cfc",
+  "pre_frozen_utc": "2026-12-23T00:50:00Z",
+  "primary_metric": "ISI_ss (median ISI in ms for spikes within [t_start+0.20s, t_end])",
+  "primary_reversal_criterion": {
+    "definition": "Exists sustained-firing sweep at I > I_min with I - I_min >= 20 pA and ISI_ss(I) >= 1.10 * ISI_ss_min",
+    "name": "REV_SS_10",
+    "sensitivity_thresholds": [
+      1.05,
+      1.15,
+      1.2
+    ]
+  },
+  "seed": 20261222,
+  "split_unit": "donor__id",
+  "sweep_inclusion": {
+    "positive_current_only": true,
+    "pre_vm_mv_range": [
+      -95.0,
+      -40.0
+    ],
+    "steady_state_min_isis": 2,
+    "steady_state_window_rel_s": [
+      0.2,
+      1.0
+    ],
+    "step_duration_s_range": [
+      0.95,
+      1.05
+    ],
+    "stimulus_name": "Long Square",
+    "sustained_firing_min_last_spike_rel_s": 0.5,
+    "sustained_firing_min_spikes": 5
+  }
+}
