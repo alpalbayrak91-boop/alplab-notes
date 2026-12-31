@@ -31,9 +31,9 @@ Canonical JSON uses UTF-8 NFC normalization, `sort_keys=True`, `separators=(",",
 
 ## How Sequences Were Generated
 
-Candidates emerged from AI-assisted mathematical research workflows directed by Alp Albayrak, combining Gemini (Carbon and Neon families) and Claude for conjecture exploration, implementation, and independent cross-family review, alongside Python 3, C/C++17 enumerators, and Lean 4 formalization checks for selected claims.
+Candidates emerged from AI-assisted mathematical research workflows directed by Alp Albayrak, combining distinct frontier model families (Gemini and Claude reasoning tiers) for conjecture exploration, implementation, and independent cross-family review, alongside Python 3, C/C++17 enumerators, and Lean 4 formalization checks for selected claims.
 
-Review statuses and boolean approval flags are strictly synchronized (`carbon_approved` is `true` iff status is `IKILI_ONAYLI` or `CARBON_ONAY`; `neon_approved` is `true` iff status is `IKILI_ONAYLI` or `NEON_ONAY`). Unpromoted referee records are noted separately under `approvals.approval_note`.
+Review statuses and per-family boolean approval flags in the archived JSONL dataset are strictly synchronized with the single-family and dual-family (`IKILI_ONAYLI`) review states. Unpromoted referee records are noted separately under `approvals.approval_note`.
 
 ## How Independent Verification Works (`verify.py`) & Reproducibility Scope
 

@@ -4,7 +4,7 @@ Zero-dependency Python CLI and library for reproducible coding-theory, epigraphi
 
 ## What It Audits
 
-1. **H1 — Chisel Stroke Cost:** Compares observed 4×5 notch-matrix stroke cost against the exact global optimal bijection and runs an exact $5! = 120$ intra-aicme permutation test.
+1. **H1 — Chisel Stroke Cost:** Compares observed 4×5 notch-matrix stroke cost against the exact global optimal bijection and runs an exact \(5! = 120\) intra-aicme permutation test.
 2. **H2 — Unspaced Self-Synchronization:** Measures non-geminate same-aicme adjacency and hard fusion ambiguity ($w_1 + w_2 \le 5$) under both Null A (global 4×5 permutation) and Null B (vowels fixed in Aicme 4, deterministic across `PYTHONHASHSEED`), plus classical *forfeda* overlap.
 3. **H3 — Editorial vs. Physical Arris Wear Decomposition (Stone-Clustered):** Pairs readings of the exact same physical stones across Macalister vs. non-Macalister modern editors. **Primary statistical inference is performed at the stone level** (exact stone-level sign test, paired sign-flip permutation test on stone rate differences, stone-cluster bootstrap 95% CI for pooled OR, paired same-stone between-editor sign test, and stone-level Cohen's $\kappa$). Pooled character-level Fisher $p$-values are explicitly labeled `unclustered_descriptive` because letters within the same stone are not independent.
 4. **3D Arris Roughness (`arris3d.py`):** Zero-dependency binary/ASCII `.ply` parser and scale-invariant arris-vs-face roughness ratio engine (`scripts/run_dias_3d_audit.py`, `data/dias_3d_arris_audit.json`, `docs/zenodo_methods_note_draft.md`), including DIAS EpiDoc `<dimensions>` scale-verification (`dimension_audit`, $N=18$ verified subset and $N=21$ excluding $>10\text{ m}$ meshes).

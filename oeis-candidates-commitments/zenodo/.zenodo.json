@@ -12,7 +12,7 @@
       "orcid": "0009-0008-9737-4477"
     }
   ],
-  "description": "Open archive of AI-assisted integer sequence candidates generated under Alp Albayrak's direction (Istanbul, Türkiye) together with bounded independent verification logs (verify.py; 291/1271 = 22.9% verified), filtered local OEIS 2026-01 substring checks, and 256-bit salted canonical-JSON SHA-256 priority commitments (commitments.json v2.0) for 30 curated candidates held privately prior to manual OEIS submission. In compliance with OEIS policy (https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions), these sequences are not bulk-submitted to the OEIS. AI-assistance disclosure: discovery, code generation, and independent dual-family review involved Gemini (Carbon/Neon) and Claude models under human direction.",
+  "description": "Open archive of AI-assisted integer sequence candidates generated under Alp Albayrak's direction (Istanbul, Türkiye) together with bounded independent verification logs (verify.py; 291/1271 = 22.9% verified), filtered local OEIS 2026-01 substring checks, and 256-bit salted canonical-JSON SHA-256 priority commitments (commitments.json v2.0) for 30 curated candidates held privately prior to manual OEIS submission. In compliance with OEIS policy (https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions), these sequences are not bulk-submitted to the OEIS. AI-assistance disclosure: discovery, code generation, and independent dual-family review involved distinct frontier model families (Gemini and Claude reasoning tiers) under human direction.",
   "keywords": [
     "integer sequences",
     "OEIS",
