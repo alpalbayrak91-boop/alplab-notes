@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 556" width="1180" height="556">
+<style>
+  text { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; fill: #1b2430; }
+  .title { font-size: 13.5px; font-weight: 700; }
+  .sub { font-size: 10.5px; fill: #4a5568; }
+  .axis { font-size: 10.5px; fill: #2d3748; }
+  .small { font-size: 9.2px; fill: #4a5568; }
+  .badge-pass { font-size: 9.0px; font-weight: 700; fill: #0b6e4f; }
+  .badge-fail { font-size: 9.0px; font-weight: 700; fill: #b83227; }
+</style>
+<rect x="0" y="0" width="1180" height="556" fill="#ffffff"/>
+<text x="20" y="27" class="title">A. Çok Köklü Rastgele Orman Null Modellerine Göre Aşırı ΔPA (ceq, %97.5 WCB-Webb GA)</text>
+<text x="20" y="44" class="sub">Dolu daire: p_perm ≤ 0.025 (Bonferroni geçer) · İçi boş daire: p_perm &gt; 0.025 (geçmez)</text>
+<line x1="254.1" y1="76.0" x2="254.1" y2="472.0" stroke="#2d3748" stroke-width="1"/>
+<text x="254.1" y="488.0" text-anchor="middle" class="axis">+0.00</text>
+<line x1="309.3" y1="76.0" x2="309.3" y2="472.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="309.3" y="488.0" text-anchor="middle" class="axis">+0.05</text>
+<line x1="364.4" y1="76.0" x2="364.4" y2="472.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="364.4" y="488.0" text-anchor="middle" class="axis">+0.10</text>
+<line x1="419.6" y1="76.0" x2="419.6" y2="472.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="419.6" y="488.0" text-anchor="middle" class="axis">+0.15</text>
+<line x1="474.7" y1="76.0" x2="474.7" y2="472.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="474.7" y="488.0" text-anchor="middle" class="axis">+0.20</text>
+<line x1="529.9" y1="76.0" x2="529.9" y2="472.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="529.9" y="488.0" text-anchor="middle" class="axis">+0.25</text>
+<rect x="210.0" y="76.0" width="375.0" height="396.0" fill="none" stroke="#cbd5e0" stroke-width="1"/>
+<text x="397.5" y="507.0" text-anchor="middle" class="axis">Küme-Eşit ΔPA veya ΔPA_excess (ceq ve %97.5 WCB-Webb GA)</text>
+<text x="202.0" y="111.6" text-anchor="end" class="axis" font-weight="600">Allen 668 İnsan UNSEEN</text>
+<text x="202.0" y="126.6" text-anchor="end" class="small">n=28, G=16 donör</text>
+<line x1="326.6" y1="97.6" x2="543.1" y2="97.6" stroke="#1f2937" stroke-width="1.6"/>
+<circle cx="431.6" cy="97.6" r="4.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="309.5" y1="109.6" x2="483.0" y2="109.6" stroke="#0072b2" stroke-width="1.6"/>
+<circle cx="397.7" cy="109.6" r="4.0" fill="#0072b2" stroke="#0072b2" stroke-width="1.8"/>
+<line x1="308.6" y1="121.6" x2="461.7" y2="121.6" stroke="#009e73" stroke-width="1.6"/>
+<circle cx="386.3" cy="121.6" r="4.0" fill="#009e73" stroke="#009e73" stroke-width="1.8"/>
+<line x1="274.5" y1="133.6" x2="431.0" y2="133.6" stroke="#d55e00" stroke-width="1.6"/>
+<circle cx="355.2" cy="133.6" r="4.0" fill="#d55e00" stroke="#d55e00" stroke-width="1.8"/>
+<rect x="211.0" y="155.2" width="373.0" height="79.2" fill="#f8fafc"/>
+<text x="202.0" y="190.8" text-anchor="end" class="axis" font-weight="600">Allen 668 Fare UNSEEN</text>
+<text x="202.0" y="205.8" text-anchor="end" class="small">n=233, G=172 donör</text>
+<line x1="412.6" y1="176.8" x2="479.4" y2="176.8" stroke="#1f2937" stroke-width="1.6"/>
+<circle cx="446.4" cy="176.8" r="4.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="353.7" y1="188.8" x2="426.9" y2="188.8" stroke="#0072b2" stroke-width="1.6"/>
+<circle cx="392.3" cy="188.8" r="4.0" fill="#0072b2" stroke="#0072b2" stroke-width="1.8"/>
+<line x1="331.7" y1="200.8" x2="399.4" y2="200.8" stroke="#009e73" stroke-width="1.6"/>
+<circle cx="365.3" cy="200.8" r="4.0" fill="#009e73" stroke="#009e73" stroke-width="1.8"/>
+<line x1="314.7" y1="212.8" x2="383.7" y2="212.8" stroke="#d55e00" stroke-width="1.6"/>
+<circle cx="349.0" cy="212.8" r="4.0" fill="#d55e00" stroke="#d55e00" stroke-width="1.8"/>
+<text x="202.0" y="270.0" text-anchor="end" class="axis" font-weight="600">Allen-Dışı İnsan (Arşiv)</text>
+<text x="202.0" y="285.0" text-anchor="end" class="small">n=225, G=9 arşiv</text>
+<line x1="271.3" y1="256.0" x2="512.6" y2="256.0" stroke="#1f2937" stroke-width="1.6"/>
+<circle cx="392.1" cy="256.0" r="4.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.8"/>
+<text x="579.0" y="259.0" text-anchor="end" class="badge-pass">+0.125 (p=0.0156)</text>
+<line x1="253.5" y1="268.0" x2="482.8" y2="268.0" stroke="#0072b2" stroke-width="1.6"/>
+<circle cx="364.3" cy="268.0" r="4.0" fill="#ffffff" stroke="#0072b2" stroke-width="1.8"/>
+<text x="579.0" y="271.0" text-anchor="end" class="badge-fail">+0.100 (p=0.0352)</text>
+<line x1="255.2" y1="280.0" x2="497.6" y2="280.0" stroke="#009e73" stroke-width="1.6"/>
+<circle cx="379.1" cy="280.0" r="4.0" fill="#ffffff" stroke="#009e73" stroke-width="1.8"/>
+<text x="579.0" y="283.0" text-anchor="end" class="badge-fail">+0.113 (p=0.0273)</text>
+<line x1="223.4" y1="292.0" x2="445.4" y2="292.0" stroke="#d55e00" stroke-width="1.6"/>
+<circle cx="336.7" cy="292.0" r="4.0" fill="#ffffff" stroke="#d55e00" stroke-width="1.8"/>
+<text x="579.0" y="295.0" text-anchor="end" class="badge-fail">+0.075 (p=0.0977)</text>
+<rect x="211.0" y="313.6" width="373.0" height="79.2" fill="#f8fafc"/>
+<text x="202.0" y="349.2" text-anchor="end" class="axis" font-weight="600">Allen-Dışı İnsan (Donör)</text>
+<text x="202.0" y="364.2" text-anchor="end" class="small">n=77, G=12 donör</text>
+<line x1="370.5" y1="335.2" x2="506.2" y2="335.2" stroke="#1f2937" stroke-width="1.6"/>
+<circle cx="436.1" cy="335.2" r="4.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="343.7" y1="347.2" x2="478.6" y2="347.2" stroke="#0072b2" stroke-width="1.6"/>
+<circle cx="413.8" cy="347.2" r="4.0" fill="#0072b2" stroke="#0072b2" stroke-width="1.8"/>
+<line x1="346.5" y1="359.2" x2="487.2" y2="359.2" stroke="#009e73" stroke-width="1.6"/>
+<circle cx="419.9" cy="359.2" r="4.0" fill="#009e73" stroke="#009e73" stroke-width="1.8"/>
+<line x1="325.0" y1="371.2" x2="452.9" y2="371.2" stroke="#d55e00" stroke-width="1.6"/>
+<circle cx="387.8" cy="371.2" r="4.0" fill="#d55e00" stroke="#d55e00" stroke-width="1.8"/>
+<text x="202.0" y="428.4" text-anchor="end" class="axis" font-weight="600">Allen-Dışı Fare (Arşiv)</text>
+<text x="202.0" y="443.4" text-anchor="end" class="small">n=652, G=35 arşiv</text>
+<line x1="390.4" y1="414.4" x2="477.2" y2="414.4" stroke="#1f2937" stroke-width="1.6"/>
+<circle cx="437.8" cy="414.4" r="4.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="331.4" y1="426.4" x2="412.4" y2="426.4" stroke="#0072b2" stroke-width="1.6"/>
+<circle cx="374.6" cy="426.4" r="4.0" fill="#0072b2" stroke="#0072b2" stroke-width="1.8"/>
+<line x1="269.4" y1="438.4" x2="363.2" y2="438.4" stroke="#009e73" stroke-width="1.6"/>
+<circle cx="315.8" cy="438.4" r="4.0" fill="#009e73" stroke="#009e73" stroke-width="1.8"/>
+<line x1="296.0" y1="450.4" x2="369.1" y2="450.4" stroke="#d55e00" stroke-width="1.6"/>
+<circle cx="334.6" cy="450.4" r="4.0" fill="#d55e00" stroke="#d55e00" stroke-width="1.8"/>
+<circle cx="26.0" cy="530.5" r="4.0" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+<text x="34.0" y="534.0" class="small">Ham L-Measure ΔPA</text>
+<circle cx="168.0" cy="530.5" r="4.0" fill="#0072b2" stroke="#0072b2" stroke-width="1.5"/>
+<text x="176.0" y="534.0" class="small">Yule Ormanı Aşırı (Q=0)</text>
+<circle cx="310.0" cy="530.5" r="4.0" fill="#009e73" stroke="#009e73" stroke-width="1.5"/>
+<text x="318.0" y="534.0" class="small">Dengeli-Kök Yule Aşırı</text>
+<circle cx="452.0" cy="530.5" r="4.0" fill="#d55e00" stroke="#d55e00" stroke-width="1.5"/>
+<text x="460.0" y="534.0" class="small">Segmental Aşırı (Q=0.5)</text>
+<text x="626" y="27" class="title">B. Tam Shapley İkiz-Uç Seyreltmesi Ayrıştırması (ceq)</text>
+<text x="626" y="44" class="sub">ΔPA_LM ≡ Bileşen A (İç Asimetri, r+l≥3) + Bileşen B ((1,1) İkiz-Uç Seyreltmesi)</text>
+<line x1="656.0" y1="444.0" x2="1148.0" y2="444.0" stroke="#2d3748" stroke-width="1"/>
+<text x="648.0" y="447.5" text-anchor="end" class="axis">0.00</text>
+<line x1="656.0" y1="359.0" x2="1148.0" y2="359.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="648.0" y="362.5" text-anchor="end" class="axis">0.05</text>
+<line x1="656.0" y1="274.0" x2="1148.0" y2="274.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="648.0" y="277.5" text-anchor="end" class="axis">0.10</text>
+<line x1="656.0" y1="189.0" x2="1148.0" y2="189.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="648.0" y="192.5" text-anchor="end" class="axis">0.15</text>
+<line x1="656.0" y1="104.0" x2="1148.0" y2="104.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="648.0" y="107.5" text-anchor="end" class="axis">0.20</text>
+<rect x="656.0" y="104.0" width="492.0" height="340.0" fill="none" stroke="#cbd5e0" stroke-width="1"/>
+<rect x="692.0" y="384.9" width="42.0" height="59.1" fill="#2b6cb0"/>
+<rect x="692.0" y="233.1" width="42.0" height="151.8" fill="#ed8936"/>
+<text x="713.0" y="227.1" text-anchor="middle" class="small" font-weight="700">LM +0.124</text>
+<text x="713.0" y="312.0" text-anchor="middle" font-size="9px" fill="#ffffff" font-weight="700">%72.0</text>
+<rect x="744.0" y="356.5" width="42.0" height="87.5" fill="#a0aec0"/>
+<text x="765.0" y="341.5" text-anchor="middle" class="small" font-weight="600">VP +0.051</text>
+<text x="765.0" y="352.5" text-anchor="middle" class="small">(p=0.344)</text>
+<text x="738.0" y="462.0" text-anchor="middle" class="axis" font-weight="600">İnsan Arşiv</text>
+<text x="738.0" y="476.0" text-anchor="middle" class="small">(n=224, G=9)</text>
+<rect x="856.0" y="317.8" width="42.0" height="126.2" fill="#2b6cb0"/>
+<rect x="856.0" y="167.7" width="42.0" height="150.1" fill="#ed8936"/>
+<text x="877.0" y="161.7" text-anchor="middle" class="small" font-weight="700">LM +0.163</text>
+<text x="877.0" y="245.7" text-anchor="middle" font-size="9px" fill="#ffffff" font-weight="700">%54.3</text>
+<rect x="908.0" y="231.9" width="42.0" height="212.1" fill="#0b6e4f"/>
+<text x="929.0" y="216.9" text-anchor="middle" class="small" font-weight="600">VP +0.125</text>
+<text x="929.0" y="227.9" text-anchor="middle" class="small">(p=0.002)</text>
+<text x="902.0" y="462.0" text-anchor="middle" class="axis" font-weight="600">İnsan Donör-Doğr.</text>
+<text x="902.0" y="476.0" text-anchor="middle" class="small">(n=76, G=12)</text>
+<rect x="1020.0" y="429.0" width="42.0" height="15.0" fill="#2b6cb0"/>
+<rect x="1020.0" y="179.0" width="42.0" height="250.1" fill="#ed8936"/>
+<text x="1041.0" y="173.0" text-anchor="middle" class="small" font-weight="700">LM +0.156</text>
+<text x="1041.0" y="307.0" text-anchor="middle" font-size="9px" fill="#ffffff" font-weight="700">%94.4</text>
+<rect x="1072.0" y="423.8" width="42.0" height="20.2" fill="#a0aec0"/>
+<text x="1093.0" y="408.8" text-anchor="middle" class="small" font-weight="600">VP +0.012</text>
+<text x="1093.0" y="419.8" text-anchor="middle" class="small">(p=0.605)</text>
+<text x="1066.0" y="462.0" text-anchor="middle" class="axis" font-weight="600">Fare Arşiv</text>
+<text x="1066.0" y="476.0" text-anchor="middle" class="small">(n=644, G=35)</text>
+<rect x="656" y="492" width="10" height="10" fill="#2b6cb0"/>
+<text x="670" y="500" class="small">Shapley A: İç Asimetri</text>
+<rect x="786" y="492" width="10" height="10" fill="#ed8936"/>
+<text x="800" y="500" class="small">Shapley B: (1,1) İkiz-Uç</text>
+<rect x="932" y="492" width="10" height="10" fill="#0b6e4f"/>
+<text x="946" y="500" class="small">Saf İç ΔPA_VP (p≤0.025)</text>
+<text x="656" y="520" class="small">Not: %100 ikiz-uçlu bazal ormanlı 9 hücre (1 insan, 8 fare) ΔPA_VP tanımsız olduğundan</text>
+<text x="656" y="534" class="small">dışlanmıştır; kalan hücrelerde cebirsel Shapley özdeşlik hatası ≤ 1.67e-16.</text>
+</svg>

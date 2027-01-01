@@ -1,0 +1,117 @@
+{
+  "schema": "neuromorpho-supplementary-layer-and-stub-audit-v1.2.1",
+  "frozen_inputs_sha256": {
+    "allen668_spiny_exact.csv": "0ed6d038f82481ab1eee49cab38ab1486125ac6a3630b7d4d2551752030eb55c",
+    "allen_swc_morphometry.csv": "ad0380f5a4842b320c545749926ea4d0a91f4fff565558639a08b4762a9a5266",
+    "neuromorpho_raw.csv": "a8e4bd76205734b9ee3ae7f25e8c7bcaccc54747404f9693b68286a01dab6aed",
+    "run6_neuromorpho_dis_cells.csv": "0f38cd5e19273fd55095076bc613f57b0b98a8bc4b6748cf5f575e99b5f903f1"
+  },
+  "w2_donor_by_exact_layer_truncation": {
+    "paired_eligible_human_total": 106,
+    "matched_to_frozen_layer_count": 78,
+    "layer_distribution": {
+      "UNMATCHED_UNSEEN": 28,
+      "layer 1": 2,
+      "layer 2": 27,
+      "layer 3": 48,
+      "layer 4": 1
+    },
+    "within_donor_x_layer_discordant": {
+      "dpa": {
+        "G_donor_layer_strata": 7,
+        "n_cells": 39,
+        "paired_mean_diff_intact_minus_trunc": -0.04863347189249371,
+        "n_positive_strata": 2,
+        "p_exact_signflip": 0.109375,
+        "donor_clustered_fe_cr2_diff": -0.050540104652075646,
+        "donor_clustered_fe_cr2_se": 0.020442739273773797,
+        "donor_clustered_fe_cr2_df_bm": 5.356262507636396,
+        "donor_clustered_fe_cr2_p": 0.053130044806706696
+      },
+      "apical_pa": {
+        "G_donor_layer_strata": 7,
+        "n_cells": 39,
+        "paired_mean_diff_intact_minus_trunc": -0.10505552969752882,
+        "n_positive_strata": 1,
+        "p_exact_signflip": 0.078125,
+        "donor_clustered_fe_cr2_diff": -0.1202328129478778,
+        "donor_clustered_fe_cr2_se": 0.03797102997728089,
+        "donor_clustered_fe_cr2_df_bm": 5.356262507636396,
+        "donor_clustered_fe_cr2_p": 0.022659179803556383
+      },
+      "basal_pa": {
+        "G_donor_layer_strata": 7,
+        "n_cells": 39,
+        "paired_mean_diff_intact_minus_trunc": -0.05642205780503506,
+        "n_positive_strata": 2,
+        "p_exact_signflip": 0.203125,
+        "donor_clustered_fe_cr2_diff": -0.06969270829580221,
+        "donor_clustered_fe_cr2_se": 0.03382878894516873,
+        "donor_clustered_fe_cr2_df_bm": 5.356262507636396,
+        "donor_clustered_fe_cr2_p": 0.09067273578868364
+      },
+      "apical_length": {
+        "G_donor_layer_strata": 7,
+        "n_cells": 39,
+        "paired_mean_diff_intact_minus_trunc": -234.7740555639854,
+        "n_positive_strata": 4,
+        "p_exact_signflip": 0.65625,
+        "donor_clustered_fe_cr2_diff": -214.18570328134228,
+        "donor_clustered_fe_cr2_se": 502.88828611482984,
+        "donor_clustered_fe_cr2_df_bm": 5.356262507636396,
+        "donor_clustered_fe_cr2_p": 0.6867493584995161
+      }
+    }
+  },
+  "w1_somatic_stub_and_all_branched_null_sensitivity": {
+    "b_basal_lt_r_basal_allen668_paired": 12,
+    "b_basal_lt_r_basal_run6_paired": 73,
+    "conditioned_all_branched_yule_q0_plus": {
+      "allen5_human_unseen": {
+        "n": 28,
+        "G": 16,
+        "mean_conditioned_null_shift": 0.06287771121536656,
+        "ceq": 0.09460768045951211,
+        "p_perm": 0.002716064453125,
+        "cell_m": 0.10373065665866835,
+        "p_cr2_bm": 0.00038107891729705003
+      },
+      "allen5_mouse_unseen": {
+        "n": 233,
+        "G": 172,
+        "mean_conditioned_null_shift": 0.12269206841332812,
+        "ceq": 0.05399036720312196,
+        "p_perm": 9.999000099990002e-05,
+        "cell_m": 0.05840227720416922,
+        "p_cr2_bm": 4.190962381414072e-06
+      },
+      "run6_human_confirmatory_archive": {
+        "n": 225,
+        "G": 9,
+        "mean_conditioned_null_shift": 0.044905520694019076,
+        "ceq": 0.07778136159138085,
+        "p_perm": 0.08984375,
+        "cell_m": 0.05117471331911793,
+        "p_cr2_bm": 0.3648680534975111
+      },
+      "run6_human_donor_verified": {
+        "n": 77,
+        "G": 12,
+        "mean_conditioned_null_shift": 0.04968006987186306,
+        "ceq": 0.127097476010253,
+        "p_perm": 0.001953125,
+        "cell_m": 0.12615231135134392,
+        "p_cr2_bm": 0.004296751209633845
+      },
+      "run6_mouse_confirmatory_archive": {
+        "n": 652,
+        "G": 35,
+        "mean_conditioned_null_shift": 0.14126152098264133,
+        "ceq": 0.018557801455107246,
+        "p_perm": 0.3067693230676932,
+        "cell_m": 0.031239883000390826,
+        "p_cr2_bm": 0.013640773911955686
+      }
+    }
+  }
+}
