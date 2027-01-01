@@ -1,0 +1,7 @@
+exact example: all checks passed
+  eigenvalues of A at x*: -0.100848, 0.210327; spectral radius of the Jacobian: 0.420654
+  F^2(u) = (0.044712, 0.075996)   F^2(v) = (0.045647, 0.077098)
+spectral inequality: 18090 cases, smallest log(rho(W)) - log(r/(1-r)^(p+1)) = -2.1e-14
+rho(W) = 0.97 kappa_c: 564 random matrices, all converge
+equal row sums kappa > kappa_c: 531 matrices, all have a 2-cycle of ratio R_p(kappa)
+largest row sum kappa > kappa_c: 564 matrices, ratio never above R_p(kappa)

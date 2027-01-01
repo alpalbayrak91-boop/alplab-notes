@@ -1,0 +1,5 @@
+divnorm_thompson_core.lean
+divnorm_real_banach.lean
+divnorm_p_gt_1_spectral.lean
+divnorm_sandwich_and_refutation.lean
+divnorm_threshold.lean

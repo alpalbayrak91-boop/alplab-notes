@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "title": "Bölücü Normalizasyon–Thompson Köprüsü (v1.0.0): Daralma Yasaları, p > 1 Çatallanma Karşı Örnekleri ve 6 Çekirdekli Lean 4 Biçimsel Doğrulama Arşivi",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "publication_date": "2026-12-25",
+    "version": "1.0.0",
+    "language": "tur",
+    "license": "cc-by-4.0",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Bağımsız Araştırmacı, İstanbul, Türkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "keywords": [
+      "bölücü normalizasyon",
+      "Thompson metriği",
+      "Banach sabit nokta teoremi",
+      "Lean 4",
+      "biçimsel doğrulama",
+      "periyot-ikileme çatallanması",
+      "Perron-Frobenius",
+      "ORGaNICs",
+      "monoton dinamik sistemler"
+    ],
+    "description": "<p>Bu arşiv, pozitif ortantta ayrık-zamanlı bölücü normalizasyon haritası F_i(x) = b_i / (sigma_i + sum_j V_{ij} x_j^p) için Thompson metriği daralma sınırlarını, 0 &lt; p &lt;= 1 için kesin genel daralma yasalarını, p &gt; 1 için yerel spektral kararlılık ile küresel periyot-ikileme/çoklu-kararlılık arasındaki ayrımı (kesin pozitif V &gt; 0 ve tek sabit nokta altında 2-döngü karşı örneği ile monoton F^2 uç-yörünge sandviç ölçütü dâhil) ve 26 adet Lean 4 teoreminin altı bağımsız çekirdekle doğrulandığı tekrarlanabilir kanıt paketini içerir.</p><p><strong>İçerik:</strong> Türkçe teknik not (<code>divnorm_thompson_technical_note.md</code>), üç adet Lean 4 biçimsel doğrulama dosyası (<code>divnorm_thompson_core.lean</code>, <code>divnorm_real_banach.lean</code>, <code>divnorm_p_gt_1_spectral.lean</code>), derleme sırası ve teorem listeleri (<code>SIRA.txt</code>, <code>ANA_TEOREMLER.txt</code>), altı çekirdekli bağımsız Lean doğrulama çıktısı (<code>lean_gate_stdout.txt</code>), saf Python yeniden üretim betiği ve ham çıktısı (<code>divnorm_thompson_repro.py</code>, <code>python_repro_stdout.txt</code>), revizyon öncesi sürüm üzerine yapılmış bağımsız hakemlik raporu (<code>independent_review_report.md</code>) ve tüm dosyaların SHA-256 doğrulama listesi (<code>SHA256SUMS.txt</code>).</p><p><strong>Yapay Zekâ Kullanım Beyanı:</strong> Bu çalışmada matematiksel kanıt taslakları, Lean 4 biçimselleştirmesi, bağımsız hakemlik incelemesi ve yeniden üretim betikleri büyük dil modelleri yardımıyla hazırlanmış; tüm biçimsel teoremler altı bağımsız Lean 4 çekirdeğiyle, sayısal ve kesin kesirli hesaplamalar ise bağımsız Python çalıştırmalarıyla doğrulanmıştır. Nihai bilimsel sorumluluk yazara aittir.</p><p><strong>Kullanım Koşulları ve Yeni Kayıt Gerekçesi:</strong> Bu çalışma Zenodo Terms of Use v1.3 uyarınca yalnızca sivil, askeri-olmayan açık bilim amaçlarıyla yayımlanmaktadır. Bu çalışma için Zenodo üzerinde daha önce yayımlanmış bir kayıt bulunmadığından v1.0.0 yeni kayıt olarak oluşturulmuştur.</p>"
+  }
+}

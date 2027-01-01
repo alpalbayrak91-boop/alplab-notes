@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp spectral threshold for global convergence of recurrent divisive normalization},pdfauthor={Alp Albayrak}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\kc}{\kappa_{\mathrm c}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\title{A sharp spectral threshold for global convergence\\ of recurrent divisive normalization}
+\author{Alp Albayrak\\[2pt]\small Independent Researcher, Istanbul, T\"urkiye\\ \small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{26 December 2026 (v2.1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Recurrent divisive normalization leads to the map
+$F_i(x)=b_i/(\sigma_i+\sum_jV_{ij}x_j^{\,p})$ on the positive orthant, with $b,\sigma>0$, $V\ge0$ and $p>0$.
+For $p\le1$ every orbit converges to one fixed point. For $p>1$ this can fail.
+Let $W_{ij}=V_{ij}(b_j/\sigma_j)^p/\sigma_i$.
+We prove that if $p>1$ and the spectral radius of $W$ satisfies
+\[
+\rho(W)\;\le\;\frac{p^{\,p}}{(p-1)^{\,p+1}},
+\]
+then $F$ has a unique fixed point and every orbit converges to it, in every dimension and with no symmetry or irreducibility assumption.
+The constant cannot be improved: every non-zero irreducible zero pattern carries matrices $W$ with $\rho(W)$ just above it for which convergence fails.
+The same condition gives global convergence of the associated circuit differential equations for all time constants and all constant delays, including the excitatory--inhibitory normalization circuit of LoFaro, Louie, Webb and Glimcher.
+We also give an exact rational example, with $V>0$, whose fixed point is unique and linearly stable while an open set of orbits converges to a 2-cycle, so linear stability alone does not decide the question.
+The row-sum version of the threshold, its sharpness, the pure-\texttt{Init} ordered-field core, and the uniqueness, stability and trapping claims of the example are verified in Lean~4, accompanied by zero-dependency stability certificate and numerical verification scripts.
+\end{abstract}
+
+\section{Introduction}
+
+Divisive normalization describes a neuron's response as its driving input divided by a constant plus the pooled activity of other neurons \cite{Heeger1992,CarandiniHeeger2012}. When the pool consists of the \emph{outputs} of the same population, the response solves a fixed-point equation
+\begin{equation}\label{eq:F}
+x=F(x),\qquad F_i(x)=\frac{b_i}{\sigma_i+\sum_{j=1}^nV_{ij}x_j^{\,p}},\qquad i=1,\dots,n,
+\end{equation}
+with drive $b_i>0$, semi-saturation constant $\sigma_i>0$, weights $V_{ij}\ge0$ and exponent $p>0$. Two natural dynamics have these fixed points as their equilibria: the iteration $x\mapsto F(x)$, as in an unrolled recurrent layer with synchronous updates, and circuit equations such as
+\begin{equation}\label{eq:circuit}
+\tau\dot G_i=-G_i+\sum_{j}V_{ij}R_j^{\,p},\qquad
+\tau\dot R_i=-R_i+\frac{b_i}{\sigma_i+G_i},
+\end{equation}
+which, with $\sigma_i=1$ and $p\ge1$, is the model of LoFaro et al.\ \cite{LoFaro2014,Louie2014} for value coding in decision circuits.
+
+The basic question is whether the response is well defined: is there one fixed point, and does the dynamics reach it from every starting point? For $p\le1$ the answer is yes, because $F$ contracts Thompson's metric on a box that contains every orbit after one step (Remark~\ref{rem:thompson}). For $p>1$, the range used in most models, it depends on the parameters. For \eqref{eq:circuit} with several populations, \cite[Prop.~4]{LoFaro2014} proves uniqueness and asymptotic stability of the equilibrium when the weights between different populations are ``sufficiently small'', without an explicit bound; the self-weights are arbitrary there.
+
+We give an explicit condition on the spectral radius of the full rescaled weight matrix, self-weights included. It does not contain the result of \cite{LoFaro2014}, which allows large self-weights, but it needs no smallness, it is global, and its constant is the best possible for a condition on the spectral radius alone. The rescaling $x_i=(b_i/\sigma_i)\,y_i$ turns $F$ into
+\begin{equation}\label{eq:f}
+f_i(y)=\frac1{1+(Wy^p)_i},\qquad W_{ij}=\frac{V_{ij}}{\sigma_i}\Bigl(\frac{b_j}{\sigma_j}\Bigr)^{p},
+\end{equation}
+where $y^p$ is taken entrywise. Set
+\[
+\kc(p)=\frac{p^{\,p}}{(p-1)^{\,p+1}}\quad(p>1),\qquad \kc(p)=\infty\quad(0<p\le1).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $W\ge0$ be an $n\times n$ matrix, let $p>0$, and suppose $\rho(W)\le\kc(p)$, where $\rho$ is the spectral radius. Then $f$ has exactly one fixed point $y^*$ in $[0,\infty)^n$, and $f^k(y)\to y^*$ for every $y\in[0,\infty)^n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+Let $p>1$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If all row sums of $W$ equal $\kappa$, then $f$ is globally convergent if and only if $\kappa\le\kc(p)$.
+\item For every irreducible $W_0\ge0$, $W_0\ne0$, and every $\kappa>\kc(p)$ there is a matrix $W$ with the zero pattern of $W_0$ and $\rho(W)=\kappa$ for which $f$ is not globally convergent.
+\end{enumerate}
+\end{theorem}
+
+Here and below, \emph{globally convergent} means that all orbits in $[0,\infty)^n$ converge to one point. For $p=2$ the threshold is $\kc(2)=4$; the contraction argument in Thompson's metric gives only row sums below $1/(p-1)=1$. In general $\kc(p)=\frac1{p-1}\bigl(\frac p{p-1}\bigr)^p>\frac e{p-1}$ (Figure~\ref{fig}, left).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig.pdf}
+\caption{Left: the threshold $\kc(p)=p^p/(p-1)^{p+1}$ of Theorem~\ref{thm:main} and the bound $1/(p-1)$ obtained from contraction in Thompson's metric. Right: first coordinate for Example~\ref{ex} started at $(0.05,0.1)$. The iteration $x\mapsto F(x)$ approaches a 2-cycle; the solution of $\dot x=-x+F(x)$ approaches the unique fixed point $x_1^*=5/2$.}
+\label{fig}
+\end{figure}
+
+The proof of Theorem~\ref{thm:main} has two parts. An inequality of Friedland--Karlin type (Lemma~\ref{lem:key}) shows that every fixed point is linearly stable when $\rho(W)<\kc(p)$. The fixed points of the order-preserving map $f\circ f$ are the fixed points of a doubled system with the same spectral radius, so all of them are non-degenerate, and a continuation argument shows that there is only one. The case $\rho(W)=\kc(p)$ needs an extra induction. Section~\ref{sec:row} gives an elementary proof under the stronger assumption that all row sums of $W$ are at most $\kc(p)$. It also bounds the size of the oscillation above the threshold, and it is the version we checked in Lean. Section~\ref{sec:dyn} treats circuit equations with delays. Section~\ref{sec:example} shows that linear stability of a unique fixed point does not imply global convergence, even for $n=2$ and $V>0$.
+
+\paragraph{Related work.}
+The ingredients are classical. That a unique fixed point of $f\circ f$ forces global convergence of an order-reversing map, also with delays, is the basis of small-gain theorems for monotone systems with negative feedback \cite{EncisoSmithSontag2006,Enciso2007}. For $n=1$ the threshold follows from the theory of maps with negative Schwarzian derivative \cite{Singer1978,LizRost2010}, and for global stability of single feedback loops see \cite{Allwright1977}. For $n=2$ with $V$ off-diagonal, \eqref{eq:F} is the genetic toggle switch \cite{Gardner2000}. The case $p\le1$ belongs to the theory of contractions of cones \cite{Thompson1963,LemmensNussbaum2012}; Sontag \cite{Sontag2026} recently proved global stability for Michaelis--Menten networks, with a sketch for delays, and noted that his argument stops at Hill exponent one. The number $\kc(p)$ is known in statistical physics: for an integer $d\ge2$, $\kc(d)=d^d/(d-1)^{d+1}$ is the critical activity of the hard-core model on the tree with branching number $d$ \cite{Kelly1985,Martin2003}. The reason is that $s=\kappa y^d$ turns $y\mapsto1/(1+\kappa y^d)$ into the tree recursion $s\mapsto\kappa(1+s)^{-d}$. For the ORGaNICs circuit, which has a different equation, local stability of the normalization fixed point was proved in \cite{Rawat2024} in any dimension when the recurrent matrix is the identity. We did not find Theorem~\ref{thm:main}, for general $W$, in the literature.
+
+\section{Reduction to 2-cycles}\label{sec:sandwich}
+
+Inequalities between vectors are entrywise. The map $f$ in \eqref{eq:f} is continuous on $[0,\infty)^n$, takes values in $(0,1]^n$, and reverses order: $u\le v$ implies $f(u)\ge f(v)$. Hence $f^2=f\circ f$ preserves order. A \emph{2-cycle} is a pair $u\ne v$ with $f(u)=v$ and $f(v)=u$.
+
+\begin{lemma}\label{lem:sandwich}
+The limits $y^+=\lim_kf^{2k}(\one)$ and $y^-=\lim_kf^{2k+1}(\one)$ exist, the first from above and the second from below. They satisfy $0<y^-\le y^+\le\one$, $f(y^-)=y^+$ and $f(y^+)=y^-$. Every orbit $y_k=f^k(y_0)$ with $y_0\ge0$ satisfies
+\[
+f^{2k+1}(\one)\le y_m\le f^{2k}(\one)\qquad(m\ge2k+2).
+\]
+Consequently $f$ is globally convergent if and only if it has no 2-cycle, and this holds if and only if $y^-=y^+$.
+\end{lemma}
+\begin{proof}
+Since $f^2(\one)\le\one$ and $f^2$ preserves order, $f^{2k}(\one)$ is non-increasing; applying $f$, $f^{2k+1}(\one)$ is non-decreasing. Also $f(\one)\le\one$ gives $f^{2k+1}(\one)\le f^{2k}(\one)$ for all $k$. The limits therefore exist, are ordered as stated and are exchanged by $f$; $y^-\ge f(\one)>0$. For the orbit bound, $y_1\le\one$, so $f(\one)\le y_m\le\one$ for all $m\ge2$. If $f^{2k+1}(\one)\le y_m\le f^{2k}(\one)$ for all $m\ge2k+2$, then applying $f$ twice gives the bound with $k+1$ for all $m\ge2k+4$.
+
+If $y^-=y^+$, all orbits converge to this point. If $y^-\ne y^+$, these two points form a 2-cycle. If there is a 2-cycle, its orbit does not converge.
+\end{proof}
+
+The next lemma is the case $n=1$.
+
+\begin{lemma}\label{lem:scalar}
+Let $p>1$, $\kappa>0$ and $h(y)=1/(1+\kappa y^p)$ on $[0,\infty)$. Then $h$ has a 2-cycle if and only if $\kappa>\kc(p)$. In that case the 2-cycle $a<c$ is unique, and its ratio $c/a=e^{2w}$ is given by $\Phi_p(w)=\kappa$, where
+\[
+\Phi_p(w)=\frac{\sinh w\,\bigl(\sinh pw\bigr)^p}{\bigl(\sinh(p-1)w\bigr)^{p+1}}
+\]
+increases strictly from $\kc(p)$ to $\infty$ on $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+A 2-cycle is a pair $0<a<c$ with $1/a-1=\kappa c^p$ and $1/c-1=\kappa a^p$. Put $c=Ra$ with $R>1$. Dividing the equations gives $R(1-a)=R^p(1-Ra)$, so
+\begin{equation}\label{eq:ac}
+a=\frac{R^{p-1}-1}{R^p-1},\qquad c=\frac{R^p-R}{R^p-1},\qquad
+\kappa=\frac{1-c}{c\,a^p}=\frac{R-1}{R^p-R}\Bigl(\frac{R^p-1}{R^{p-1}-1}\Bigr)^{p}.
+\end{equation}
+Conversely, for each $R>1$ these values lie in $(0,1)$ and give a 2-cycle. With $R=e^{2w}$ the last expression is $\Phi_p(w)$. As $w\to0$ it tends to $\kc(p)$. As $w\to\infty$, $\log\Phi_p(w)=\bigl(1+p^2-(p^2-1)\bigr)w+O(1)\to\infty$. It remains to prove monotonicity. Let $g(x)=x\coth x$. For $x>0$ we have $g'(x)>0$ and $g''(x)=2(x\coth x-1)/\sinh^2x>0$, and
+\[
+w\,\frac{d}{dw}\log\Phi_p(w)=p\bigl[g(pw)-g((p-1)w)\bigr]+\bigl[g(w)-g((p-1)w)\bigr].
+\]
+The first bracket is positive. If $p\le2$ the second is non-negative. If $p>2$, convexity gives $g(pw)-g((p-1)w)\ge w\,g'((p-1)w)$ and $g((p-1)w)-g(w)\le(p-2)w\,g'((p-1)w)$, so the sum is at least $2w\,g'((p-1)w)>0$.
+\end{proof}
+
+\section{The spectral inequality}
+
+Let $\hat W\ge0$ be an $N\times N$ matrix and let $z$ be a fixed point of $z\mapsto1/(1+\hat Wz^p)$. Define
+\begin{equation}\label{eq:A}
+A_{ij}=z_i\hat W_{ij}z_j^{\,p}.
+\end{equation}
+Since $1/z_i=1+(\hat Wz^p)_i$, the row sums of $A$ are $q_i=1-z_i\in[0,1)$; so $\rho(A)<1$. Differentiating, the Jacobian of the map at $z$ is
+\begin{equation}\label{eq:jac}
+-p\,\diag(z)\,A\,\diag(z)^{-1},
+\end{equation}
+whose eigenvalues are $-p\mu$, with $\mu$ running over the eigenvalues of $A$.
+
+\begin{lemma}\label{lem:key}
+Let $r=\rho(A)$. Then
+\begin{equation}\label{eq:key}
+\rho(\hat W)\ \ge\ \frac{r}{(1-r)^{p+1}} .
+\end{equation}
+If $r>0$ and equality holds, there is a non-empty index set $C$ such that $z_i=1-r$ for $i\in C$, $\hat W_{ij}=0$ for $i\in C$, $j\notin C$, and $\sum_j\hat W_{ij}=\rho(\hat W)$ for $i\in C$.
+\end{lemma}
+\begin{proof}
+For $r=0$ there is nothing to prove, so let $r>0$. Choose an irreducible diagonal block $A_C$ of the Frobenius normal form of $A$ with $\rho(A_C)=r$, and let $u,v>0$ be its left and right Perron vectors, scaled so that $\pi_i=u_iv_i$ sums to $1$. We first recall that
+\begin{equation}\label{eq:FK}
+\sum_{i\in C}\pi_i\log\frac{(A_Cx)_i}{x_i}\ \ge\ \log r\qquad\text{for every }x>0,
+\end{equation}
+an inequality of Friedland and Karlin \cite{FriedlandKarlin1975}. Indeed, $P_{ij}=A_{ij}v_j/(rv_i)$ is a stochastic matrix on $C$ with stationary vector $\pi$, and with $\xi=x/v$ Jensen's inequality gives $\log\frac{(A_Cx)_i}{x_i}=\log r+\log\sum_jP_{ij}\xi_j-\log\xi_i\ge\log r+\sum_jP_{ij}\log\xi_j-\log\xi_i$. Averaging over $\pi$ cancels the last two terms.
+
+Let $D=\diag(z_i)_{i\in C}$. By \eqref{eq:A}, $\hat W_C=D^{-1}A_CD^{-p}$, which is similar to $D^{-(p+1)}A_C$. Let $\lambda=\rho(\hat W_C)\le\rho(\hat W)$ and let $x>0$ satisfy $D^{-(p+1)}A_Cx=\lambda x$. By \eqref{eq:FK},
+\begin{equation}\label{eq:chain}
+\log\lambda=\sum_{i\in C}\pi_i\log\frac{z_i^{-(p+1)}(A_Cx)_i}{x_i}\ \ge\ (p+1)\sum_{i\in C}\pi_i\log\frac1{z_i}+\log r .
+\end{equation}
+Taking $x=\one$ in \eqref{eq:FK} and using $q_i\ge(A_C\one)_i>0$ gives $\sum\pi_i\log q_i\ge\log r$. The function $\varphi(s)=-\log(1-e^s)$ is strictly increasing and strictly convex on $(-\infty,0)$, so
+\[
+\sum_{i\in C}\pi_i\log\frac1{z_i}=\sum_{i\in C}\pi_i\,\varphi(\log q_i)\ \ge\ \varphi\Bigl(\sum_{i\in C}\pi_i\log q_i\Bigr)\ \ge\ \varphi(\log r)=-\log(1-r).
+\]
+Together with \eqref{eq:chain} this is \eqref{eq:key}.
+
+If equality holds in \eqref{eq:key}, it holds throughout. Strict convexity makes $q_i$ constant on $C$, and strict monotonicity then gives $q_i=r$, that is $z_i=1-r$. Moreover $\sum\pi_i\log q_i=\log r\le\sum\pi_i\log(A_C\one)_i$ forces $q_i=(A_C\one)_i$ on $C$, so $A_{ij}=0$ and hence $\hat W_{ij}=0$ for $i\in C$, $j\notin C$. Finally, $A_{ij}=(1-r)^{p+1}\hat W_{ij}$ for $i,j\in C$, so row $i\in C$ of $\hat W$ sums to $r/(1-r)^{p+1}=\rho(\hat W)$.
+\end{proof}
+
+The function $r\mapsto r/(1-r)^{p+1}$ is strictly increasing on $[0,1)$, and for $p>1$ its value at $r=1/p$ is exactly $\kc(p)$. This is where the threshold comes from.
+
+\begin{corollary}\label{cor:local}
+Let $p>0$. If $\rho(\hat W)<\kc(p)$, then $p\,\rho(A)<1$ at every fixed point $z$; in particular every fixed point is linearly stable. If $p>1$ and $\rho(\hat W)=\kc(p)$, then either $p\,\rho(A)<1$, or $\rho(A)=1/p$ and there is a non-empty set $C$ of indices such that for $i\in C$ the row $i$ of $\hat W$ sums to $\kc(p)$ and has no entries outside $C$.
+\end{corollary}
+\begin{proof}
+For $p\le1$ use $\rho(A)<1$. For $p>1$ use Lemma~\ref{lem:key}.
+\end{proof}
+
+\section{Proof of Theorems \ref{thm:main} and \ref{thm:sharp}}
+
+By Lemma~\ref{lem:sandwich} we must show that $f$ has no 2-cycle. Let
+\[
+\hat W=\begin{pmatrix}0&W\\W&0\end{pmatrix}.
+\]
+A vector $(u,v)$ is a fixed point of $\hat f(z)=1/(1+\hat Wz^p)$ if and only if $u=f(v)$ and $v=f(u)$. Moreover $\rho(\hat W)=\rho(W)$, because $\hat W^2=\diag(W^2,W^2)$.
+
+\begin{lemma}\label{lem:homotopy}
+Suppose that for every $s\in[0,1]$ every fixed point $z$ of $z\mapsto1/(1+s\hat Wz^p)$ satisfies $p\,\rho(A)<1$, where $A$ is formed with $s\hat W$. Then $\hat f$ has exactly one fixed point.
+\end{lemma}
+\begin{proof}
+For $s\in[0,1]$ all fixed points lie in $K=[\delta,1]^{2n}$, where $1/\delta=1+\max_i\sum_j\hat W_{ij}$. Let $H(s,z)=z-1/(1+s\hat Wz^p)$. This is $C^1$ in a neighbourhood of $[0,1]\times K$, and its zero set in $[0,1]\times K$ is compact. At a zero, \eqref{eq:jac} gives $D_zH=I+p\,\diag(z)A\diag(z)^{-1}$, which is invertible since the eigenvalues of $pA$ have modulus less than $1$. By the implicit function theorem the zero set is, near each of its points, the graph of a continuous function of $s$. For fixed $s$ the zeros are isolated in a compact set, so there are finitely many; and since the zero set is compact, no zeros can appear away from these graphs when $s$ varies a little. So the number of zeros is locally constant in $s$, hence constant on $[0,1]$. At $s=0$ the only zero is $z=\one$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that $\rho(W)<\kc(p)$, which includes all $p\le1$. Since $\rho(s\hat W)\le\rho(W)<\kc(p)$, Corollary~\ref{cor:local} verifies the hypothesis of Lemma~\ref{lem:homotopy}. So $\hat f$ has exactly one fixed point $(u,v)$. Since $(v,u)$ is also one, $u=v$, and $f$ has no 2-cycle.
+
+Now let $p>1$ and $\rho(W)=\kc(p)$. We use strong induction on $n$; the statement to prove is that a matrix of size $n$ with $\rho(W)\le\kc(p)$ admits no 2-cycle, and it is vacuous for $n=0$.
+
+\emph{Case 1: there is a non-empty $C\subseteq\{1,\dots,n\}$ with $W_{ij}=0$ for $i\in C$, $j\notin C$ and all rows $i\in C$ summing to $\kc(p)$.} For $i\in C$ the entries of $f^k(\one)$ depend only on the entries in $C$, and all equal $h^k(1)$, where $h$ is the scalar map of Lemma~\ref{lem:scalar} with $\kappa=\kc(p)$. That lemma and Lemma~\ref{lem:sandwich} show that $h^k(1)$ converges to the fixed point $\eta$ of $h$. So $y^-_i=y^+_i=\eta$ for $i\in C$, and by Lemma~\ref{lem:sandwich} every 2-cycle $(u,v)$ has $u_i=v_i=\eta$ there. If $C$ is everything we are done. Otherwise, for $i\notin C$,
+\[
+u_i=\frac1{1+m_i+\sum_{j\notin C}W_{ij}v_j^{\,p}},\qquad m_i=\eta^p\sum_{j\in C}W_{ij},
+\]
+and the same with $u$ and $v$ exchanged. Setting $u_i=u_i'/(1+m_i)$ and $v_i=v'_i/(1+m_i)$ gives the same equations for $u',v'$ with $m=0$ and the smaller matrix $W'_{ij}=W_{ij}(1+m_j)^{-p}/(1+m_i)\le W_{ij}$, $i,j\notin C$. As $\rho(W')\le\rho(W)=\kc(p)$, the induction hypothesis (or the first part of the proof) gives $u'=v'$.
+
+\emph{Case 2: there is no such $C$.} For $s<1$ the hypothesis of Lemma~\ref{lem:homotopy} holds as before. For $s=1$ suppose it fails at some $z$. By Corollary~\ref{cor:local} there is a non-empty set $\hat C$ of indices of $\hat W$, whose rows sum to $\kc(p)$ and have no entries outside $\hat C$. Let $C$ be the set of $i\in\{1,\dots,n\}$ such that one of the two copies of $i$ is in $\hat C$. Row $i$ of $W$ is the non-zero part of the corresponding row of $\hat W$, so it sums to $\kc(p)$, and $W_{ij}>0$ puts a copy of $j$ in $\hat C$, hence $j\in C$. This contradicts the assumption of Case~2. So the hypothesis holds for all $s\in[0,1]$, and we conclude as in the first part.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+(a) If all row sums equal $\kappa$, then $\rho(W)=\kappa$, and $\kappa\le\kc(p)$ gives convergence by Theorem~\ref{thm:main}. If $\kappa>\kc(p)$, let $a<c$ be the 2-cycle of Lemma~\ref{lem:scalar}. Since $f(t\one)=h(t)\one$, the pair $(a\one,c\one)$ is a 2-cycle of $f$.
+
+(b) Let $v>0$ be the right Perron vector of $W_0$ and $D=\diag(v)$. The matrix $W=\kappa\,D^{-1}W_0D/\rho(W_0)$ has the zero pattern of $W_0$, all its row sums equal $\kappa$, and $\rho(W)=\kappa$. Apply (a).
+\end{proof}
+
+\begin{remark}\label{rem:rate}
+Lemma~\ref{lem:key} also bounds the rate. If $\rho(W)<\kc(p)$ and $r_0$ solves $r_0/(1-r_0)^{p+1}=\rho(W)$, then the linearization at the limit has spectral radius $p\,\rho(A)\le p\,r_0$, and this is an equality when all row sums of $W$ are equal.
+\end{remark}
+
+\begin{remark}\label{rem:converse}
+For a particular $W$ the condition $\rho(W)\le\kc(p)$ is not necessary. If $W$ is strictly triangular up to a permutation, then $\rho(W)=0$ and $f$ is globally convergent whatever the size of the entries. With $p=2$ and $W=\bigl(\begin{smallmatrix}0&1000\\1&0\end{smallmatrix}\bigr)$ we have $\rho(W)\approx31.6$, but there is no 2-cycle: the first coordinate of a fixed point of $f^2$ is a fixed point of $g(u)=1/(1+1000(1+u^2)^{-2})$, and on $[0,1]$ we have $g\le\frac1{251}$ and $|g'|=4000\,u\,(1+u^2)^{-3}g^2\le4000/251^2<1$. Since $\rho(W)$ is computed without solving for the fixed point, the theorem is an a priori test. When it does not apply, Lemma~\ref{lem:sandwich} gives an a posteriori one: iterate $f$ from $\one$ and compare the even and the odd terms.
+\end{remark}
+
+\begin{remark}\label{rem:thompson}
+For $p\le1$ global convergence also follows from contraction in Thompson's metric $d(x,y)=\max_i|\log(x_i/y_i)|$. If $0<x,y\le\one$ and $\kappa$ is the largest row sum of $W$, then $d(f(x),f(y))\le p\,\frac{\kappa}{1+\kappa}\,d(x,y)$. For $p>1$ the factor is below $1$ only if $\kappa<1/(p-1)$.
+\end{remark}
+
+\section{Row sums: an elementary proof and the size of the oscillation}\label{sec:row}
+
+Since $\rho(W)$ is at most the largest row sum $\kappa$, Theorem~\ref{thm:main} covers all $W$ with $\kappa\le\kc(p)$. In this case there is a short direct proof, which also says what happens above the threshold. For $\kappa>\kc(p)$ let $R_p(\kappa)=e^{2w}>1$, where $\Phi_p(w)=\kappa$; for $\kappa\le\kc(p)$ let $R_p(\kappa)=1$.
+
+\begin{theorem}\label{thm:row}
+Let $p>1$ and let $\kappa$ be the largest row sum of $W$. Then $y_i^+\le R_p(\kappa)\,y_i^-$ for all $i$. In particular, for every orbit,
+\[
+\limsup_k\,(y_k)_i\ \le\ R_p(\kappa)\,\liminf_k\,(y_k)_i .
+\]
+If all row sums equal $\kappa$, the constant $R_p(\kappa)$ is attained.
+\end{theorem}
+\begin{proof}
+Let $R=\max_iy_i^+/y_i^-$, attained at $i_0$, and assume $R>1$. For each $j$ put $t_j=(W(y^-)^p)_j$, so $y_j^+=1/(1+t_j)$. Since $y^+\le Ry^-$ we have $(W(y^+)^p)_j\le R^pt_j$, so $y_j^-\ge1/(1+R^pt_j)$. Let $\lambda=R^{1-p}\in(0,1)$ and $q=\dfrac{R^p-1}{R^p-R}$. A direct computation gives
+\[
+1+t=\lambda\,\frac{1+R^pt}{R}+(1-\lambda)\,q\qquad(t\ge0),
+\]
+and convexity of $x\mapsto x^{-p}$ yields
+\begin{equation}\label{eq:jensen}
+(1+t)^{-p}\ \le\ R\,(1+R^pt)^{-p}+(1-R^{1-p})\,q^{-p}.
+\end{equation}
+Hence $(y_j^+)^p-R\,(y_j^-)^p\le(1-R^{1-p})q^{-p}$ for every $j$. Now use row $i_0$. From $y_{i_0}^+=Ry_{i_0}^-$ we get $1+(W(y^+)^p)_{i_0}=R\bigl(1+(W(y^-)^p)_{i_0}\bigr)$, that is,
+\[
+R-1=\sum_jW_{i_0j}\bigl((y_j^+)^p-R(y_j^-)^p\bigr)\ \le\ \kappa\,(1-R^{1-p})\,q^{-p}.
+\]
+By \eqref{eq:ac}, $(R-1)\,q^p/(1-R^{1-p})=\Phi_p(\tfrac12\log R)$. So $\kappa\ge\Phi_p(\tfrac12\log R)>\kc(p)$, and $R\le R_p(\kappa)$ because $\Phi_p$ is increasing. The bound for orbits follows from Lemma~\ref{lem:sandwich}, and the last claim from the proof of Theorem~\ref{thm:sharp}(a).
+\end{proof}
+
+\section{Circuit equations and delays}\label{sec:dyn}
+
+Global convergence of $f$ passes to a large class of dynamics with the same fixed points. We return to the original variables; $F$ is globally convergent if and only if $f$ is.
+
+\begin{theorem}\label{thm:delay}
+Suppose $\rho(W)\le\kc(p)$, with $W$ as in \eqref{eq:f}, and let $x^*$ be the fixed point of $F$. Consider
+\begin{equation}\label{eq:delay}
+\begin{aligned}
+\theta_{ij}\,\dot G_{ij}(t)&=-G_{ij}(t)+V_{ij}\,R_j\bigl(t-d_{ij}\bigr)^p,\\
+\tau_i\,\dot R_i(t)&=-R_i(t)+\frac{b_i}{\sigma_i+\sum_jG_{ij}(t-e_{ij})},
+\end{aligned}
+\end{equation}
+with arbitrary time constants $\theta_{ij},\tau_i>0$ and delays $d_{ij},e_{ij}\ge0$. For all continuous non-negative initial data, given on time intervals as long as the delays, every solution satisfies $R(t)\to x^*$ and $G_{ij}(t)\to V_{ij}(x_j^*)^p$ as $t\to\infty$. The same holds if the first equation is replaced by the instantaneous relation $G_{ij}=V_{ij}R_j^{\,p}$, and for the relaxed iteration $x^{(k+1)}_i=(1-\eta_i)x^{(k)}_i+\eta_iF_i(x^{(k)})$ with $\eta_i\in(0,1]$.
+\end{theorem}
+\begin{proof}
+Solutions stay non-negative. (For $p<1$ they need not be unique where some $R_j$ vanishes, but the argument applies to each of them.) They are bounded, and therefore exist for all $t\ge0$, because $R_i(t)$ never exceeds the larger of $R_i(0)$ and $b_i/\sigma_i$. We use the following fact: if $\tau\dot\phi=-\phi+\psi$ with $\tau>0$ and $\psi$ bounded and continuous, then $\liminf\psi\le\liminf\phi\le\limsup\phi\le\limsup\psi$. Let $m,M\in\R^n$ be the vectors of lower and upper limits of $R(t)$ as $t\to\infty$. Applying the fact to $G_{ij}$, the limits of $G_{ij}$ lie in $[V_{ij}m_j^p,V_{ij}M_j^p]$. Applying it to $R_i$ gives
+\[
+F(M)\le m\le M\le F(m).
+\]
+Since $F$ reverses order, $M\le F(m)\le F(F(M))$ and $m\ge F(M)\ge F(F(m))$. Moreover $M\le F(m)\le F(0)$. Iterating, $M\le F^{2k}(M)\le F^{2k}(F(0))\to x^*$ and $m\ge F^{2k}(m)\ge F^{2k}(0)\to x^*$ by Theorem~\ref{thm:main}. So $m=M=x^*$. The instantaneous case and the relaxed iteration are treated in the same way; for the latter, $\phi_{k+1}=(1-\eta)\phi_k+\eta\psi_k$ satisfies the same inequalities between lower and upper limits.
+\end{proof}
+
+With $\theta_{ij}=\tau_i=\tau$, no delays and $G_i=\sum_jG_{ij}$, system \eqref{eq:delay} becomes \eqref{eq:circuit}; the initial value $G_i(0)$ may be split among the $G_{ij}(0)$ in any way. In the notation of \cite{LoFaro2014}, with weights $\omega_{ij}$, inputs $V_i$, exponent $n$ and semi-saturation constant $1$ (so $b_i=V_i$, $\sigma_i=1$, $p=n$), Theorem~\ref{thm:delay} says:
+
+\begin{corollary}\label{cor:lofaro}
+Let $n>1$ be the exponent and $N$ the number of options. If the $N\times N$ matrix $\bigl(\omega_{ij}V_j^{\,n}\bigr)$ has spectral radius at most $n^n/(n-1)^{n+1}$, the circuit has a unique equilibrium, and it attracts all non-negative solutions, also with delays as in \eqref{eq:delay}. For every $N\ge2$ the bound $n^n/(n-1)^{n+1}$ cannot be replaced by a larger number.
+\end{corollary}
+\begin{proof}
+Only optimality needs an argument. Let $\kappa>\kc(n)$, and choose parameters so that $W$ has the block $\bigl(\begin{smallmatrix}0&\kappa\\\kappa&0\end{smallmatrix}\bigr)$ and is zero elsewhere. If $a<c$ is the 2-cycle of Lemma~\ref{lem:scalar}, then $(a,c)$ and $(c,a)$, completed by ones, are two different fixed points of $f$, so the circuit has more than one equilibrium.
+\end{proof}
+
+For $N=1$ the undelayed circuit always converges \cite[Prop.~1]{LoFaro2014}, so in that case the threshold is relevant only for the iteration and for the circuit with delays.
+
+\section{Linear stability is not enough}\label{sec:example}
+
+The next proposition gives a necessary condition for global convergence. The example after it shows that this condition is not sufficient.
+
+\begin{proposition}\label{prop:nec}
+If $f$ is globally convergent with limit $y^*$, then $p\,\rho(A)\le1$, where $A$ is the matrix \eqref{eq:A} at $y^*$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:jac} the Jacobian of $f^2$ at $y^*$ is $M=p^2DA^2D^{-1}\ge0$ with $D=\diag(y^*)$. Suppose $\mu=\rho(M)=p^2\rho(A)^2>1$, and let $v\ge0$, $v\ne0$, satisfy $Mv=\mu v$. Then $f^2(y^*+\varepsilon v)=y^*+\varepsilon\mu v+o(\varepsilon)$. For small $\varepsilon>0$ this is larger than $y^*+\varepsilon v$ in the entries where $v_i>0$; where $v_i=0$ it is at least $y_i^*$ because $f^2$ preserves order. So $f^2(z)\ge z$ for $z=y^*+\varepsilon v$, the sequence $f^{2k}(z)$ is non-decreasing, and it cannot converge to $y^*$.
+\end{proof}
+
+\begin{example}\label{ex}
+Let $n=2$, $p=2$, $\sigma=(1,1)$ and
+\[
+V=\begin{pmatrix}\frac1{50}&\frac25\\[2pt]8&\frac{16}{25}\end{pmatrix},\qquad b=\Bigl(\frac{23}8,\ \frac{319}{25}\Bigr).
+\]
+\end{example}
+
+\begin{proposition}\label{prop:example}
+In Example~\ref{ex}:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $x^*=(\frac52,\frac14)$ is the only positive fixed point of $F$.
+\item $x^*$ is linearly stable for $x\mapsto F(x)$: its Jacobian has spectral radius $0.4206\ldots$
+\item The box $B=[\frac1{25},\frac1{20}]\times[\frac1{15},\frac1{10}]$ is mapped by $F^2$ into its own interior. There is a 2-cycle with one point in $B$, and every orbit that starts in $B$ converges to it.
+\item Every positive solution of the differential equation $\dot x=-x+F(x)$ converges to $x^*$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Write $(x,y)$ for a positive fixed point. The two equations are
+\[
+80xy^2=575-200x-4x^3,\qquad y\,(25+200x^2+16y^2)=319 .
+\]
+Substituting $16y^2$ from the first into the second gives $y\,(575-75x+996x^3)=1595x$. The bracket is positive for $x>0$, since $3x\le x^3+2$. Eliminating $y$,
+\[
+(575-200x-4x^3)(575-75x+996x^3)^2-80\cdot1595^2\,x^3=-(2x-5)\,Q(x)=0,
+\]
+where
+\begin{multline*}
+Q(x)=1984032x^8+4960080x^7+111303000x^6-4656300x^5-26569500x^4\\
++90896250x^3+922875x^2-7935000x+38021875.
+\end{multline*}
+By the inequality between arithmetic and geometric means, $3x^5\le2x^6+x^3$, $3x^4\le x^6+2x^3$ and $3x\le x^3+2$. Using these to bound the three negative terms leaves a polynomial with positive coefficients, so $Q>0$ on $(0,\infty)$. Hence $x=\frac52$, and then $y=\frac14$. Direct substitution confirms that this is a fixed point.
+
+(b) At $x^*$ the matrix \eqref{eq:A} is
+\[
+\begin{pmatrix}\frac5{46}&\frac1{46}\\[2pt]\frac{625}{638}&\frac1{1276}\end{pmatrix},
+\]
+with trace $\frac{3213}{29348}$ and determinant $-\frac{1245}{58696}$. Its eigenvalues are real, the larger in modulus is $0.21032\ldots$, and the Jacobian multiplies it by $-2$.
+
+(c) Let $u$ and $v$ be the lower left and upper right corners of $B$. Exact rational arithmetic gives
+\[
+F^2(u)=(0.04471\ldots,\,0.07599\ldots)>u,\qquad F^2(v)=(0.04564\ldots,\,0.07709\ldots)<v .
+\]
+As $F^2$ preserves order, $F^2(B)\subset[F^2(u),F^2(v)]\subset\operatorname{int}B$. On a box, $|\partial_jF_i(x)|=2F_i(x)^2V_{ij}x_j/b_i$ is largest when $F_i$ is taken at the lower and $x_j$ at the upper corner. Applying this to $B$ and to $[F(v),F(u)]\supset F(B)$ and multiplying the two matrices of bounds, one finds that the entries of the Jacobian of $F^2$ on $B$ are at most $\bigl(\begin{smallmatrix}0.073&0.012\\0.075&0.017\end{smallmatrix}\bigr)$ in absolute value. So $F^2$ is a contraction of $B$ in the maximum norm. For every $x\in B$ the sequence $F^{2k}(x)$ therefore converges to the only fixed point of $F^2$ in $B$. This point is not a fixed point of $F$ by (a), since $x^*\notin B$; so it belongs to a 2-cycle.
+
+(d) Solutions are bounded and enter $(0,\infty)^2$. The divergence of the vector field is $-2+\partial_1F_1+\partial_2F_2<0$, so by Bendixson's criterion there is no periodic orbit. By the Poincar\'e--Bendixson theorem every limit set contains the only equilibrium $x^*$. The Jacobian of the vector field there has eigenvalues $-1-2\mu$ with $|2\mu|<1$, so $x^*$ is asymptotically stable, and the solution converges to it.
+\end{proof}
+
+Numerically the 2-cycle is $(0.045089,\,0.076422)\leftrightarrow(2.868183,\,12.509778)$, and $\rho(W)\approx135.9$, far above $\kc(2)=4$. Figure~\ref{fig} (right) shows an orbit of the iteration and the solution of the differential equation from the same starting point. Symmetry of the weights does not exclude this: measuring $x_2$ in units of $\sqrt{20}$ turns the example into one with $\sigma=(1,1)$ and the symmetric matrix $V=\bigl(\begin{smallmatrix}1/50&8\\8&64/5\end{smallmatrix}\bigr)$.
+
+For unrolled normalization layers this means that neither a unique fixed point, nor its linear stability, nor convergence of the undelayed differential equation guarantees convergence of the synchronous iteration. The condition $\rho(W)\le\kc(p)$ does.
+
+
+\section{What has been machine-checked}\label{sec:lean}
+
+Part of the paper is formalized across five Lean~4 modules: four Mathlib modules \cite{Lean4,Mathlib} (\lean{divnorm\_real\_banach.lean}, \lean{divnorm\_p\_gt\_1\_spectral.lean}, \lean{divnorm\_sandwich\_and\_refutation.lean}, and \lean{divnorm\_threshold.lean}) and one pure-\lean{Init} ordered-field core (\lean{divnorm\_thompson\_core.lean}, zero Mathlib imports). Together they contain 178 \lean{theorem}/\lean{lemma} declarations (42 main declarations indexed in \lean{MAIN\_THEOREMS.txt}), no \lean{sorry}, and only the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (with the three finite \lean{Nat} witnesses in \lean{divnorm\_thompson\_core.lean} axiom-free). Table~\ref{tab} lists the correspondence. The formal statements are about $F$ in the original variables on the open orthant $(0,\infty)^n$; the row sums of $W$ appear there as $\sigma_i^{-1}\sum_jV_{ij}(b_j/\sigma_j)^p$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Statement & Lean theorem\\
+\midrule
+Lemma~\ref{lem:sandwich} (extreme limits, 2-cycles between them, criterion $y^-=y^+$) & \lean{extreme\_limits\_period2\_and\_bounds}, \lean{global\_convergence\_iff\_extreme\_limits\_eq}\\
+Lemma~\ref{lem:scalar} (scalar threshold and uniqueness) & \lean{n1\_period2\_global\_iff}, \lean{n1\_period2\_unique}, \lean{Phi\_strictMono}\\
+Inequality \eqref{eq:jensen} & \lean{two\_point\_ineq}\\
+Row sums $\le\kc(p)$ imply global convergence & \lean{globally\_convergent\_of\_rowSum\_le}\\
+Theorem~\ref{thm:sharp}(a), failure for $\kappa>\kc(p)$ & \lean{not\_globally\_convergent\_of\_rowSum\_eq}\\
+Entries of the Jacobian \eqref{eq:jac} & \lean{jacobian\_partial\_at\_fixed\_point}\\
+Remark~\ref{rem:thompson} ($p\le1$ in Mathlib; $p=1$ over \lean{OrdField} in pure-\lean{Init} core) & \lean{dT\_contraction\_general}, \lean{ratio\_contraction\_general}\\
+Proposition~\ref{prop:example}(a), the eigenvalue bound in (b), and from (c): the box, the 2-cycle, no orbit from $B$ tends to $x^*$ & \lean{vpos\_unique\_fixpt\_local\_stable\_}\newline\lean{period2\_refutation}\\
+\bottomrule
+\end{tabular}
+\caption{Machine-checked statements.}\label{tab}
+\end{table}
+
+Not formalized, and resting on the proofs above, are: Theorem~\ref{thm:main} under the spectral radius condition (Lemmas~\ref{lem:key} and~\ref{lem:homotopy}), Theorem~\ref{thm:sharp}(b), the oscillation bound in Theorem~\ref{thm:row} above the threshold, Remarks~\ref{rem:rate} and~\ref{rem:converse}, Theorem~\ref{thm:delay} with Corollary~\ref{cor:lofaro}, Proposition~\ref{prop:nec}, and in Proposition~\ref{prop:example} the contraction in (c) and all of (d). Two Python verification scripts accompany the paper (alongside \lean{figure.py}): \lean{verify.py} recomputes Example~\ref{ex} in exact arithmetic and tests Lemma~\ref{lem:key} and Theorems~\ref{thm:main}, \ref{thm:sharp}(a) and~\ref{thm:row} on random matrices, and \lean{divnorm\_stability\_cert\_v1\_2.py} provides a zero-dependency stability certificate and CLI with 14/14 built-in self-tests (using exact \lean{Fraction} arithmetic for integer-$p$ row-sum thresholds and $F^2$ trapping boxes, topological DAG finite-step collapse, and two-sided Tarjan-SCC Frobenius--Collatz--Wielandt floating-point spectral bounds).
+
+\section{Open questions}
+
+\begin{enumerate}[nosep]
+\item For $n\ge2$ and $p>1$, what is the infimum of $\rho(W)$ over the systems in which a unique, linearly stable fixed point coexists with a 2-cycle? By Theorem~\ref{thm:main} it is at least $\kc(p)$.
+\item For $n=1$ global convergence is equivalent to one explicit inequality in $b$, $\sigma$ and $V$. Is there a finite test, exact for each $W$, when $n\ge2$ and $p>1$?
+\item Lemma~\ref{lem:key} uses only that $\log(1/y)$ is a convex increasing function of $\log(1-y)$ and that the nonlinearity is a power. For which other nonlinearities does the critical value of the scalar map, with $\kappa$ replaced by $\rho(W)$, decide global convergence?
+\end{enumerate}
+
+\paragraph{Files and earlier versions.} The five Lean~4 files, the Python scripts (\lean{verify.py}, \lean{divnorm\_stability\_cert\_v1\_2.py}, \lean{figure.py}), and the \LaTeX\ source are archived in a flat layout with this paper. Version~2.1.0 is a unified maintenance and verification release over version~2.0.0 (\href{https://doi.org/10.5281/zenodo.25653293}{doi:10.5281/zenodo.25653293}), which replaced the Turkish technical note version~1.0.0 (\href{https://doi.org/10.5281/zenodo.25620654}{doi:10.5281/zenodo.25620654}). Relative to version~2.0.0, version~2.1.0 restores the pure-\lean{Init} ordered-field core (\lean{divnorm\_thompson\_core.lean}), adds the hardened zero-dependency stability certificate (\lean{divnorm\_stability\_cert\_v1\_2.py}), and provides HTML-safe Zenodo metadata and a flat SHA-256 manifest. Theorems~\ref{thm:main}, \ref{thm:sharp}(b), \ref{thm:row} and~\ref{thm:delay} were introduced in version~2.0.0; the example, the scalar threshold and the contraction estimate originated in version~1.0.0.
+
+\paragraph{Use of AI tools.} Large language models were used to find and write the proofs, the Lean code, the scripts and the text. The paper has not been peer reviewed. The author is responsible for its content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Allwright1977} D. J. Allwright, A global stability criterion for simple control loops, \emph{J. Math. Biol.} 4 (1977). \href{https://doi.org/10.1007/BF00275084}{doi:10.1007/BF00275084}.
+\bibitem{CarandiniHeeger2012} M. Carandini and D. J. Heeger, Normalization as a canonical neural computation, \emph{Nat. Rev. Neurosci.} 13 (2012), 51--62. \href{https://doi.org/10.1038/nrn3136}{doi:10.1038/nrn3136}.
+\bibitem{Enciso2007} G. A. Enciso, A dichotomy for a class of cyclic delay systems, \emph{Math. Biosci.} 208 (2007), 63--75. \href{https://arxiv.org/abs/q-bio/0601015}{arXiv:q-bio/0601015}.
+\bibitem{EncisoSmithSontag2006} G. A. Enciso, H. L. Smith and E. D. Sontag, Nonmonotone systems decomposable into monotone systems with negative feedback, \emph{J. Differential Equations} 224 (2006), 205--227. \href{https://doi.org/10.1016/j.jde.2005.05.007}{doi:10.1016/j.jde.2005.05.007}.
+\bibitem{FriedlandKarlin1975} S. Friedland and S. Karlin, Some inequalities for the spectral radius of non-negative matrices and applications, \emph{Duke Math. J.} 42 (1975), 459--490. \href{https://doi.org/10.1215/S0012-7094-75-04244-1}{doi:10.1215/S0012-7094-75-04244-1}.
+\bibitem{Gardner2000} T. S. Gardner, C. R. Cantor and J. J. Collins, Construction of a genetic toggle switch in \emph{Escherichia coli}, \emph{Nature} 403 (2000), 339--342. \href{https://doi.org/10.1038/35002131}{doi:10.1038/35002131}.
+\bibitem{Heeger1992} D. J. Heeger, Normalization of cell responses in cat striate cortex, \emph{Vis. Neurosci.} 9 (1992), 181--197. \href{https://doi.org/10.1017/S0952523800009640}{doi:10.1017/S0952523800009640}.
+\bibitem{Kelly1985} F. P. Kelly, Stochastic models of computer communication systems, \emph{J. Roy. Statist. Soc. Ser. B} 47 (1985), 379--395.
+\bibitem{LemmensNussbaum2012} B. Lemmens and R. Nussbaum, \emph{Nonlinear Perron--Frobenius Theory}, Cambridge Tracts in Mathematics 189, Cambridge University Press, 2012.
+\bibitem{LizRost2010} E. Liz and G. R\"ost, Dichotomy results for delay differential equations with negative Schwarzian derivative, \emph{Nonlinear Anal. Real World Appl.} 11 (2010), 1422--1430. \href{https://doi.org/10.1016/j.nonrwa.2009.02.030}{doi:10.1016/j.nonrwa.2009.02.030}.
+\bibitem{LoFaro2014} T. LoFaro, K. Louie, R. Webb and P. W. Glimcher, The temporal dynamics of cortical normalization models of decision-making, \emph{Lett. Biomath.} 1 (2014), no.~2, 210--220.
+\bibitem{Louie2014} K. Louie, T. LoFaro, R. Webb and P. W. Glimcher, Dynamic divisive normalization predicts time-varying value coding in decision-related circuits, \emph{J. Neurosci.} 34 (2014), 16046--16057. \href{https://doi.org/10.1523/JNEUROSCI.2851-14.2014}{doi:10.1523/JNEUROSCI.2851-14.2014}.
+\bibitem{Martin2003} J. B. Martin, Reconstruction thresholds on regular trees, in \emph{Discrete Random Walks (DRW'03)}, \emph{Discrete Math. Theor. Comput. Sci. Proc.} AC (2003), 191--204. \href{https://arxiv.org/abs/math/0305400}{arXiv:math/0305400}.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020)}, 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{Lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, 2021, 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{Rawat2024} S. Rawat, D. J. Heeger and S. Martiniani, Unconditional stability of a recurrent neural circuit implementing divisive normalization, in \emph{Advances in Neural Information Processing Systems 37 (NeurIPS 2024)}. \href{https://arxiv.org/abs/2409.18946}{arXiv:2409.18946}.
+\bibitem{Singer1978} D. Singer, Stable orbits and bifurcation of maps of the interval, \emph{SIAM J. Appl. Math.} 35 (1978), 260--267. \href{https://doi.org/10.1137/0135020}{doi:10.1137/0135020}.
+\bibitem{Sontag2026} E. D. Sontag, Global stability of Michaelis--Menten networks, preprint, 2026. \href{https://arxiv.org/abs/2610.24351}{arXiv:2610.24351}.
+\bibitem{Thompson1963} A. C. Thompson, On certain contraction mappings in a partially ordered vector space, \emph{Proc. Amer. Math. Soc.} 14 (1963), 438--443. \href{https://doi.org/10.1090/S0002-9939-1963-0149237-7}{doi:10.1090/S0002-9939-1963-0149237-7}.
+\end{thebibliography}
+\end{document}

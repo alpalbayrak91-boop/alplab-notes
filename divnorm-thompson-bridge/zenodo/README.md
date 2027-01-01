@@ -1,47 +1,39 @@
-# Bölücü Normalizasyon–Thompson Köprüsü (v1.0.0)
+# A sharp spectral threshold for global convergence of recurrent divisive normalization (v2.1.0)
 
-- **Yazar:** Alp Albayrak (Bağımsız Araştırmacı, İstanbul, Türkiye; ORCID: `0009-0008-9737-4477`)
-- **Tarih:** 2026-12-25
-- **Lisans:** CC-BY-4.0 (`LICENSE`)
-- **Dil:** Türkçe (`tur`)
+Unified English preprint, Lean 4 formalization, and reproducible verification package for recurrent divisive normalization (Concept DOI `10.5281/zenodo.25620653`, parent version `2.0.0` at DOI `10.5281/zenodo.25653293`).
 
-## Özet
+## Package Contents (Flat Layout)
 
-Bu tekrarlanabilir teknik not ve biçimsel doğrulama arşivi, pozitif ortantta ayrık-zamanlı bölücü normalizasyon haritası
+- `divnorm_spectral_threshold.pdf` — Compiled English preprint PDF.
+- `divnorm_spectral_threshold.tex` — LaTeX source matching the compiled PDF.
+- `fig.pdf`, `figure.py` — Threshold curve and 2-cycle vs. ODE figure and generator script.
+- `divnorm_thompson_core.lean` — Pure `Init` (zero Mathlib) ordered-field core (`77` `theorem`s; `12` indexed in `MAIN_THEOREMS.txt`, including `3` axiom-free finite `Nat` witnesses).
+- `divnorm_real_banach.lean` — Real Banach / Thompson metric contraction for `0 < p <= 1` (`34` `theorem`/`lemma`; `5` indexed).
+- `divnorm_p_gt_1_spectral.lean` — Scalar `p > 1` threshold `kappa_c(p) = p^p/(p-1)^(p+1)`, `Phi_strictMono`, and Jacobian partials (`20` `theorem`/`lemma`; `10` indexed).
+- `divnorm_sandwich_and_refutation.lean` — Extreme-limit sandwich lemma and exact rational `V > 0` unique linearly stable fixed point + 2-cycle counterexample (`41` `theorem`/`lemma`; `9` indexed).
+- `divnorm_threshold.lean` — Row-sum threshold `<= kappa_c(p)` global convergence and sharpness (`6` `theorem`/`lemma`; `6` indexed).
+- `BUILD_ORDER.txt`, `MAIN_THEOREMS.txt` — Ordered Lean 4 build sequence (`5` modules, `42` indexed main declarations, `178` total `theorem`/`lemma` declarations, `0` `sorry`, standard axioms only).
+- `lean_gate_stdout.txt` — Multi-kernel Lean 4 verification log.
+- `divnorm_stability_cert_v1_2.py`, `stability_cert_v1_2_stdout.txt` — Zero-dependency stability certificate CLI (exact `Fraction` integer-`p` row-sum/trapping-box checks, DAG finite-step collapse, and Tarjan-SCC Frobenius–Collatz–Wielandt floating-point spectral brackets) with `14/14` self-test output (`python3 -B -W error divnorm_stability_cert_v1_2.py --self-test`).
+- `verify.py`, `verify_output.txt` — Exact arithmetic check of Example 1 and random-matrix numerical stress tests for Lemma 3 and Theorems 1, 2(a), and 5.
+- `zenodo_metadata.json` — HTML-safe Zenodo / InvenioRDM v2.1.0 metadata (`publication_type: preprint`, `language: eng`).
+- `LICENSE` — CC-BY-4.0 / MIT licensing notice.
+- `SHA256SUMS.txt` — Flat SHA-256 manifest covering all payload files.
 
-$$F_i(x) = \frac{b_i}{\sigma_i + \sum_{j=1}^n V_{ij} x_j^p}, \qquad b > 0, \; \sigma > 0, \; V \ge 0, \; p > 0$$
+## Version Lineage
 
-için Thompson metriği daralma yasalarını, $ 0 < p \le 1$ rejiminde genel Banach daralmasını, $p > 1$ rejiminde yerel spektral kararlılık ($p \cdot \rho(A^*) < 1$) ile küresel periyot-ikileme/çoklu-kararlılık arasındaki ayrımı (kesin pozitif $V > 0$ ve tek sabit nokta altında 2-döngü karşı örneği ile monoton $F^2$ uç-yörünge sandviç ölçütü dâhil) ve 26 adet Lean 4 teoreminin altı bağımsız çekirdekle doğrulanan biçimsel kanıtlarını sunar.
+- **v1.0.0** (`10.5281/zenodo.25620654`): Initial Turkish technical note and Thompson metric / `V > 0` counterexample.
+- **v2.0.0** (`10.5281/zenodo.25653293`): English preprint introducing the sharp spectral radius threshold `rho(W) <= p^p/(p-1)^(p+1)`, delay circuit equations, and `divnorm_threshold.lean`.
+- **v2.1.0** (this package): Unified maintenance and verification release over `v2.0.0`, restoring `divnorm_thompson_core.lean`, adding the hardened zero-dependency `divnorm_stability_cert_v1_2.py` (`14/14` self-tests), and adopting a flat SHA-256 layout with HTML-safe Zenodo metadata.
 
-## Arşiv Dosyaları
-
-| Dosya | Açıklama |
-|---|---|
-| `divnorm_thompson_technical_note.md` | Düzeltilmiş ana teknik not (Türkçe) |
-| `divnorm_thompson_core.lean` | Çekirdek Thompson / üst-sınır / kısmi-sigma Lean 4 dosyası (12 teorem) |
-| `divnorm_real_banach.lean` | Gerçel Banach daralması ve $ 0 < p \le 1$ genel sınırı (5 teorem) |
-| `divnorm_p_gt_1_spectral.lean` | $p > 1$ gerçel spektral benzerlik ve tanık teoremleri (9 teorem) |
-| `SIRA.txt` | Üç Lean 4 dosyasının derleme sırası |
-| `ANA_TEOREMLER.txt` | Doğrulanan 26 teoremin tam ad listesi |
-| `lean_gate_stdout.txt` | Altı bağımsız Lean 4 çekirdeği (`default`, `paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) tam doğrulama çıktısı |
-| `divnorm_thompson_repro.py` | Saf Python standart kütüphanesiyle 6 görevli yeniden üretim betiği |
-| `python_repro_stdout.txt` | Yeniden üretim betiğinin 40 satırlık ham çıktısı |
-| `independent_review_report.md` | Revizyon öncesi sürüm üzerine yapılmış bağımsız hakemlik raporu (Türkçe) |
-| `zenodo_metadata.json` | Zenodo üstveri kaydı (`language: tur`, `cc-by-4.0`) |
-| `LICENSE` | Creative Commons Attribution 4.0 International lisans metni |
-| `SHA256SUMS.txt` | Tüm 13 dosyanın SHA-256 doğrulama özetleri |
-
-## Doğrulama ve Yeniden Üretim
+## Reproducibility
 
 ```bash
 sha256sum -c SHA256SUMS.txt
-python3 -B divnorm_thompson_repro.py | diff -u python_repro_stdout.txt -
+python3 -B -W error divnorm_stability_cert_v1_2.py --self-test
+python3 -B verify.py
 ```
 
-## Yapay Zekâ Kullanım Beyanı
+## Use of AI Tools
 
-Bu çalışmada matematiksel kanıt taslakları, Lean 4 biçimselleştirmesi, bağımsız hakemlik incelemesi ve yeniden üretim betikleri büyük dil modelleri yardımıyla hazırlanmış; tüm biçimsel teoremler altı bağımsız Lean 4 çekirdeğiyle, sayısal ve kesin kesirli hesaplamalar ise bağımsız Python çalıştırmalarıyla doğrulanmıştır. Nihai bilimsel sorumluluk yazara aittir.
-
-## Kullanım Koşulları ve Yeni Kayıt Gerekçesi
-
-Bu çalışma Zenodo Terms of Use v1.3 uyarınca yalnızca sivil, askeri-olmayan açık bilim amaçlarıyla yayımlanmaktadır. Bu çalışma için Zenodo üzerinde daha önce yayımlanmış bir kayıt bulunmadığından v1.0.0 yeni kayıt olarak oluşturulmuştur.
+Large language models were used to find and write the proofs, the Lean code, the scripts, and the text. The paper has not been peer reviewed. The author is responsible for its content.

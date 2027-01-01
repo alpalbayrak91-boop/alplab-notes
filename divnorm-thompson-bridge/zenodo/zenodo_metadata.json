@@ -1,30 +1,31 @@
 {
   "metadata": {
-    "title": "Bölücü Normalizasyon–Thompson Köprüsü (v1.0.0): Daralma Yasaları, p > 1 Çatallanma Karşı Örnekleri ve 6 Çekirdekli Lean 4 Biçimsel Doğrulama Arşivi",
+    "title": "A sharp spectral threshold for global convergence of recurrent divisive normalization",
     "upload_type": "publication",
-    "publication_type": "technicalnote",
-    "publication_date": "2026-12-25",
-    "version": "1.0.0",
-    "language": "tur",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-26",
+    "version": "2.1.0",
+    "language": "eng",
     "license": "cc-by-4.0",
     "creators": [
       {
         "name": "Albayrak, Alp",
-        "affiliation": "Bağımsız Araştırmacı, İstanbul, Türkiye",
+        "affiliation": "Independent Researcher, Istanbul, Türkiye",
         "orcid": "0009-0008-9737-4477"
       }
     ],
     "keywords": [
-      "bölücü normalizasyon",
-      "Thompson metriği",
-      "Banach sabit nokta teoremi",
-      "Lean 4",
-      "biçimsel doğrulama",
-      "periyot-ikileme çatallanması",
-      "Perron-Frobenius",
-      "ORGaNICs",
-      "monoton dinamik sistemler"
+      "divisive normalization",
+      "global convergence",
+      "spectral radius",
+      "order-reversing maps",
+      "monotone systems",
+      "delay differential equations",
+      "period-two orbits",
+      "Thompson metric",
+      "stability certificate",
+      "Lean 4"
     ],
-    "description": "<p>Bu arşiv, pozitif ortantta ayrık-zamanlı bölücü normalizasyon haritası F_i(x) = b_i / (sigma_i + sum_j V_{ij} x_j^p) için Thompson metriği daralma sınırlarını, 0 &lt; p &lt;= 1 için kesin genel daralma yasalarını, p &gt; 1 için yerel spektral kararlılık ile küresel periyot-ikileme/çoklu-kararlılık arasındaki ayrımı (kesin pozitif V &gt; 0 ve tek sabit nokta altında 2-döngü karşı örneği ile monoton F^2 uç-yörünge sandviç ölçütü dâhil) ve 26 adet Lean 4 teoreminin altı bağımsız çekirdekle doğrulandığı tekrarlanabilir kanıt paketini içerir.</p><p><strong>İçerik:</strong> Türkçe teknik not (<code>divnorm_thompson_technical_note.md</code>), üç adet Lean 4 biçimsel doğrulama dosyası (<code>divnorm_thompson_core.lean</code>, <code>divnorm_real_banach.lean</code>, <code>divnorm_p_gt_1_spectral.lean</code>), derleme sırası ve teorem listeleri (<code>SIRA.txt</code>, <code>ANA_TEOREMLER.txt</code>), altı çekirdekli bağımsız Lean doğrulama çıktısı (<code>lean_gate_stdout.txt</code>), saf Python yeniden üretim betiği ve ham çıktısı (<code>divnorm_thompson_repro.py</code>, <code>python_repro_stdout.txt</code>), revizyon öncesi sürüm üzerine yapılmış bağımsız hakemlik raporu (<code>independent_review_report.md</code>) ve tüm dosyaların SHA-256 doğrulama listesi (<code>SHA256SUMS.txt</code>).</p><p><strong>Yapay Zekâ Kullanım Beyanı:</strong> Bu çalışmada matematiksel kanıt taslakları, Lean 4 biçimselleştirmesi, bağımsız hakemlik incelemesi ve yeniden üretim betikleri büyük dil modelleri yardımıyla hazırlanmış; tüm biçimsel teoremler altı bağımsız Lean 4 çekirdeğiyle, sayısal ve kesin kesirli hesaplamalar ise bağımsız Python çalıştırmalarıyla doğrulanmıştır. Nihai bilimsel sorumluluk yazara aittir.</p><p><strong>Kullanım Koşulları ve Yeni Kayıt Gerekçesi:</strong> Bu çalışma Zenodo Terms of Use v1.3 uyarınca yalnızca sivil, askeri-olmayan açık bilim amaçlarıyla yayımlanmaktadır. Bu çalışma için Zenodo üzerinde daha önce yayımlanmış bir kayıt bulunmadığından v1.0.0 yeni kayıt olarak oluşturulmuştur.</p>"
+    "description": "<p>Recurrent divisive normalization leads to the map <em>F</em><sub><em>i</em></sub>(<em>x</em>) = <em>b</em><sub><em>i</em></sub> / (&sigma;<sub><em>i</em></sub> + &sum;<sub><em>j</em></sub> <em>V</em><sub><em>ij</em></sub> <em>x</em><sub><em>j</em></sub><sup><em>p</em></sup>) on the positive orthant, with <em>b</em>, &sigma; &gt; 0, <em>V</em> &ge; 0 and <em>p</em> &gt; 0. Let <em>W</em><sub><em>ij</em></sub> = <em>V</em><sub><em>ij</em></sub> (<em>b</em><sub><em>j</em></sub>/&sigma;<sub><em>j</em></sub>)<sup><em>p</em></sup> / &sigma;<sub><em>i</em></sub>. We prove that if <em>p</em> &gt; 1 and the spectral radius &rho;(<em>W</em>) satisfies &rho;(<em>W</em>) &le; <em>p</em><sup><em>p</em></sup> / (<em>p</em> &minus; 1)<sup><em>p</em>+1</sup>, then <em>F</em> has a unique fixed point and every orbit converges to it, in every dimension and with no symmetry or irreducibility assumption. The constant cannot be improved. The same condition gives global convergence of the associated circuit differential equations for all time constants and all constant delays. An exact rational example with <em>V</em> &gt; 0 has a unique, linearly stable fixed point while an open set of orbits converges to a 2-cycle. The row-sum version of the threshold, its sharpness, the pure-Init ordered-field core, and the uniqueness, stability and trapping claims of the example are verified in Lean 4.</p><p><strong>Contents (v2.1.0):</strong> compiled English preprint PDF (<code>divnorm_spectral_threshold.pdf</code>) and LaTeX source with figure generator, five Lean 4 modules (42 indexed main declarations and 178 total theorem/lemma declarations across four Mathlib files and one pure-Init core, zero <code>sorry</code>), exact numerical verification script (<code>verify.py</code>), and a zero-dependency stability certificate CLI (<code>divnorm_stability_cert_v1_2.py</code>, combining exact <code>Fraction</code> integer-<em>p</em> row-sum and trapping-box checks, DAG finite-step collapse, and Tarjan-SCC Collatz&ndash;Wielandt floating-point spectral bounds; 14/14 self-tests passing).</p><p><strong>Version lineage:</strong> Version 2.1.0 updates version 2.0.0 (DOI 10.5281/zenodo.25653293, Concept DOI 10.5281/zenodo.25620653), which replaced the Turkish technical note version 1.0.0 (DOI 10.5281/zenodo.25620654), by restoring the pure-Init ordered-field core, integrating the hardened v1.2 zero-dependency stability certificate, and providing HTML-safe metadata and a flat SHA-256 manifest.</p><p><strong>Use of AI tools:</strong> Large language models were used to find and write the proofs, the Lean code, the scripts and the text. The paper has not been peer reviewed. The author is responsible for its content.</p>"
   }
 }
