@@ -1,0 +1,15 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN DoubleArith
+cdbc1f05ab8a7f434f687aeca8e569f07d1644f73fc757754134112343a62e91  DoubleArith.lean
+'Centers.double_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.double_gap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.double_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.double_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DoubleArith
+PASS DoubleArith
+BEGIN DoubleFinal
+f79987dedc3ce911319b1420561f4269fbfd05ee4780c2624f14fbb2e86a713e  DoubleFinal.lean
+'Centers.two_leaf_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DoubleFinal
+PASS DoubleFinal

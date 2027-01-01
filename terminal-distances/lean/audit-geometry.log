@@ -1,0 +1,11 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN CentersThree
+138a40846cbda562f430fae05f6cd7d3257504c88e39e7ffe4e54a6c077f0694  CentersThree.lean
+'Centers.Cover.far_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.three_far_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.three_out_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.three_out_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.three_cross_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersThree
+PASS CentersThree

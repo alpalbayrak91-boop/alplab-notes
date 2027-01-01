@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{075F60}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\overline d}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\mc}{\operatorname{mc}}
+\newcommand{\ii}{\mathbf 1}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Terminal distances and random cuts}
+\fancyhead[R]{\small Research preprint}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\title{\color{sea}Sharp terminal distance bounds via random cuts\\and vertex covers}
+\author{Alp Albayrak\\\small Independent researcher, Istanbul, T\"urkiye\\\small ORCID 0009-0008-9737-4477}
+\date{1 January 2027 \quad Research preprint}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $h$ be the minimum independence number of a subgraph induced by a
+vertex cover of a connected graph of order at least two. For every system of nonnegative
+demands between distinct marked vertices, with total weight $W$ and
+maximum cut value $M$, we determine the maximum weighted distance sum
+at prescribed $h$. It is $3W+3(h-1)M$. A single random cut proves the
+upper bound for all demands at once. We characterize all extremal distance
+profiles on the positive support and bound the weight of the exceptions
+for near-extremizers. For uniform demands we prove stability with a
+sharp cube-root exponent. When the marks are local degree maxima we
+obtain the exact mean for $h\le3$, and for at most four marks at every
+$h$. In general the upper and lower bounds on this maximum differ by at most $3/2$. Lean source and replay instructions accompany the manuscript.
+\end{abstract}
+\section{The distance problem}
+Let $G$ be a finite connected simple graph on at least two vertices.
+Write $d_G$ for graph distance, $\alpha$ for independence number and
+$b$ for maximum order of an induced bipartite subgraph. Set
+\[
+ g=b-\alpha,\qquad h=\min_{C\text{ a vertex cover}}\alpha(G[C]).
+\]
+We have $1\le h\le g$. Indeed the complement of a maximum independent
+set is a cover, and an independent set in this cover can be added as a
+second colour class. Strict inequality is possible. The two middle
+vertices of a four-vertex path give $h=1$, while $g=2$.
+
+Let $S$ be a set of $k\ge2$ distinct terminals. A cut is a subset of
+$S$, allowed to be empty or full. Write $\sep_A(x,y)=1$ if exactly one
+of $x,y$ belongs to $A$, and zero otherwise. For nonnegative demands
+$w_{xy}$ indexed by unordered pairs of distinct terminals put
+\[
+ W=\sum_{\{x,y\}}w_{xy},\qquad
+ \mc(w)=\max_{A\subseteq S}\sum_{\{x,y\}} w_{xy}\sep_A(x,y).
+\]
+\begin{theorem}\label{cuts}
+There is a single random cut $A$ satisfying simultaneously
+\[
+ d_G(x,y)\le3+3(h-1)\Pr\{\sep_A(x,y)=1\}
+ \qquad(x,y\in S,\ x\ne y).
+\]
+In particular
+\begin{equation}\label{weighted}
+ \sum_{\{x,y\}}w_{xy}d_G(x,y)
+ \le 3W+3(h-1)\mc(w)\le3W+3(g-1)\mc(w).
+\end{equation}
+For each positive integer $q$ and each $w$ there is a graph with
+$h=g=q$ attaining both bounds in~\eqref{weighted}.
+\end{theorem}
+The order of the ambient graph is free. The cut distribution can be
+constructed on the entire vertex set and then restricted to terminals.
+The two-terminal corollary $\mathrm{diam}(G)\le3g$ is the known
+Conjecture 17 of \emph{Written on the Wall II}. The catalogue~\cite{wall}
+credits independent proofs by B. John and D. Schindl.
+For an existing formalization see Niedzielski~\cite{sn}. We use the same gap
+parameter as in that question. The point here is simultaneous control
+of all terminal pairs.
+
+
+The parameter $h$ is the $\alpha$-vertex-cover number, also denoted by
+$\alpha$-vc in the literature~\cite{awesome}. Throughout,
+$M=\mc(w)$. The cover can be selected before any demands are specified.
+
+\section{A cover construction}
+Fix any vertex cover $C$, put $I=V(G)\setminus C$, and take a positive integer $q\ge\alpha(G[C])$. We shall build a
+nonnegative measure $P$ on cuts of $C$, of total mass $3(q-1)$, such that
+\begin{equation}\label{core}
+ d_G(x,y)\le 1 + P[x\mid y]\qquad (x,y\in C).
+\end{equation}
+Here $P[x\mid y]$ is the mass separating the pair. Retract every vertex
+outside $C$ to any neighbour in $C$. Pull back the cuts and normalize
+(use a constant cut if $q=1$). The triangle inequality gives
+\begin{equation}\label{endpoint}
+ d_G(x,y)\le 3-\ii_C(x)-\ii_C(y)+3(q-1)\Pr[x\mid y].
+\end{equation}
+Choosing a minimizing cover, taking $q=h$ and averaging the demand crossing the cut proves the two
+upper bounds in Theorem~\ref{cuts}.
+
+Begin with one
+centre in $C$. While possible, add a vertex in $C$ at distance at least
+two from the centres, minimizing that distance. This distance is at most
+three. Otherwise the vertices at distances two and three on a shortest
+path from the centres to the new vertex would both be in $I$. They are
+adjacent, contradicting independence of $I$.
+
+The resulting set $J$ of $p\le q$ centres is independent. Every vertex
+of $C$ is within distance one of $J$, and each vertex of $I$ within
+distance two. 
+The graph on $J$ joining pairs at distance at most three is connected.
+Call a pair at distance two short. In the first case, $p<q$ or there are
+at least two distinct short pairs. A spanning tree can be chosen to
+contain any two specified short pairs, since they form a forest.
+Write $b_0$ for the sum of its edge lengths. Then
+$b_0\le 3(q-1)-2$. Use the fundamental cuts of the tree with masses
+equal to their edge lengths. They dominate distances on $J$ by the
+triangle inequality. Assign each member of $C$ to a nearest centre.
+The two attachments cost at most two altogether. Add mass two of
+independent fair colours on $C$, giving one extra unit of separation
+on every distinct pair, and pad with a constant cut to obtain~\eqref{core}.
+The original tree cuts alone give the useful estimate
+\begin{equation}\label{spare}
+ \sum w_{xy} d_G(x,y)\le 4W+b_0M.
+\end{equation}
+
+In the remaining case $p=q$. A member of $C$ within distance one of
+only one centre is private to that centre. The private vertices of
+each centre form a clique. Otherwise replace the centre by two
+nonadjacent private vertices to contradict maximal cardinality.
+
+If there is no short pair, start with one private clique and zero
+mass. If there is a unique short pair $a,b$, start with the union of
+their closed neighbourhoods in $C$. Give the private vertices at $a,b$
+colours zero and one, respectively. Give each common neighbour a fresh
+fair colour. Use this cut with mass three. Two vertices in opposite
+private cliques have distance at most four. A distinct pair involving a
+common neighbour has distance at most two and receives separation mass
+$3/2$. This proves~\eqref{core} on the initial set.
+
+Every remaining bag (the closed neighbourhood in $C$ of a remaining
+centre) is a private clique. The graph on $C$ joining pairs at distance
+at most two is connected, since every edge of $G$ has at least one
+endpoint in $C$. Thus there is a new bag and an old vertex $z$ within
+distance two of some member of it. Every member is within three of $z$.
+Give the whole new bag the colours of $z$ in the old cuts and add the
+cut isolating the new bag with mass three. For old--new pairs use the
+triangle inequality through $z$. This completes the construction.
+
+\section{Extremal profiles and robustness}
+Two cuts are compatible if some shore of one lies in a shore of the
+other. A list can contain repetitions. Write $s_L(x,y)$ for the number
+of cuts of $L$ separating $x,y$. A compatible list of $r$ cuts has the
+same separation counts as the edge cuts of a tree on $r+1$ vertices
+with an assignment of the labels to its vertices. Indeed, take a
+smallest shore among both orientations of all cuts. Every remaining
+cut is constant on it by compatibility and minimality. Delete that
+cut, construct the smaller tree, and attach a new leaf at the position
+of a representative of the shore, moving all its labels to this leaf.
+For an empty shore add an unused leaf. The converse follows by deleting
+edges of a tree.
+
+\begin{theorem}\label{robust}
+Fix $G$ and a positive integer $q\ge h$. For nonnegative demands define
+$D_w=3W+3(q-1)M-\sum w_{xy}d_G(x,y)$. At least one of the following holds.
+\begin{enumerate}
+\item For every demand system, $D_w\ge2M-W$.
+\item There is one compatible list $L$ of $q-1$ cuts of $V(G)$ such that
+for every demand system
+\[
+  \sum_{\{x,y\}:\ d_G(x,y)\ne3+3s_L(x,y)} w_{xy}\le2D_w .
+\]
+\end{enumerate}
+Thus one list suffices for all demands with $D_w<2M-W$.
+\end{theorem}
+\begin{proof}
+Choose a cover attaining $h$. The first case of the cover construction gives~\eqref{spare}.
+In the remaining case fix the common neighbours' colours in the initial
+cut at zero and retain all the added bag cuts. Every added cut is
+compatible with the previous ones because all new vertices copy the same
+anchor. Pull back this fixed list and also the original measure through
+the same retraction. For each pair, the separation mass is either
+$3s_L(x,y)$ or an integer plus $3/2$. This assertion holds initially,
+and each bag extension adds the same zero or three to both quantities.
+Consequently a failed distance identity costs at least $1/2$ in
+$3+P[x\mid y]-d_G(x,y)$. These slacks are nonnegative and their
+weighted sum is at most $D_w$. This proves the claim.
+\end{proof}
+\begin{theorem}\label{equality}
+Let $W>0$. Equality in the first inequality of~\eqref{weighted} holds
+if and only if there are an unweighted tree $T$ on $h$ vertices and an
+assignment $j:S\to V(T)$ such that every tree edge induces a maximum
+demand cut and
+\[
+ d_G(x,y)=3+3d_T(j(x),j(y))
+ \quad\text{whenever }w_{xy}>0.
+\]
+Every tree with an assignment of this kind can be realized with $g=h$.
+This describes the supported distances, without requiring the ambient
+graph to be unique.
+\end{theorem}
+
+\begin{proof}
+If $W>0$ then $M>W/2$, by averaging all cuts including the empty cut.
+Apply Theorem~\ref{robust} with $q=h$ and $D_w=0$. Each supported pair
+has the asserted distance. Summing over the list forces each cut to
+be optimal since its value is at most $M$. The converse is the same sum.
+For realization, replace every tree vertex by a clique with a distinct
+port for each incident tree edge, a distinct port for each terminal
+assigned there, and one additional free vertex. For each tree edge
+join the two corresponding ports through a private intermediate vertex.
+Each terminal is a leaf on its own port. The $k+h-1$ vertices outside
+the cliques together with all $h$ free vertices are independent, and
+the clique bound shows optimality. Keeping two vertices in each clique
+and all outside vertices gives an induced forest, attaining the upper
+bound of two per clique in a bipartite induced subgraph. Hence $g=h$
+for this construction, where $h$ so far denotes the chosen tree order.
+The cover parameter also equals that order: every cover meets each
+clique, and vertices chosen one per clique are pairwise nonadjacent.
+The terminal distances have exactly the displayed form.
+\end{proof}
+
+For any demands a path on $h$ vertices with the two shores of a maximum
+cut placed at the two ends gives sharpness. For $h=1$ all terminals
+are assigned to its only vertex. This completes Theorem~\ref{cuts}.
+
+
+\begin{corollary}\label{three}
+If every pair has positive demand, an extremal profile has at most three
+distinct positions on the tree. Equivalently, equality of positions
+(on distinct labels, distance three) partitions the labels into at most
+three classes.
+\end{corollary}
+\begin{proof}
+Take any three distinct maximum cuts from the list, identifying
+complementary cuts. If two labels have opposite three-bit codes, orient
+the cuts to contain the first label and exclude the second.
+Compatibility makes them nested, with four nonempty successive parts
+$A,B,C,D$. Comparing the cuts $AB$ and $ABC$ gives
+$w(C,D)=w(A,C)+w(B,C)$, where juxtaposition denotes union.
+Then $AC$ beats $A$ by $2w(B,C)>0$, impossible.
+
+Otherwise the codes of any two labels differ in at most two coordinates.
+For such pairs the sum of the three separation indicators plus that of
+their three-way xor equals the sum of the three pairwise xor indicators.
+The first three cuts already contribute $3M$, so the three-way xor is
+constant. Thus, given two distinct cuts, any third is their xor up to
+complementation. Two compatible cuts give at most three codes, which
+determine all other bits. The cases of zero or one distinct cut are immediate.
+\end{proof}
+\section{Uniform demands and endpoint corrections}
+Put $f_k=\floor{k^2/4}/\binom{k}{2}$. The largest mean distance of
+$k$ terminals with $g$ prescribed equals
+\begin{equation}\label{mean}
+                   3+3(g-1)f_k.
+\end{equation}
+The same formula holds with $h$ prescribed in place of $g$. Equality
+in the former requires $g=h$. For $k=2m\ge4$ all tree edges must give
+the same balanced split, so each group has internal distances three and
+the cross distances are $3g$. For $k=2m+1\ge5$ two groups of size $m$
+have these distances and the remaining terminal has distances
+$3(j+1),3(g-j)$ to them for some integer $0\le j\le g-1$.
+
+Indeed the tree has no unoccupied leaf when it has at least one edge.
+Every leaf carries at least $\floor{k/2}$ terminals, so for $k\ge4$
+there are at most two leaves. On the resulting path the two end groups
+use all but at most one terminal. The one-vertex case follows directly.
+For $k=3$ a tripod is also possible. Equivalently the three distances
+are $3(1+p+q),3(1+p+r),3(1+q+r)$ for nonnegative integers
+$p,q,r$ with $p+q+r=g-1$. The minimal subtree containing the three
+assignments has a median and these three arm lengths. All arms,
+including zero-length ones, are realized by Theorem~\ref{equality}.
+
+
+For marks in a fixed cover, the additive term in~\eqref{endpoint}
+is one. In particular, if some maximum independent set avoids all
+marks, their mean is at most $1+3(g-1)f_k$. More generally an intersection
+of size $t$ gives $1+2t/k+3(g-1)f_k$ by summing the endpoint corrections.
+\section{Stability for a varying number of terminals}
+The exact formula also yields a uniform stability theorem. In what
+follows put $K=\lfloor k^2/4\rfloor$, $W=\binom{k}{2}$ and
+\[
+ D=3W+3(h-1)K-\sum_{\{x,y\}\subset S}d_G(x,y),\qquad
+ \delta=\left(\frac{D}{Wh}\right)^{1/3}.
+\]
+\begin{theorem}\label{stable}
+Let $k\ge4$ and $0\le\delta\le1/12$. There are disjoint groups
+$A,B\subseteq S$, each of size at least $\lfloor k/2\rfloor-k\delta$,
+with
+\[
+ \max\{\mathrm{diam}_G A,\mathrm{diam}_G B\}\le4+3h\delta/4,
+ \qquad \min_{x\in A,y\in B}d_G(x,y)\ge 3h-13-3h\delta.
+\]
+The exponent $1/3$ cannot be increased in a uniform simultaneous
+estimate for the size loss and the diameters, even allowing absolute
+constant factors and an additive constant in the diameters.
+\end{theorem}
+
+\begin{proof}
+Write $p$ for the number of centres. There is a compatible list of
+$p-1$ cuts with separation counts $s(x,y)$ and cut sizes $w_e$ satisfying
+\begin{align}
+ (h-p)K+2\sum_e(K-w_e)&\le D,\label{budget}\\
+ d_G(x,y)&\le4+3s(x,y).\label{both}
+\end{align}
+In the first case of the construction use the chosen tree with edge
+lengths $\ell_e\in\{2,3\}$ and assignment to nearest centres.
+Put $r=\sum(3-\ell_e)$. Then
+$D\ge(3(h-p)+r)K-W+\sum\ell_e(K-w_e)$.
+Here $W\le2K$ and $2(h-p)+r\ge2$. In the second case take the
+deterministic painting maximizing the initial cut size after all
+retractions. Its size is at least its expectation, and the other
+cuts are fixed. Thus $D\ge3\sum(K-w_e)$. Any painting gives
+the pointwise inequality since even on the initial bag a same-colour
+pair has distance at most two, and each extension costs at most three.
+Write $a=\lfloor k/2\rfloor$. Call an edge bad if the smaller side
+of its cut contains fewer than $a-k\delta$ terminals. If $\delta>0$,
+such a side of size $q$ loses
+$K-q(k-q)=(a-q)(k-a-q)>k^2\delta^2$.
+Thus the number $j$ of bad edges is at most $h\delta/4$.
+When $\delta=0$,~\eqref{budget} gives $j=0$.
+Moreover $h-p\le D/K\le2h\delta^3$.
+
+If $h=1$, the distance bound of Theorem~\ref{cuts} suffices.
+Otherwise there is at least one good edge since
+$p-1-j\ge h-1-2h\delta^3-h\delta/4>0$.
+Take a tree realizing our compatible list. The good edges form a path. Edges between two good edges are good,
+since each side contains an outer side of a good cut. A branch is
+impossible since each good side has more than $k/3$ terminals.
+For even $k$ this follows from $\delta\le1/12$. For odd $k\ge7$
+use $(k-1)/2-k/12>k/3$, and for $k=5$ use integrality.
+
+Take the outer sides of the two end edges of that path, or the two
+sides of its single edge. Within each group, paths use at most $j$
+edges. Every cross path uses at least $p-1-j$ edges. 
+The slack in~\eqref{both} summed over unordered pairs is at most $W+D$.
+Some cross pair therefore has slack at most
+$9(W+D)/k^2\le(9/2)(1+h\delta^3)$. Its distance is at least
+$4+3(p-1-j)-(9/2)(1+h\delta^3)$. Subtract the two group diameters
+and use the bounds for $h-p$ and $j$ to obtain
+$3h-13-3h\delta$ as a lower bound for all cross distances.
+For sharpness take even $k\to\infty$, $h=k^3$, and the clique realization
+of a path on $h$ nodes. Put $k/2-1$ terminals at the left end, one at
+distance $h/k$ from that end in the tree, and $k/2$ at the right end.
+Precisely $h/k$ cuts lose one pair each. Hence $D=3h/k$ and
+$D/(Wh)=\Theta(k^{-3})$. With an exponent strictly larger than $1/3$,
+the allowed size loss per group would be $o(1)$ and both groups would
+have size $k/2$. The interior terminal must share its group with an
+endpoint terminal, giving diameter at least $3+3h/k$. This contradicts
+any proposed diameter bound $O(1)+o(h/k)$.
+
+In fact neither exponent can be raised while leaving the other at
+$1/3$. Replace $h/k$ by $\lfloor c h/k\rfloor$ in this construction,
+for a fixed $c>0$. Then $k\delta\to(6c)^{1/3}$. If only the exponent
+in the size loss is increased, no loss at all is possible for large
+$k$. Choosing $c$ sufficiently large makes the necessary diameter
+at least $(3c-o(1))h/k$, larger than any prescribed constant
+times $h\delta$ plus an additive constant. If only the exponent in
+the diameter is increased, take $c$ sufficiently small that even the
+original size loss, with its prescribed constant, is strictly less
+than one. The necessary diameter is still of order $h/k$.
+\end{proof}
+
+
+\section{Marked local degree maxima}
+A peak is a vertex of degree at least the degree of every neighbour.
+Fix a cover $C$ and a positive integer $q\ge\alpha(G[C])$ and set $I=V(G)\setminus C$.
+Write $m=2q-1$, $L=3q-2$. We use $\dist(S)$ for the mean distance.
+\begin{theorem}\label{peak}
+For a set of $k$ distinct peaks the following assertions hold.
+\begin{enumerate}
+\item Every pair has distance at most $L$. For $k\ge3$ we have
+$\dist(S)\le m$.
+\item If $q\ge2$ and $k=4$, equality in this mean holds precisely
+when two disjoint pairs have distance one and all four other pairs
+have distance $L$. If $k\ge5$ then
+$\dist(S)\le m-2(q-1)/25$.
+\item If $q\le3$ and $k\ge2$ then
+$\dist(S)\le1+3(q-1)f_k$. For $q=2,3$ it suffices to assume that
+the terminals outside $C$ are peaks, and the inequality is strict
+if any such terminal exists.
+\end{enumerate}
+For every $q\ge1$ and $k\ge2$ there is an example with $h=g=q$,
+with exactly $k$ vertices of maximum degree, whose mean distance is
+$1+3(q-1)f_k$. Thus this value is the exact maximum at prescribed
+$h$ or $g$ if $k\le4$ or the prescribed parameter is at most three.
+\end{theorem}
+Taking $q=h$ gives the strongest version. Taking $q=g$ recovers
+$\lfloor\alpha+\dist(S)/2\rfloor+1\le b$ for at least three peaks.
+
+\subsection{Separated sets in a cover}
+Every independent set in $C$ has at most $q$ vertices.
+Any induced path on $r$ vertices supplies an independent subset of $C$ of size at least $\floor{(r+1)/3}$. Indeed, alternating within the runs outside $I$ supplies $p$ vertices. The runs together contain at most $2p$ vertices, and at most $p+1$ vertices belong to $I$. If the path starts outside $I$, this improves to $\ceil{r/3}$, and for $r\ge1$ with both endpoints outside $I$ to $\ceil{(r+1)/3}$, by reducing the bound on the number in $I$ to $p$ and $p-1$ respectively.
+
+At a peak $u\in I$ start a geodesic $p_0=u,p_1,\ldots,p_D$ with $D\ge2$. The neighbour $p_1$ has a neighbour outside the closed neighbourhood of $u$. If it saw every other neighbour of $u$, its degree would exceed that of $u$. Thus two nonadjacent neighbours of $u$ are available, both outside $I$, and neither meets or sees the tail from $p_3$ onwards. For $2\le r\le D$ the open ball of radius $r$ supplies at least $\ceil{(r+2)/3}$ vertices. For a peak outside $I$, an open ball of radius $1\le r\le D$ supplies at least $\ceil{r/3}$. Open balls with radii whose pairwise sums do not exceed the corresponding distances are disjoint and have no edges between them. A zero radius supplies nothing.
+
+In particular two distinct peaks have distance at most $L$. If both are outside $I$ apply the path bound to their geodesic. At distance $D\ge2$ with one endpoint in $I$, take the two neighbours and use positions three through $D$ to obtain $D+3\le3q$. Therefore at distance $L\ge2$ both endpoints avoid $I$.
+
+\paragraph{Three peaks.}
+Suppose their distances $a,b',c$ have sum $P\ge6q-2$. Each distance is at least two by the pair bound. Put $e=P\bmod 2$ and write
+\[
+ a=i+j+e,\qquad b'=i+k+e,\qquad c=j+k+e.
+\]
+All indices are at least one, since $P-2c\ge2$ and similarly for the other two. Start with radii $i,j,k$ at the corresponding peaks. Each radius $r$ supplies at least $\ceil{r/3}$. The only exception to check is $i=1$ at a peak in $I$. In that case $P=2c+2+e$ forces $c=L$, so the other two peaks are outside $I$. The feasible radii $2,j-1,k-1$ supply at least $2+\ceil{(j+k-2)/3}\ge q+1$, impossible. Similarly a decrease of one in any radius preserves the rounded guarantee at the new radius. Indeed if a peak in $I$ had original radius two, then its original ball would already supply two, giving at least $2+\ceil{(i+j+k-2)/3}\ge q+1$.
+
+Let $Q$ be the sum of the three original ceilings. If $e=1$ then $i+j+k\ge3q-2$. Unless some radius is divisible by three, $Q>q$. Increasing a divisible radius by one is feasible and gives $Q+1\ge q+1$. If $e=0$ then $i+j+k\ge3q-1$. Since $Q\le q$, the total rounding cost $3Q-i-j-k$ is at most one. Two radii are divisible by three and none is one modulo three. Increase a divisible radius by one and decrease both others by one. This is feasible and gives $Q+1\ge q+1$ again. Consequently $P\le3m$. Averaging proves the first assertion of Theorem~\ref{peak}, and equality requires every triple to be tight.
+
+\subsection{Four and five peaks}
+Suppose $q=2$. Three peaks in $I$ at mutual distance three are impossible. Choose one of least degree among those three. It has two nonadjacent neighbours $y,z$ outside $I$ as above. Every neighbour of either of the other peaks is outside $I$ and must see $y$ or $z$, else we have an independent triple outside $I$. These two neighbourhoods are disjoint and avoid the first peak and $y,z$. Counting the two edges to the first peak as well shows $\deg(y)+\deg(z)$ exceeds twice its degree, impossible.
+
+\paragraph{Four.}
+Let $q\ge2$ and suppose all four triples are tight. In this paragraph the letter $C$ denotes a peak, and the cover is $V(G)\setminus I$. Subtracting their perimeter equations gives equal opposite distances. Relabel the vertices $A,B,C,D$ so that
+\[
+ AB=CD=a\le AC=BD=b'\le AD=BC=D_0,\qquad a+b'+D_0=3m,
+\]
+where juxtaposition denotes distance. Write $\ell=L-D_0$. Then $D_0\ge m$ and $0\le \ell\le q-1$. On a geodesic $Q$ from $A$ to $D$, every vertex has distance at least $\ell+1$ from both $B$ and $C$, since $a+b'=D_0+2\ell+1$.
+
+If $\ell\ge2$, $Q$ supplies at least $\floor{(D_0+2)/3}=q-\ceil{\ell/3}$ independent vertices outside $I$. Open balls of radius $\ell$ at $B,C$ have mutual separation since $D_0\ge2\ell$. Their points have distance at least two from $Q$. They supply another $2\ceil{\ell/3}$, a contradiction.
+
+If $\ell=1$, then $D_0=3q-3$ and $a\ge3$. The geodesic supplies $q$ vertices using the bound for endpoints outside $I$ or the two-neighbour construction. The extra neighbour in the latter construction also stays at distance at least two from $B,C$. Hence $B,C\in I$. Swapping opposite pairs forces $A,D\in I$. For $q=2$ this gives the impossibility above. For $q\ge3$, choose two nonadjacent neighbours at each end of $Q$ and use positions three through $D_0-3$ in the middle. These sets are separated and supply $4+\floor{(D_0-4)/3}=q+1$, impossible.
+
+Thus $\ell=0$. All four peaks avoid $I$, and $Q$ supplies $q$ independent vertices outside $I$. Both $B,C$ must touch $Q$, else one could enlarge this set. Attachment positions belong to $\{a-1,a\}$ and $\{b'-1,b'\}$ by the triangle inequalities and $a+b'=D_0+1$. Therefore $D_0=BC\le b'-a+3$, forcing $a\le2$. If $a=2$, then $BD=D_0-1$. The vertices $A,B$ and the segment of $Q$ from position three to $D_0$ have mutual separation of at least two between the three parts. For $B$ use its distance to $D$. The last segment has an endpoint outside $I$ and supplies $\ceil{(D_0-2)/3}=q-1$ vertices, impossible together with $A,B$. Hence $a=1$, $b'=L$. These distances give the claimed mean directly.
+
+\paragraph{Five.}
+For each pair of a five-set of peaks put $y_{ij}=m-d(i,j)$, and let $W$ be their sum. Each triple $T$ has nonnegative sum $z_T$ of its three $y$ values. Their total is $3W$. For every pair
+\[
+ 2y_{ij}+W=z_{S\setminus\{i,j\}}+\sum_{T\supseteq\{i,j\}} z_T\le3W.
+\]
+Hence $W\ge0$ and all distances are at least $m-W$. Suppose $5W<4(q-1)$. For $q=2$ we have $W=0$ and all distances are three. At most two peaks avoid $I$, so three are in $I$, impossible. For $q=3,4$ all distances are at least four. Five open balls of radius two now supply five vertices.
+
+Otherwise put $q=5s+u$ with $s\ge1$ and $0\le u\le4$. Assign radius $3s+1$ to $u+1$ vertices and radius $\max(2,3s-2)$ to the rest. The large balls each supply $s+1$ vertices and the small ones at least $s$. For $u\ge1$, $m-W>6s+(6u-1)/5\ge6s+1$, so every distance is at least $6s+2$. For $u=0$, distances are at least $6s$ and only one large ball occurs. All balls are therefore separated and supply at least $5s+u+1=q+1$, impossible. This proves $5W\ge4(q-1)$. Averaging over all five-subsets proves the bound for larger sets.
+
+
+\subsection{Exact bounds for small cover parameters}
+For $q=1$ the pair bound suffices. For $q=2,3$ let $A=S\cap C$,
+$B=S\setminus C$, $c=|A|$, $t=|B|$. We bound the unordered sum of
+excesses $d(x,y)-1$. Within $A$ this is at most
+$3(q-1)\floor{c^2/4}$ by~\eqref{core}. We may suppose $t>0$.
+For $u\in B$, the members of $C$ at distance at least three from
+$u$ induce a graph of independence number at most $q-2$. Indeed, if
+this set is nonempty then a geodesic supplies two nonadjacent neighbours
+of $u$ in $C$, and neither can meet or see any member of this set.
+
+\paragraph{Capacity two.}
+Each mixed distance is at most two and each distance within $B$ at
+most three. The pairs in $B$ at distance three form a triangle-free
+graph by the degree argument above. By Mantel's inequality the total
+excess is at most
+\[
+ 3\floor{c^2/4}+ct+\binom{t}{2}+\floor{t^2/4}
+ < 3\floor{(c+t)^2/4}.
+\]
+Indeed twice the difference is at least $t(c+1)-1>0$, using the
+parities of $c,t$.
+
+\paragraph{Capacity three.}
+The far vertices of $C$ for a fixed $u\in B$ form a clique. Their
+distances from $u$ are at most five, since on a geodesic of length
+at least six to such a vertex, one of positions three and four lies
+in $C$ and is nonadjacent to the endpoint. Two outside peaks at
+distance at least four would supply four independent neighbours in
+$C$ by the two-neighbour argument, so distances within $B$ are at
+most three.
+
+Let $f$ be the maximum size of a clique $F$ in $A$, allowing zero.
+The mixed excess is at most $t(c+3f)$, and within $B$ it is at most
+$t(t-1)$. If $2f\ge c$, we improve the bound on $A$ to $6f(c-f)$.
+Indeed ignore pairs within $F$, whose excess is zero. With the cut
+fixed on $A\setminus F$, the remaining cut value is maximized by
+putting all of $F$ on one side. This side has size at least $c/2$,
+so the cut value is at most $f(c-f)$. Now apply~\eqref{core}.
+
+Subtract twice our excess bound from $3(c+t)^2-3$, a lower bound
+for $12\floor{(c+t)^2/4}$. If $2f\le c$, the difference is at least
+$ct+(t-1)(t+3)>0$. If $d=2f-c>0$, use $d\le c$ to bound the difference
+below by
+\[
+ 3d^2-2td+t^2+2t-3=(t-d)^2+2d^2+2t-3>0.
+\]
+This proves strictness. In particular every optimizing set of peaks
+for $h=2,3$ is contained in every minimizing cover.
+
+\paragraph{Realization.}
+Use the path of $q$ cliques from the proof of Theorem~\ref{equality},
+enlarging all cliques to the same size (say $k+4$), with the two
+balanced groups at opposite ends. Give each marked port two private
+leaves and use the ports themselves as the marked vertices.
+Each marked port has degree one larger than any bridge port, and all
+other vertices have smaller degree. The free vertices still witness
+the parameter equalities. Within a group the distance is one, and
+between groups it is $3q-2$. This proves the last assertion of
+Theorem~\ref{peak}.
+
+
+
+\subsection{Two leaves improve the additive term}
+\begin{theorem}\label{twoleaf}
+For all $k\ge2$ peaks and all integers $q\ge h$,
+\[
+ \dist(S)\le \frac52+3(q-1)f_k.
+\]
+\end{theorem}
+\begin{proof}
+Only $q\ge4$ and $k\ge5$ need consideration. Use the centre construction
+with a minimizing cover. If $p<q$, assigning each mark to a centre at
+distance at most two gives the upper bound $4+3(q-2)f_k$ by summing
+the tree cuts. Since $f_k\ge1/2$ this suffices.
+
+Suppose $p=q$. A peak whose distance to the centre set is two belongs
+to the complement of the cover and has at least two nearest centres.
+Indeed it has two nonadjacent neighbours in the cover. If there were
+a unique nearest centre, both neighbours would be private to it,
+contradicting the clique property. Call the $t$ peaks at distance two
+remote. Take a spanning tree on the centres with edge lengths at most
+three and choose two leaves $a,b$. Assign all other marks to nearest
+centres, with loads $u,v$ at these leaves. Assign remote marks to
+nearest centres while avoiding $a$, and also avoiding $b$ whenever
+possible subject to this rule. Each of the $s$ remote marks assigned
+to $b$ can instead use $a$.
+
+The two leaf cuts separate $u(k-u)+(v+s)(k-v-s)$ pairs, counted with
+multiplicity. For any of the $us$ pairs with a mark at $a$ and a remote
+mark assigned to $b$, connect both marks through $a$ for that pair.
+This saves both leaf charges in the upper bound without extra
+attachment cost. The other cuts can still be counted in full. Write
+\[
+ d=u+v,\quad R=u(k-u)+(v+s)(k-v-s)-2us=(d+s)(k-d-s)+2uv.
+\]
+Thus the ordered distance sum is at most
+\[
+ 2k(k-1)+2t(k-1)+6(q-3)\floor{k^2/4}+6R .
+\]
+Put $r=k\bmod2$. The remaining margin in the desired ordered bound is
+$P=k(k-1)/2-2t(k-1)+3(k^2-r)-6R$.
+If $2d\le k$, then $R\le k^2/4+d^2/2$ and $t\le k-d$, so
+$P\ge3k/2-3r+d(2k-2-3d)\ge0$.
+If $2d\ge k$, then $R\le kd-d^2/2\le(k^2-t^2)/2$. Consequently
+\[
+ P\ge (k-1)(k+2)/6-3r+(3t-k+1)^2/3\ge0.
+\]
+\end{proof}
+
+\section{Scope, related work and verification}
+The tree-edge expression for the terminal Wiener index is classical
+\cite{tw,survey}. The balanced path configurations for the tree problem appear in~\cite[Theorem 7]{survey}. That index uses pendant vertices. We fix arbitrary
+labels and allow demands on arbitrary pairs. Packing and transfer
+of weights are familiar in distance problems~\cite{pack,da}.
+The equivalence of a common distribution and all weighted inequalities
+is also consistent with fractional cut covering duality~\cite[Proposition 8]{fcc}.
+The construction of the measure with its exact mass and the resulting
+extremal and stability statements are the issues here.
+
+\paragraph{What three-terminal bounds already imply.}
+Apply Hak and Kozerenko~\cite[Theorem 1.1]{hak} to the line graph
+with packing parameter two. A distance-two packing there is an
+induced matching in $G$, of size at most $h$ by taking a covered
+endpoint of every matched edge. Associate an incident edge to each
+terminal. Vertex distance is at most one plus the distance in the
+line graph. Thus any three marked vertices have perimeter at most
+$6h+3$. For coincident edge choices the same estimate follows from
+$\operatorname{diam}(G)\le3h$, obtained by taking every third edge
+of a geodesic. The graphs with at most two edges are immediate.
+
+For $h>1$ put $z_{ij}=(d(i,j)-3)_+/(3(h-1))$. Then $0\le z\le1$,
+and each triangle has sum at most two. If one distance is at most
+three, use the two individual upper bounds. On four vertices these
+inequalities already suffice for all nonnegative demands.
+Indeed $1-z$ fractionally covers the four triangles. Regard the
+triangles as the vertices of a new $K_4$ and each original edge as
+the edge joining the two triangles containing it. The fractional
+edge-cover polytope here, bounded above by one, is integral.
+In any component of the strictly fractional edges at an extreme
+point, the number of such edges is at most the number of tight incident
+vertices by rank. Each such tight vertex has fractional degree at least
+two. Equality follows, so the component is a cycle of tight vertices.
+An even cycle admits alternating perturbations, and a triangle would
+leave the fourth vertex uncovered. Thus a minimum cost integral cover
+exists. Its complement in the original graph is triangle-free on four
+vertices, hence bipartite, proving $w\cdot z\le M$.
+
+At five labels the scalar comparisons alone do not suffice. Assign
+distance six on the edges of a five-cycle and three on its chords,
+and use the numerical parameter $h=2$. This metric passes every
+subset mean bound, since the long pairs induce a triangle-free graph.
+Demands one on the five cycle edges give $30>3\cdot5+3\cdot4=27$.
+This is a separation of numerical criteria. By Theorem~\ref{cuts} it
+cannot be the marked metric of a graph with $h=2$.
+
+For the local maximum-degree context see Conjecture 23 of the
+catalogue~\cite{wall} and its formal discussion~\cite{fc}. The unrestricted assertion is false. Our positive conclusion for the floor inequality requires at least three peaks. A remaining problem is
+whether $\dist(S)\le1+3(h-1)f_k$ holds for arbitrary peaks when
+$h\ge4$ and $k\ge5$. Another question is how far the induced matching
+parameter can replace $h$ in the simultaneous bound.
+
+\paragraph{Formal coverage.}
+The accompanying Lean project contains the graph-level cut theorem,
+attainment for general demands, the robustness alternative, the
+compatible-cut description and its converse construction, the three-class
+restriction for positive weights, the uniform classification for $k\ge4$,
+the stability bounds and their sharpness, and the local-peak estimates
+and constructions, including Theorem~\ref{twoleaf}. The proof of sharpness in Lean uses an internal
+bridge vertex and allows an extra linear term in the deficit.
+The compatible-list formulation uses distances obtained by successive
+leaf attachments. The bibliography, historical reductions and the
+discussion of open questions are outside the formalization.
+External priority and manuscript review remain open.
+
+\paragraph{Contributions.}
+Alp Albayrak initiated and directed this research. AI systems contributed
+substantially to proof development, testing, drafting and internal review.
+\begin{thebibliography}{99}
+\bibitem{awesome} K. Be\v{s}ter \v{S}torgel, C. Dallard, V. Lozin,
+M. Milani\v{c} and V. Zamaraev, \emph{Awesome graph parameters},
+\href{https://arxiv.org/abs/2511.05285}{arXiv:2511.05285}.
+\bibitem{hak} A. Hak and S. Kozerenko, \emph{Triameter, distance
+packings, and vertex connectivity},
+\href{https://arxiv.org/abs/2611.17259}{arXiv:2611.17259}.
+\bibitem{pack} P. Dankelmann, \emph{Average distance and generalised packing in graphs},
+Discrete Math. 310 (2010), 2334--2344,
+\href{https://doi.org/10.1016/j.disc.2010.05.006}{doi:10.1016/j.disc.2010.05.006}.
+\bibitem{fcc} N. Benedetto Proen\c{c}a, M. K. de Carli Silva,
+C. M. Sato and L. Tun\c{c}el, \emph{A primal-dual extension of the
+Goemans--Williamson algorithm for the weighted fractional cut-covering
+problem}, \href{https://arxiv.org/abs/2311.15346}{arXiv:2311.15346}.
+\bibitem{wall} E. DeLaVi\~na, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}{\emph{Written on the Wall II: Conjectures of Graffiti.pc}},
+Conjectures 17 and 23.
+\bibitem{sn} S. Niedzielski,
+\href{https://delphi.science/r/palomar/PALOMAR-2026-12-04-000051}{\emph{Written on the Wall II: Proofs and Refutations of Eight Graffiti.pc Graph Conjectures}}, December 2026, Conjecture 17.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/pull/10784}{\emph{Formal Conjectures}, pull request 10784}, 2026.
+\bibitem{da} P. Dankelmann and A. Alochukwu,
+\emph{Wiener index in graphs with given minimum degree and maximum degree},
+\href{https://arxiv.org/abs/2011.13970}{arXiv:2011.13970}.
+\bibitem{tw} I. Gutman, B. Furtula and M. Petrovi\'c, \emph{Terminal Wiener index},
+J. Math. Chem. 46 (2009), 522--531, \href{https://doi.org/10.1007/s10910-008-9476-2}{doi:10.1007/s10910-008-9476-2}.
+\bibitem{survey} I. Gutman and B. Furtula,
+\href{https://www.pmf.kg.ac.rs/bfurtula/papers_pdf/paper0069.pdf}{\emph{A survey on terminal Wiener index}}.
+\end{thebibliography}
+\end{document}

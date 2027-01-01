@@ -1,0 +1,10 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN StabilitySharp
+0912087e7da37f71845448a72c2e78a69574409eef5cae825c21203e460a2f27  StabilitySharp.lean
+'Terminals.Stability.finite_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Stability.improved_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Stability.obstruction_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Stability.sharp_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying StabilitySharp
+PASS StabilitySharp

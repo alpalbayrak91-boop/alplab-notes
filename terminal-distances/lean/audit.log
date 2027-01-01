@@ -1,0 +1,175 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN CutLaw
+a1faa452f271c846bec9633a53ac3111a23827f71bc8bd40e8b06697bf8471bb  CutLaw.lean
+'TerminalLaw.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalLaw.complete_demands' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CutLaw
+PASS CutLaw
+BEGIN Mix
+058621c343d103a142c14daee83508c52fa71d94c0ffdd96796932379be70578  Mix.lean
+replaying Mix
+PASS Mix
+BEGIN Fair
+9f9349d6f1f52f746fb42a07aaae5976b6d51bd158b07381cf5afaced10ecb3e  Fair.lean
+replaying Fair
+PASS Fair
+BEGIN Centers
+c6f2224b7f2e295957334ccaeaf2b0c365e40e30c274fdd7a196524debe22271  Centers.lean
+'Centers.exists_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.private_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Centers
+PASS Centers
+BEGIN CentersBound
+7c93f8190783843b38dbd9ac8469a4a1d0a7d23e29116bce2d73ea52d3223aa0  CentersBound.lean
+'Centers.card_le_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.exists_min_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.coverMin_le_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersBound
+PASS CentersBound
+BEGIN CentersAverage
+586ab00398a9935796c9a60323df33a4adfaec03bf8e49604a920fc6397ff4f5  CentersAverage.lean
+'TerminalLaw.sep_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalLaw.ordered_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Mix.sum_offDiag_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Dom.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersAverage
+PASS CentersAverage
+BEGIN CentersSharp
+c63e059d6eadf4a5c2ca3e80af8e70ec11d82afbf310cebb8e0eca38c66983bd  CentersSharp.lean
+'Centers.Sharp.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Sharp.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Sharp.distance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.sharp_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersSharp
+PASS CentersSharp
+BEGIN CentersExact
+6e7093aa248b134db0f035fec3cc48ee5a6cb79016b881297b1b09c9fba00bce  CentersExact.lean
+'Centers.Sharp.distance_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.sharp_graph_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersExact
+PASS CentersExact
+BEGIN CentersTransfer
+833adae1a700282f7cb58c8a960e2095d65a66b9954c2d740e6ec3e4438d7793  CentersTransfer.lean
+'Terminals.CoverPrinciple.at_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CoverPrinciple.at_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CoverPrinciple.average_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CoverPrinciple.average_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersTransfer
+PASS CentersTransfer
+BEGIN CentersAttain
+797319b19e21fdf28d9a86a14beb32e9332b6372c418058e30cab956854792bc  CentersAttain.lean
+'TerminalLaw.balanced_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.sharp_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersAttain
+PASS CentersAttain
+BEGIN Bags
+57783b95048837bc188cf475ffceb602abaaaefa31f19bcf09774f6246687f90  Bags.lean
+replaying Bags
+PASS Bags
+BEGIN Spare
+3da6ca4fe9c56d0d085fa59937e8cf6670d150c053e0368078d6a65574d41a32  Spare.lean
+replaying Spare
+PASS Spare
+BEGIN First
+95f8f07c481e0430bf90c434808261da8b052931ef48fc3662d11ccb4b2753c8  First.lean
+replaying First
+PASS First
+BEGIN Main
+fdeff7f0e9db8d117f8b5fe09cde040641056aeb56ecc143fd5f49b3b76f5368  Main.lean
+'Terminals.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.random_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.weighted_terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Main
+PASS Main
+BEGIN Optimal
+25d6d9ea67e6b53ef470b615bf0e9ba983ef6f2e2190ceed8e872c82447e4e2d  Optimal.lean
+'Terminals.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.sharp_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Optimal
+PASS Optimal
+BEGIN CentersMaximum
+474520f0d06142f10078e62ec9610dff70850a18f11e4282422c56e5ff5b1482  CentersMaximum.lean
+'Terminals.sharp_terminal_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersMaximum
+PASS CentersMaximum
+BEGIN StabilityDefs
+0c22d25765ba8975ea14fe93d69789befa3f2db105ea21696289e0890ac6eaef  StabilityDefs.lean
+replaying StabilityDefs
+PASS StabilityDefs
+BEGIN Budget
+b7ae0a9859e242ddaefe092a95f4d32a33d4ef24db49bca660fe571ec089282d  Budget.lean
+'Terminals.STBudget.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.list_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.deficit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.strict_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.budget_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Budget
+PASS Budget
+BEGIN BudgetSupport
+e5769b064440c9edc1e9d53430f40648099c42fc12176ab550d60699d3e66479  BudgetSupport.lean
+'Terminals.STBudget.graph_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.weighted_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.weighted_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.mix_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BudgetSupport
+PASS BudgetSupport
+BEGIN CardinalStability
+b34dbf2b90ea8b8dec96ebacf92a4227b8653af4dea9f9e6d9c444eb1ab4c8a6  CardinalStability.lean
+'Terminals.Stability.count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Stability.outer_shores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Stability.common_slack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Stability.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CardinalStability
+PASS CardinalStability
+BEGIN Tree
+64c223121460d1d89ff59689cae43e2a2dafbdc18cfeff1e47a5db41ffc172e8  Tree.lean
+replaying Tree
+PASS Tree
+BEGIN PeakBase
+c992b5281966c88fd29e55305d7768bc8d2b232c977f792440d3731bffd44c9d  PeakBase.lean
+replaying PeakBase
+PASS PeakBase
+BEGIN PeakRounding
+a93e1c0da1436a79da2975a05e920f67c66fb1d81c00d12b7a3576e631df93b7  PeakRounding.lean
+'AlpPeak.perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PeakRounding
+PASS PeakRounding
+BEGIN PeakBall
+f72010c0b164b5d71c4c2c2a69a676d0c343b449a4b8cf903a8d29a07d023807  PeakBall.lean
+'SimpleGraph.local_peak_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PeakBall
+PASS PeakBall
+BEGIN CentersPeak
+ff96a1286ea24a724e31ab4eb8d77cf088dfe8a0aff1996b5fd36d7b98e86fd9  CentersPeak.lean
+'Centers.peak_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.three_peaks_g2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.separated_peaks_g2' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersPeak
+PASS CentersPeak
+BEGIN CentersPack
+ea769b9460e0b0c66a21ed15530d44ae6c650756b0c80e360f6fd550c625381a  CentersPack.lean
+'Centers.path_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.open_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.sum_peak_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.five_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersPack
+PASS CentersPack
+BEGIN CentersFive
+8a3ac150f8f2de958f791018a3ed3c6c2b310c12a5afc4f31ccc21845fc33af8  CentersFive.lean
+'Centers.five_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.five_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.lift_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.improved_peak_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersFive
+PASS CentersFive
+BEGIN CentersPeakFinal
+6f46940c7d9e4d6e3713b811ea68d5e652c464cb28e4f23d972b2e8e41270ab5  CentersPeakFinal.lean
+'Centers.perimeter_of_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.five_or_more_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersPeakFinal
+PASS CentersPeakFinal

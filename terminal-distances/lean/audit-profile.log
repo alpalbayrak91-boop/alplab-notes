@@ -1,0 +1,18 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN BudgetRealize
+1a1a10a6f47e2c4ada8439ee9c1505819ff1306c129f503e0a7078db0e7c3ef7  BudgetRealize.lean
+'Terminals.STBudget.Inflate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.Inflate.upper_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.Inflate.distance_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.laminar_realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.univ_realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BudgetRealize
+PASS BudgetRealize
+BEGIN BudgetProfiles
+41394cf000ac961028f63e21561abca0b3bdcfec512b1d3eea21b2c00df13b69  BudgetProfiles.lean
+'Terminals.STBudget.profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BudgetProfiles
+PASS BudgetProfiles

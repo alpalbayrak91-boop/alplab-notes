@@ -1,0 +1,18 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN CentersTwo
+cc6e747668d37ec8a4791351d9f8a777881191041d3ebd71c8891d62ed0f98f0  CentersTwo.lean
+'Centers.Cover.threeGraph_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.far_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.outside_to_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.outside_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersTwo
+PASS CentersTwo
+BEGIN CentersTwoMean
+59d53d92bc2557ac50385e53d81d744c2f3467234b8ec1c3597574ca63056f1f  CentersTwoMean.lean
+'Centers.Cover.block_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.two_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.h_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.h_two_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersTwoMean
+PASS CentersTwoMean

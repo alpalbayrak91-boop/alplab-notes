@@ -1,0 +1,10 @@
+n 250 t_max 1 largest root 0.8874216867
+n 251 t_max 1 largest root 0.8878087649
+n 499 t_max 1 largest root 0.8892121593
+n 500 t_max 2 largest root 0.8894028056
+n 999 t_max 3 largest root 0.8902961077
+n 1000 t_max 4 largest root 0.8903903904
+n 1999 t_max 7 largest root 0.8904607459
+n 2000 t_max 8 largest root 0.8905077539
+n 3000 t_max 12 largest root 0.8905468489
+PASS sign multiplicities 1015

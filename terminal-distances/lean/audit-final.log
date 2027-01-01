@@ -1,0 +1,8 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN Finale
+abba6de40cc4e906fb81654f2e49303205cce7cd60f63de6c01ce9609d3481fc  Finale.lean
+'Centers.Cover.regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.exact_peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Finale
+PASS Finale

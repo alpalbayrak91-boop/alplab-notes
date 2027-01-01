@@ -1,0 +1,47 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN EqBase
+82bdb5081f68210ad323cad37d5bccc60a1b9f4e4e03c4b1edbb88bfbeb67cc6  EqBase.lean
+replaying EqBase
+PASS EqBase
+BEGIN EqBags
+1d3de084caa5561202cab9ca29a50957c3fcbcceb889aa06cdef888b059f36b2  EqBags.lean
+replaying EqBags
+PASS EqBags
+BEGIN EqPair
+4c92bec2cb184b466224c0c4809e6fbf568852e28714f12b869546711e06c9b8  EqPair.lean
+replaying EqPair
+PASS EqPair
+BEGIN EqSpare
+8956440b66d6c9f3b28917303c35b7965cb63ea2ddc3946d4fd799c2c71b9191  EqSpare.lean
+replaying EqSpare
+PASS EqSpare
+BEGIN EqStrict
+3176dec861b7698e1f33455af38fe226e36c889ab70286de1af07cd24c156630  EqStrict.lean
+'Terminals.Tree.strict_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Tree.strict_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EqStrict
+PASS EqStrict
+BEGIN EqCost
+bebe474da9b61b42e08f44477b8c0001e9a3b718ea080362c4de4198722655bb  EqCost.lean
+'Terminals.Tight.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EqCost
+PASS EqCost
+BEGIN EqMain
+00e1cb6f02cb25e6112a4929fda1d11a3e58283a4a58b2d61ed741a7d6abe3d5  EqMain.lean
+'Terminals.Tight.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EqMain
+PASS EqMain
+BEGIN BudgetMetric
+7b1844b6362e83c932b7fc02d3ed3b5ec96d85b98bf9ab06fbafa5d41d21c825  BudgetMetric.lean
+'Terminals.STBudget.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.TreeDistance.geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.shore_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BudgetMetric
+PASS BudgetMetric
+BEGIN BudgetInflate
+f36c7543a48a756b6657ff9524df47cb51144e46b7e7e871dca1abeff27ab995  BudgetInflate.lean
+'Terminals.STBudget.Inflate.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.Inflate.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BudgetInflate
+PASS BudgetInflate

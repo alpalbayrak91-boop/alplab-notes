@@ -1,0 +1,23 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN Heavy
+4b7a7b6d1fe7398286906ab85f8d8a0f0f47c07a98c872c468b75d5f8c7e8136  Heavy.lean
+'Centers.Cover.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Heavy
+PASS Heavy
+BEGIN ThreeMean
+9d9dea950a6f6d3b56b3982a944c1d3347d769fce7ea8eb9aac02c78bd0cfa64  ThreeMean.lean
+'Centers.Cover.h_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.h_three_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThreeMean
+PASS ThreeMean
+BEGIN BudgetPeaks
+07bd613cd830f4b9c6b85078c077dcd813fadb37d397eb5384176835f1bc6084  BudgetPeaks.lean
+'Centers.Sharp.port_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Sharp.port_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Sharp.port_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Sharp.port_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.exact_peak_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.sharp_peak_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BudgetPeaks
+PASS BudgetPeaks

@@ -1,0 +1,9 @@
+s 2 types 1 patterns 2 feasible labeled orders 1
+s 3 types 1 patterns 5 feasible labeled orders 3
+s 4 types 2 patterns 15 feasible labeled orders 26
+s 5 types 2 patterns 52 feasible labeled orders 138
+s 6 types 4 patterns 203 feasible labeled orders 1724
+s 7 types 4 patterns 877 feasible labeled orders 13512
+s 8 types 7 patterns 4140 feasible labeled orders 197595
+s 9 types 8 patterns 21147 feasible labeled orders 2270940
+PASS type/pattern pairs checked 202617

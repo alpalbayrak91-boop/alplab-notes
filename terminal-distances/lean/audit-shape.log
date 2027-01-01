@@ -1,0 +1,12 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN CutShape
+ed38dd6a6d8d8dd5b7284d2f558b6975d7880650edf9e030d68b4305d6d1c158  CutShape.lean
+'Terminals.CutShape.no_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CutShape.triple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CutShape.at_most_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CutShape.equality_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CutShape.three_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.CutShape.equality_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CutShape
+PASS CutShape

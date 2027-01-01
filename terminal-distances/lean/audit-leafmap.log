@@ -1,0 +1,14 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN LeafMap
+60b389c6845cb17bf0a9058113b02e7e1abb06a9c860e70cb9d0c3294166fc81  LeafMap.lean
+'Centers.peak_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.leaf_map_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.leaf_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LeafMap
+PASS LeafMap
+BEGIN LeafFinal
+3b7287a548fc0124cfc37cd5a37b9ac5fc2929183850c295dd3b7d0b0d6cd883  LeafFinal.lean
+'Centers.peak_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LeafFinal
+PASS LeafFinal

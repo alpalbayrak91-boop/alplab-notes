@@ -1,0 +1,527 @@
+[
+  {
+    "name": "CutLaw",
+    "sha256": "a1faa452f271c846bec9633a53ac3111a23827f71bc8bd40e8b06697bf8471bb",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Mix",
+    "sha256": "058621c343d103a142c14daee83508c52fa71d94c0ffdd96796932379be70578",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Fair",
+    "sha256": "9f9349d6f1f52f746fb42a07aaae5976b6d51bd158b07381cf5afaced10ecb3e",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Centers",
+    "sha256": "c6f2224b7f2e295957334ccaeaf2b0c365e40e30c274fdd7a196524debe22271",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersBound",
+    "sha256": "7c93f8190783843b38dbd9ac8469a4a1d0a7d23e29116bce2d73ea52d3223aa0",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersAverage",
+    "sha256": "586ab00398a9935796c9a60323df33a4adfaec03bf8e49604a920fc6397ff4f5",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersSharp",
+    "sha256": "c63e059d6eadf4a5c2ca3e80af8e70ec11d82afbf310cebb8e0eca38c66983bd",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersExact",
+    "sha256": "6e7093aa248b134db0f035fec3cc48ee5a6cb79016b881297b1b09c9fba00bce",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersTransfer",
+    "sha256": "833adae1a700282f7cb58c8a960e2095d65a66b9954c2d740e6ec3e4438d7793",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersAttain",
+    "sha256": "797319b19e21fdf28d9a86a14beb32e9332b6372c418058e30cab956854792bc",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Bags",
+    "sha256": "57783b95048837bc188cf475ffceb602abaaaefa31f19bcf09774f6246687f90",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Spare",
+    "sha256": "3da6ca4fe9c56d0d085fa59937e8cf6670d150c053e0368078d6a65574d41a32",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "First",
+    "sha256": "95f8f07c481e0430bf90c434808261da8b052931ef48fc3662d11ccb4b2753c8",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Main",
+    "sha256": "fdeff7f0e9db8d117f8b5fe09cde040641056aeb56ecc143fd5f49b3b76f5368",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Optimal",
+    "sha256": "25d6d9ea67e6b53ef470b615bf0e9ba983ef6f2e2190ceed8e872c82447e4e2d",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersMaximum",
+    "sha256": "474520f0d06142f10078e62ec9610dff70850a18f11e4282422c56e5ff5b1482",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "StabilityDefs",
+    "sha256": "0c22d25765ba8975ea14fe93d69789befa3f2db105ea21696289e0890ac6eaef",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Budget",
+    "sha256": "b7ae0a9859e242ddaefe092a95f4d32a33d4ef24db49bca660fe571ec089282d",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "BudgetSupport",
+    "sha256": "e5769b064440c9edc1e9d53430f40648099c42fc12176ab550d60699d3e66479",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CardinalStability",
+    "sha256": "b34dbf2b90ea8b8dec96ebacf92a4227b8653af4dea9f9e6d9c444eb1ab4c8a6",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "Tree",
+    "sha256": "64c223121460d1d89ff59689cae43e2a2dafbdc18cfeff1e47a5db41ffc172e8",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "PeakBase",
+    "sha256": "c992b5281966c88fd29e55305d7768bc8d2b232c977f792440d3731bffd44c9d",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "PeakRounding",
+    "sha256": "a93e1c0da1436a79da2975a05e920f67c66fb1d81c00d12b7a3576e631df93b7",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "PeakBall",
+    "sha256": "f72010c0b164b5d71c4c2c2a69a676d0c343b449a4b8cf903a8d29a07d023807",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersPeak",
+    "sha256": "ff96a1286ea24a724e31ab4eb8d77cf088dfe8a0aff1996b5fd36d7b98e86fd9",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersPack",
+    "sha256": "ea769b9460e0b0c66a21ed15530d44ae6c650756b0c80e360f6fd550c625381a",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersFive",
+    "sha256": "8a3ac150f8f2de958f791018a3ed3c6c2b310c12a5afc4f31ccc21845fc33af8",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "CentersPeakFinal",
+    "sha256": "6f46940c7d9e4d6e3713b811ea68d5e652c464cb28e4f23d972b2e8e41270ab5",
+    "logs": [
+      "audit.log"
+    ]
+  },
+  {
+    "name": "TreeSpare",
+    "sha256": "fb27fdfb12138f56d60e0b284911033c1b47bb3de5332aac4caceb8b1647523b",
+    "logs": [
+      "audit-tree.log"
+    ]
+  },
+  {
+    "name": "TreeBags",
+    "sha256": "4f1536145190fc02a7ca06e4c09d35ff3f94b0aac60355a2293f80d5f4f4d1a1",
+    "logs": [
+      "audit-tree.log"
+    ]
+  },
+  {
+    "name": "TreePair",
+    "sha256": "9a049f329a0b0c47418174138f0780ad095c24aeab99d478ea7df918e5b67a45",
+    "logs": [
+      "audit-tree.log"
+    ]
+  },
+  {
+    "name": "TreeMain",
+    "sha256": "fff00ce5a7ab2b72d58d1ded071d6f7ea362483c700d2e288a7549c69e3aa332",
+    "logs": [
+      "audit-tree.log"
+    ]
+  },
+  {
+    "name": "BudgetExact",
+    "sha256": "c3132f64c87a059cfb0108eff66790787c5d958d40baee3e4ee87107d056bca5",
+    "logs": [
+      "audit-tree.log"
+    ]
+  },
+  {
+    "name": "EqBase",
+    "sha256": "82bdb5081f68210ad323cad37d5bccc60a1b9f4e4e03c4b1edbb88bfbeb67cc6",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "EqBags",
+    "sha256": "1d3de084caa5561202cab9ca29a50957c3fcbcceb889aa06cdef888b059f36b2",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "EqPair",
+    "sha256": "4c92bec2cb184b466224c0c4809e6fbf568852e28714f12b869546711e06c9b8",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "EqSpare",
+    "sha256": "8956440b66d6c9f3b28917303c35b7965cb63ea2ddc3946d4fd799c2c71b9191",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "EqStrict",
+    "sha256": "3176dec861b7698e1f33455af38fe226e36c889ab70286de1af07cd24c156630",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "EqCost",
+    "sha256": "bebe474da9b61b42e08f44477b8c0001e9a3b718ea080362c4de4198722655bb",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "EqMain",
+    "sha256": "00e1cb6f02cb25e6112a4929fda1d11a3e58283a4a58b2d61ed741a7d6abe3d5",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "BudgetMetric",
+    "sha256": "7b1844b6362e83c932b7fc02d3ed3b5ec96d85b98bf9ab06fbafa5d41d21c825",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "BudgetInflate",
+    "sha256": "f36c7543a48a756b6657ff9524df47cb51144e46b7e7e871dca1abeff27ab995",
+    "logs": [
+      "audit-eq.log"
+    ]
+  },
+  {
+    "name": "CentersFour",
+    "sha256": "cfa73dc67b4c91eb500c2c676e77b217efd5b86aede0b268494255f46c5d50ef",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "CentersFourClass",
+    "sha256": "00cad5f7e2bf3b4385004876e0b62d454dd0eef8690bf8db1a9d162b58c5a3e4",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "CentersCoverBase",
+    "sha256": "2e57b15107413a8427c8fa5cc9d0236f5715185783bf1f2adcde0233747bfcad",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "CentersCoverBall",
+    "sha256": "158e15fe65c919eec85b0df3f81a1ec1346d50646d07eb9c837eca49cbcf5c9b",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "CentersCoverAverage",
+    "sha256": "b4fcea78b6285bfd751215b5b4aa5f8bcc3632812fdecc8bcb144891e46c8374",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "CentersCoverFour",
+    "sha256": "8c1c8dafb4aaf5f03597d0d29d899f85bc7e471fad90303b422624474bd008b6",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "CentersFourFinal",
+    "sha256": "ea0a532a636b30933949a8755f7cc2651f1551cb6f080132966e42105bf51d8b",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "CentersFourMean",
+    "sha256": "7e42f8daca4949ee75e7de15a35a9811a834b3236d652441c1d6982cc611d9fa",
+    "logs": [
+      "audit-cover.log"
+    ]
+  },
+  {
+    "name": "StabilitySharp",
+    "sha256": "0912087e7da37f71845448a72c2e78a69574409eef5cae825c21203e460a2f27",
+    "logs": [
+      "audit-sharp.log"
+    ]
+  },
+  {
+    "name": "BudgetRealize",
+    "sha256": "1a1a10a6f47e2c4ada8439ee9c1505819ff1306c129f503e0a7078db0e7c3ef7",
+    "logs": [
+      "audit-profile.log"
+    ]
+  },
+  {
+    "name": "BudgetProfiles",
+    "sha256": "41394cf000ac961028f63e21561abca0b3bdcfec512b1d3eea21b2c00df13b69",
+    "logs": [
+      "audit-profile.log"
+    ]
+  },
+  {
+    "name": "Robust",
+    "sha256": "40953f5e21972392be297a32e2ddec5f9ab1c0be44b6d09f92ac2adaf5ebf1b1",
+    "logs": [
+      "audit-robust.log"
+    ]
+  },
+  {
+    "name": "Uniform",
+    "sha256": "e91e9c4da4704aad7187212010a8cfcc246d8e69cc86eef581ae6c16256afc2a",
+    "logs": [
+      "audit-robust.log"
+    ]
+  },
+  {
+    "name": "CentersTwo",
+    "sha256": "cc6e747668d37ec8a4791351d9f8a777881191041d3ebd71c8891d62ed0f98f0",
+    "logs": [
+      "audit-two.log"
+    ]
+  },
+  {
+    "name": "CentersTwoMean",
+    "sha256": "59d53d92bc2557ac50385e53d81d744c2f3467234b8ec1c3597574ca63056f1f",
+    "logs": [
+      "audit-two.log"
+    ]
+  },
+  {
+    "name": "CentersThree",
+    "sha256": "138a40846cbda562f430fae05f6cd7d3257504c88e39e7ffe4e54a6c077f0694",
+    "logs": [
+      "audit-geometry.log"
+    ]
+  },
+  {
+    "name": "Heavy",
+    "sha256": "4b7a7b6d1fe7398286906ab85f8d8a0f0f47c07a98c872c468b75d5f8c7e8136",
+    "logs": [
+      "audit-three.log"
+    ]
+  },
+  {
+    "name": "ThreeMean",
+    "sha256": "9d9dea950a6f6d3b56b3982a944c1d3347d769fce7ea8eb9aac02c78bd0cfa64",
+    "logs": [
+      "audit-three.log"
+    ]
+  },
+  {
+    "name": "BudgetPeaks",
+    "sha256": "07bd613cd830f4b9c6b85078c077dcd813fadb37d397eb5384176835f1bc6084",
+    "logs": [
+      "audit-three.log"
+    ]
+  },
+  {
+    "name": "CutShape",
+    "sha256": "ed38dd6a6d8d8dd5b7284d2f558b6975d7880650edf9e030d68b4305d6d1c158",
+    "logs": [
+      "audit-shape.log"
+    ]
+  },
+  {
+    "name": "BudgetMax",
+    "sha256": "9d31c639a41ae41f99d8ca5d713caa7e37175ac162d4cb3bbaa11c3c0a080c55",
+    "logs": [
+      "audit-max.log"
+    ]
+  },
+  {
+    "name": "Finale",
+    "sha256": "abba6de40cc4e906fb81654f2e49303205cce7cd60f63de6c01ce9609d3481fc",
+    "logs": [
+      "audit-final.log"
+    ]
+  },
+  {
+    "name": "LeafPair",
+    "sha256": "fc20a9864c7435de1b655a77b812841721a6d959abb63da3acf06e9293a3ce6b",
+    "logs": [
+      "audit-leaf.log"
+    ]
+  },
+  {
+    "name": "LeafArith",
+    "sha256": "440c6131dfd81808c1a2c21fe50752c4d20699849ffcd2b3c905de3c237b3cb5",
+    "logs": [
+      "audit-leaf.log"
+    ]
+  },
+  {
+    "name": "LeafCost",
+    "sha256": "9133f1ae194e8f3db0ccdbb52d6b371024679fd2c71f06ec88497646f7339b2e",
+    "logs": [
+      "audit-leafcost.log"
+    ]
+  },
+  {
+    "name": "LeafMap",
+    "sha256": "60b389c6845cb17bf0a9058113b02e7e1abb06a9c860e70cb9d0c3294166fc81",
+    "logs": [
+      "audit-leafmap.log"
+    ]
+  },
+  {
+    "name": "LeafFinal",
+    "sha256": "3b7287a548fc0124cfc37cd5a37b9ac5fc2929183850c295dd3b7d0b0d6cd883",
+    "logs": [
+      "audit-leafmap.log"
+    ]
+  },
+  {
+    "name": "Endpoint",
+    "sha256": "12a90589e6cf93679dc4d8ffb5927a2203a2ef139324a8eba76d98547c668c8b",
+    "logs": [
+      "audit-endpoint.log"
+    ]
+  },
+  {
+    "name": "DoubleMap",
+    "sha256": "00974c52c8602abeb73bc8d580cb9d428a680b90cfe193653bdcd841c34ecfc0",
+    "logs": [
+      "audit-double.log"
+    ]
+  },
+  {
+    "name": "DoublePair",
+    "sha256": "97bb7f5bc955646b90b774c3f4ae170e54e150f4e38caec1f1b16f2c2f2e4f4c",
+    "logs": [
+      "audit-double.log"
+    ]
+  },
+  {
+    "name": "DoubleCost",
+    "sha256": "7e48227512c379890010e6c752c7030525deacfc85b3902abc1f3072ee374228",
+    "logs": [
+      "audit-doublecost.log"
+    ]
+  },
+  {
+    "name": "DoubleArith",
+    "sha256": "cdbc1f05ab8a7f434f687aeca8e569f07d1644f73fc757754134112343a62e91",
+    "logs": [
+      "audit-doublefinal.log"
+    ]
+  },
+  {
+    "name": "DoubleFinal",
+    "sha256": "f79987dedc3ce911319b1420561f4269fbfd05ee4780c2624f14fbb2e86a713e",
+    "logs": [
+      "audit-doublefinal.log"
+    ]
+  }
+]

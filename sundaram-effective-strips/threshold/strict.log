@@ -1,0 +1,11 @@
+(1, 1) zeros [3] below dimension [3, 4, 5, 6] ties []
+(2,) zeros [] below dimension [] ties [4]
+(1, 1, 1) zeros [4] below dimension [4, 5, 6, 7, 8] ties []
+(2, 1) zeros [] below dimension [5, 6] ties [7]
+(3,) zeros [] below dimension [6] ties []
+(1, 1, 1, 1) zeros [5] below dimension [5, 6, 7, 8, 9, 10] ties []
+(2, 1, 1) zeros [] below dimension [6, 7, 8] ties []
+(2, 2) zeros [] below dimension [6, 7] ties []
+(3, 1) zeros [] below dimension [7, 8] ties []
+(4,) zeros [] below dimension [] ties []
+nonnegative layers 20426

@@ -1,0 +1,7 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN Endpoint
+12a90589e6cf93679dc4d8ffb5927a2203a2ef139324a8eba76d98547c668c8b  Endpoint.lean
+'Terminals.intersection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Endpoint
+PASS Endpoint

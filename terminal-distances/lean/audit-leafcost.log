@@ -1,0 +1,6 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN LeafCost
+9133f1ae194e8f3db0ccdbb52d6b371024679fd2c71f06ec88497646f7339b2e  LeafCost.lean
+replaying LeafCost
+PASS LeafCost

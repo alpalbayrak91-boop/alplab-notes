@@ -1,9 +1,12 @@
 # AlpLab Notes
 
-Technical notes, formal verification artifacts, experimental protocols, datasets, and software snapshots from AlpLab (`Alp Albayrak`). Each folder contains a concise English `README.md` (with English translations where the original note was in Turkish) and the byte-for-byte original archive files under `zenodo/`.
+Technical notes, formal verification artifacts, experimental protocols, datasets, and software snapshots from AlpLab (`Alp Albayrak`). Each project provides an English overview. Older archive snapshots are preserved under `zenodo/`. New preprints include their source and verification instructions.
 
 | Title | Result | Status |
 |---|---|---|
+| [An explicit threshold for Sundaram’s conjecture](sundaram-effective-strips/threshold/) | Proposed threshold n ≥ 10¹⁰, strict minima on long rows, exact numerical checks and eight Lean lemmas. | Preprint for review |
+| [Sharp terminal distance bounds](terminal-distances/) | Arbitrary pair demands, equality profiles, sharp stability and peak bounds with a 75-module Lean development. | Preprint for review |
+| [Self-monitoring backfire](elster-wuwei-lqg/) | Stochastic control model, delay and first-passage analysis, Python checks and Lean lemmas. | Technical note v1.0.2 |
 | [X-Ladder Cubic Graphs (G_M) in Lean 4](xladder-cycle-lengths-lean/) | Lean 4 + Mathlib proof of the exact cycle-length spectrum, 2-connectivity, and mod-k cycle avoidance (including odd-M mod 8) for 2-connected cubic X-ladder graphs G_M. | Complete Lean 4 + Mathlib formalization (6-kernel verified; no PDF) |
 | [ogham-audit (v0.1.2)](ogham-audit-v012/) | Zero-dependency Python CLI auditing early medieval Ogham stroke cost, stone-clustered editorial bracketing bias (21 vs. 4 stones, p = 9.11e-4), and 3D arris-vs-face roughness (N = 24 stones; N = 18 dimension-verified). | Software snapshot (active repo: alpalbayrak91-boop/ogham-audit) |
 | [Effective Long-Column Strips for Sundaram's Conjecture (v1.0.2)](sundaram-effective-strips/) | Research summary note with a pure Lean 4 Core reverse-lexicographic monotonicity lemma, an unconditional logarithmic hook strip, and a reduction of T_4 positivity to one open interior block (D-Interior). | Partial proof & summary note (D-Interior block open in v1.0.2; no PDF) |

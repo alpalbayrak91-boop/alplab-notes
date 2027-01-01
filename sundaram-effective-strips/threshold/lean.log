@@ -1,0 +1,13 @@
+Mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+9a60f61bb7355727a2039d926c22afd843c16472a19ed44b3380234942038f74  SundaramArithmetic.lean
+'SundaramArithmetic.prefix_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramArithmetic.prefix_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramArithmetic.growth5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramArithmetic.strip_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramArithmetic.row_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramArithmetic.sign_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramArithmetic.collision_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SundaramArithmetic.interior_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SundaramArithmetic
+PASS SundaramArithmetic

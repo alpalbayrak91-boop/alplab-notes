@@ -1,0 +1,12 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN DoublePair
+97bb7f5bc955646b90b774c3f4ae170e54e150f4e38caec1f1b16f2c2f2e4f4c  DoublePair.lean
+'Centers.double_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DoublePair
+PASS DoublePair
+BEGIN DoubleMap
+00974c52c8602abeb73bc8d580cb9d428a680b90cfe193653bdcd841c34ecfc0  DoubleMap.lean
+'Centers.double_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DoubleMap
+PASS DoubleMap

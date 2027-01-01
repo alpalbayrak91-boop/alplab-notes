@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this technical note, Lean 4 formalization, or verification suite, please cite it as below."
+title: "Self-Monitoring Backfire: Stochastic LQG Control Theory for Elster's By-Product States, Wegner's Ironic Reversal, and Wu Wei (v1.0.2)"
+version: "1.0.2"
+date-released: "2027-01-01"
+license: "CC-BY-4.0"
+type: software
+authors:
+  - family-names: "Albayrak"
+    given-names: "Alp"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+repository-code: "https://github.com/alpalbayrak91-boop/alplab-notes"
+keywords:
+  - stochastic-control
+  - kalman-bucy-filter
+  - lqg-control
+  - self-monitoring-backfire
+  - first-passage-time
+  - delay-differential-equations
+  - interval-arithmetic
+  - lean4

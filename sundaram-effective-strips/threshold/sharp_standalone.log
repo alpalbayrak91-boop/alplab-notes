@@ -1,0 +1,14 @@
+boundary 2 (1, 1) 6 10 8 (2, 2, 2)
+k 2 exceptions 5 last n 6 count 393
+boundary 3 (1, 1, 1) 8 35 32 (2, 2, 2, 1, 1)
+k 3 exceptions 9 last n 8 count 978
+boundary 4 (1, 1, 1, 1) 10 126 120 (2, 2, 2, 1, 1, 1, 1)
+k 4 exceptions 13 last n 10 count 1946
+boundary 5 (1, 1, 1, 1, 1) 12 462 448 (2, 2, 2, 1, 1, 1, 1, 1, 1)
+k 5 exceptions 18 last n 12 count 3291
+boundary 6 (1, 1, 1, 1, 1, 1) 14 1716 1680 (2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1)
+k 6 exceptions 29 last n 14 count 5390
+boundary 7 (1, 1, 1, 1, 1, 1, 1) 16 6435 6336 (2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+k 7 exceptions 39 last n 16 count 8231
+boundary 8 (1, 1, 1, 1, 1, 1, 1, 1) 18 24310 24024 (2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+k 8 exceptions 59 last n 18 count 12369

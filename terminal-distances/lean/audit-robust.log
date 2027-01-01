@@ -1,0 +1,14 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN Robust
+40953f5e21972392be297a32e2ddec5f9ab1c0be44b6d09f92ac2adaf5ebf1b1  Robust.lean
+'Terminals.Tight.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Robust
+PASS Robust
+BEGIN Uniform
+e91e9c4da4704aad7187212010a8cfcc246d8e69cc86eef581ae6c16256afc2a  Uniform.lean
+'Terminals.Uniform.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Uniform.configuration_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Uniform.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Uniform
+PASS Uniform

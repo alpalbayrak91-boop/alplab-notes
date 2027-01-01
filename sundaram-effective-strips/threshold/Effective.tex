@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{145653}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small An explicit threshold for Sundaram's conjecture}
+\fancyhead[R]{\small Research preprint \quad 1 January 2027}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ka}{\kappa}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ch}{\chi}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}An explicit threshold for Sundaram's conjecture\\and strict minima on long rows}
+\author{Alp Albayrak\\\small Independent researcher, Istanbul, T\"urkiye}
+\date{1 January 2027 \quad Preprint for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Yang proved eventual nonnegativity of the initial character sums in
+Sundaram's conjecture. We propose an explicit sufficient condition,
+$n\ge10^{10}$. In the interior, a support-sensitive comparison with a
+product model handles permutations moving at most $50\,000$ points.
+For larger supports a restriction to one block per cycle length,
+combined with a generating function for the losses, gives a summable
+bound. A weighted estimate for marked cycles deals with both strips.
+We also obtain a strict minimum at the identity in the long-row range.
+For row defects two through eight its uniform starting point is
+$2k+3$, using an integer computation for the finite part.
+\end{abstract}
+
+\section{Statements and scope}
+Order the partitions of $n$ lexicographically, from $(1^n)$ to $(n)$,
+comparing decreasing lists of parts. Write
+\[
+ S_\la(\mu)=\sum_{\nu\le\mu}\ch^\la(\nu),\qquad
+ d_\la=f^\la=\ch^\la(1^n),\qquad
+ \ka=n-\max(\la_1,\la'_1).
+\]
+The sum is over conjugacy classes with unit weight. The question of
+Sundaram~\cite{S} asks whether $S_\la(\mu)\ge0$ for all $\la,\mu\vdash n$.
+Yang~\cite{Y} proves this for all sufficiently large $n$. The number
+$2048$ in his Proposition 5.3 concerns a restricted long-row range.
+We use Yang's product comparison and the signed coefficient estimates
+of the corrected long-column paper~\cite{A}. Our principal claim is
+the following explicit version.
+\begin{thm}\label{main}
+For every $n\ge10^{10}$ and every $\la,\mu\vdash n$, one has
+$S_\la(\mu)\ge0$. If $\ka\ge n/8$ then
+$S_\la(\mu)>0.023\,d_\la$.
+\end{thm}
+\begin{thm}\label{row}
+Let $\la=(n-k,\al)$, where $\al\vdash k$ and $n-k\ge\al_1$.
+For $k\ge2$, $n\ge216$ and $8k\le n$, the unique minimum of
+$S_\la(\mu)$ is $d_\la$ at $\mu=(1^n)$. This applies throughout
+$2\le k\le n/128$ without a separate lower bound on $n$.
+For every fixed $2\le k\le8$ the least uniform starting point for
+this strict minimum is $n=2k+3$. The last assertion uses the finite
+certificate in Section~\ref{finite}.
+\end{thm}
+\begin{thm}\label{col}
+For $\la=(n-k,\al)'$, $\al\vdash k$, $k\ge5$, $n\ge2048$ and
+$5n\ge37k$, we have $S_\la(\mu)>0$ for every $\mu\vdash n$.
+\end{thm}
+Here and below all finite computational claims use integer or rational
+comparisons. Theorem~\ref{main} does not require the finite experiment of
+Theorem~\ref{row}. It uses the previously reported small-column result
+of~\cite{A}. Nothing here settles all intermediate orders.
+
+\section{The interior. A product model with a support bound}
+Assume $n\ge10^{10}$ and $\ka\ge n/8$. Write $\rho$ for a partition
+with no parts equal to one, including the empty partition. Let $s=|\rho|$
+and for $s\le n$ put $X(\rho)=\ch^\la(\rho\cup1^{n-s})/d_\la$.
+Set $X(\rho)=0$ when $s>n$. In shifted Frobenius coordinates put
+\[
+ A_i=(\la_i-i+1/2)/n,\qquad B_i=(\la_i'-i+1/2)/n
+\]
+for the diagonal cells. They have sum one collectively and maximum at
+most $7/8$. By convexity their sum of squares is at most
+$(7/8)^2+(1/8)^2<q^2$, where $q=0.885$. Hence for all $\ell\ge2$,
+\[
+ \sum_i(A_i^\ell+B_i^\ell)\le q^\ell,\qquad
+ x_\ell=\sum_i\bigl(A_i^\ell+(-1)^{\ell-1}B_i^\ell\bigr),\quad
+ w(\rho)=\prod_{\ell\in\rho} x_\ell .
+\]
+Thus $|w(\rho)|\le q^s$. Odd $x_\ell$ are nonnegative and
+$|x_{2j}|\le x_{2j-1}$ for $j\ge2$. Deleting ones preserves the
+order. By Yang's Lemma 4.1 and the ensuing initial-segment
+argument~\cite{Y}, the sum of $w$ over the corresponding initial
+segment without a size bound is at least
+$\min(1,1+x_2)\ge1-q^2=0.216775$. We bound the absolute cost of
+replacing this model by $X$. The extra terms of size $s>n$ are
+included in the model tail.
+
+\section{Small supports}\label{small}
+Put $s_0=50\,000$. For $s\le s_0$ we will prove
+\begin{equation}\label{approx}
+ |X(\rho)-w(\rho)|\le 15(s^2/n)q^s .
+\end{equation}
+For the contents $c$ of the cells of $\la$, put
+$y_\ell=\ell n^{-\ell}\sum_c c^{\ell-1}$. The contents on a diagonal
+hook run consecutively from $-nB_i+1/2$ to $nA_i-1/2$.
+Integrate over the unit interval about each content. Convexity of
+$|u|^{\ell-1}$ and the midpoint error for $u^{\ell-1}$ give
+\[
+ |y_\ell|\le q^\ell,\qquad
+ |y_\ell-x_\ell|\le \ell^3 q^{\ell-3}/(24 n^2).
+\]
+The second error vanishes for $\ell=2$. For higher powers the
+second derivative has absolute value at most
+$(\ell-1)(\ell-2)(qn)^{\ell-3}$ on the intervals. The product error
+after telescoping is at most $s^3 q^{s-3}/(24 n^2)$.
+
+\paragraph{Collisions.}
+By the Jucys--Murphy content theorem~\cite{JM}, $J_i=\sum_{j<i}(j\,i)$
+have joint eigenvalues the contents in tableau order. For a list of
+parts $\ell_f$ of $\rho$, expand the normalized trace of
+$\prod_f\sum_i J_i^{\ell_f-1}$.
+Factor $f$ selects a slot $i_f$ and $\ell_f-1$ slots $j<i_f$,
+with repetitions allowed. In all there are $s$ slots. The trace is the
+sum of normalized characters of the resulting permutations. With all
+slots distinct the cycle type is $\rho$ and there are
+$(n)_s/\prod_f\ell_f$ choices, with $(n)_s=n(n-1)\cdots(n-s+1)$.
+
+If the number of distinct points is $s-e$, the number of choices is
+at most
+\begin{equation}\label{collisions}
+ \frac{n^s}{\prod_f\ell_f}\frac1{e!}
+ \left(\frac{5s^2}{4n}\right)^e.
+\end{equation}
+Indeed partition the slots by coincidence. In each block choose as
+root a centre slot $i_f$ of largest $\ell_f$ if present, and an
+arbitrary slot otherwise, breaking ties deterministically. Join all
+other slots to their root. These $e$ pairs recover the partition.
+For a factor with a root centre and $d_f$ non-root slots, its centre
+must be largest among the $\ell_f-d_f$ blocks rooted at this factor.
+These tests use disjoint sets of blocks and are independent in a random
+relative order. Their probabilities are at most $2^{d_f}/\ell_f$,
+since $\ell_f\le(1+d_f)(\ell_f-d_f)$. For a non-root centre discard
+the test at cost $\ell_f/\ell_f$. Thus give a pair of centres weight
+$\min(\ell_f,\ell_g)$ and other pairs weight two. The probability
+is at most the product of weights divided by $\prod_f\ell_f$.
+For $k$ factors the sum of all pair weights is at most
+$2\binom{s}{2}+(k-1)s/2\le5s^2/4$. Summing products over distinct
+$e$-subsets and using at most $n^{s-e}$ injections proves~\eqref{collisions}.
+
+\paragraph{Support.}
+Delete every transposition arising from a non-root $j$ slot, at
+most $e$ deletions. Each remaining $j$ point occurs once and is not
+a centre. The remaining edges form disjoint stars, with the same
+centre allowed in several factors. Their products move the entire
+non-isolated vertex set. Of the $s-e$ distinct points, at most $e$
+are isolated, since every isolated point is a centre whose incident
+transpositions were all deleted and each deletion is assigned to just
+one centre. Reinserting one transposition, even inside a word, changes
+the product by a conjugate transposition, hence changes support by at
+most two. The resulting support $s'$ therefore satisfies
+\[
+                       s-4e\le s'\le s-e .
+\]
+
+\paragraph{Induction.}
+Put $v=s^2/n\le1/4$, $\theta=n^s/(n)_s$,
+$T(v)=\exp(0.501v)$ and $E(v)=\exp(5v/(4q^4))-1$.
+Then $\log\theta\le v/(2(1-s/n))\le0.501v$.
+If $|X(\tau)|\le Kq^{|\tau|}$ on smaller supports,
+the normalized sum of all collision terms after multiplying by
+$\prod_f\ell_f/n^s$ has absolute value at most $Kq^s E(v)$.
+Consequently
+\[
+ |X(\rho)|\le q^s T(v)(1+K E(v)).
+\]
+This closes the induction starting at the identity with
+$K=T(1/4)/(1-T(1/4)E(1/4))<4.59$.
+Writing $Y=\prod_f y_{\ell_f}$ and $C$ for the normalized collision
+sum, we have $X=\theta(Y-C)$. Use
+$X-w=(\theta-1)Y+(Y-w)-\theta C$ to obtain
+\[
+ q^{-s}|X-w|\le T(v)-1+T(v)K E(v)+s^3/(24q^3 n^2).
+\]
+The expression $T(v)-1+T(v)K E(v)$ is a convex function of $v$
+vanishing at zero, with value $K-1$ at $1/4$. The chord bound proves
+\eqref{approx} since $s/n\le10^{-5}$.
+
+Let $Z=\prod_{j\ge2}(1-q^j)^{-1}$,
+$A=\sum_{j\ge2}j q^j/(1-q^j)$ and $B=\sum_{j\ge2}j^2q^j/(1-q^j)^2$.
+Twice applying $q\,d/dq$ to $Z$ shows that the total error for
+$s\le s_0$ is at most $15 Z(A^2+B)/n<0.193$.
+Section~\ref{numbers} describes the rational checks.
+
+\section{Simultaneous restriction for large supports}\label{blocks}
+Group the cycles by distinct lengths $\ell_j\ge2$ with multiplicities
+$a_j$, and put $m_j=a_j\ell_j$. Let
+$H=\prod_j S_{m_j}$ act on their disjoint supports. Under restriction
+of the representation indexed by $\la$ let $(\nu_j)$ be distributed
+by dimension, meaning that a constituent gets probability equal to
+its multiplicity times $\prod_j d_{\nu_j}/d_\la$.
+Choose $u_j\le\fl{m_j/2}$ disjoint transpositions per block,
+with total $t=\min(\fl{n/250},\sum_j\fl{m_j/2})$.
+
+\begin{lem}\label{sign}
+For this joint distribution,
+\[
+ \E\!\left[\prod_j d_{\nu_j}^{-1}\right]
+ \le 0.897^t\prod_j(u_j+1).
+\]
+\end{lem}
+\begin{proof}
+Restrict first to the elementary abelian group of the $t$ transpositions.
+Every simultaneous sign eigenspace has relative dimension at most
+$0.897^t$. To see this, peel off pairs in turn. By Pieri's rule the
+plus or minus part for a pair restricts to the remaining symmetric
+group as a sum over horizontal or vertical two-strips respectively.
+Just before each step the remaining shape has size $m\ge 124n/125$
+and largest row or column at most $7n/8$. The shifted coordinates of
+this shape are bounded by $u=875/992$. The normalized transposition
+character equals $m x_2/(m-1)$ in its own coordinates, by the content
+formula. Either sign fraction is thus at most
+\[
+ \frac{1+(u^2+(1-u)^2)m/(m-1)}{2}<0.897.
+\]
+This proves the assertion by induction on the number of pairs.
+
+Every irreducible constituent of $H$ contains some sign on the
+elementary abelian subgroup. By permuting pairs within each block
+in the normalizer of this subgroup,
+one may take the first $b_j$ signs negative and the rest positive.
+The total multiplicity of all constituents is therefore at most the
+sum of dimensions of these $\prod_j(u_j+1)$ eigenspaces. Division
+by $d_\la$ proves the claim. No independence of the $\nu_j$ is used.
+\end{proof}
+
+For $m=a\ell$, Fomin and Lulov~\cite[Theorem 1.1]{FL} and Stirling's
+bounds give
+\[
+ \frac{|\ch^\nu(\ell^a)|}{d_\nu}
+ \le\min\left(1,\frac{a!\ell^a}{(m!)^{1/\ell}}d_\nu^{-1+1/\ell}\right)
+ \le (e\sqrt a)^{\ell/(2\ell-2)} d_\nu^{-1/2}.
+\]
+When the shape cannot be tiled by successive rim hooks of the prescribed
+length, the Murnaghan--Nakayama rule gives zero. Otherwise the bound
+applies to the number of rim hook tableaux. The middle prefactor is at most $e\sqrt a$ by
+$a!\le e\sqrt a(a/e)^a$ and $m!\ge(m/e)^m$.
+Average the product and apply Cauchy--Schwarz and Lemma~\ref{sign}.
+Since $\sqrt{0.897}\le e^{-0.054}$ we get
+\begin{equation}\label{mb}
+ |X(\rho)|\le e^{-0.054t}
+ \prod_j (e\sqrt{a_j})^{\ell_j/(2\ell_j-2)}\sqrt{u_j+1}.
+\end{equation}
+
+\paragraph{The uncapped range.}
+When $t=\sum_j\fl{m_j/2}$, take $u_j=\fl{m_j/2}$.
+Absorb the loss from each floor into a factor $e^{0.027}$.
+For $\ell\ge2$, $a\ge1$, the remaining cost per length is bounded by
+\[
+ e^{0.027}(e\sqrt a)^{\ell/(2\ell-2)}\sqrt{a\ell/2+1}
+ \le c_\ell a\sqrt{\ell},\qquad
+ c_\ell=\begin{cases}3&\ell<16,\\1.34&\ell\ge16.\end{cases}
+\]
+Indeed the ratio on the left after division by $a\sqrt\ell$ is
+at most $e^{0.027+\ell/(2\ell-2)}\sqrt{1/2+1/\ell}$.
+It decreases with $\ell$. Summing over multiplicities \emph{before}
+taking a worst-case estimate gives
+\[
+ \sum_{\substack{|\rho|=s\\\text{uncapped}}}|X(\rho)|
+ \ \le\ e^{-0.027s}[z^s]\,P(z),\qquad
+ P(z)=\prod_{\ell\ge2}\left(1+
+   \frac{c_\ell\sqrt{\ell}\,z^\ell}{(1-z^\ell)^2}\right).
+\]
+At $z=0.986$ we have $\log P(z)<550$ and $-\log z<0.01411$.
+By nonnegativity of the coefficients the last bound for the sum is
+at most $\exp(550-0.01289s)$. This contributes less than $10^{-6}$
+summed over $s>50\,000$.
+
+\paragraph{The capped range.}
+If $t=\fl{n/250}$ we instead bound each factor in~\eqref{mb}
+by $e\sqrt{a_jm_j}\le2m_j$. For $b$ distinct lengths,
+$b<\sqrt{2s}$ and the product is at most
+$(2s/b)^b\le(\sqrt{2s})^{\sqrt{2s}}$ in our range.
+We use $p(s)\le \exp(2.57\sqrt{s})$, which follows by evaluating
+Euler's product at $e^{-v}$, bounding its logarithm by
+$\sum_{j\ge1}1/(vj^2)=\pi^2/(6v)$, and taking $v=\pi/\sqrt{6s}$.
+At $n=10^{10}$,
+\[
+ \sqrt{2n}\log\sqrt{2n}+2.57\sqrt n < 0.000196n,
+\]
+and the ratio to $n$ decreases thereafter. Thus the capped sum
+for each $s\le n$ is at most $\exp(0.054-0.000020n)$.
+Multiplication by $n$ still gives less than $10^{-6}$.
+Finally $\sum_{s>s_0}p(s)q^s<10^{-6}$, using $\log q<-0.1$ and
+$2.57/\sqrt{s}<0.012$. Therefore
+\[
+ S_\la(\mu)/d_\la \ \ge\ 1-q^2-0.193-3\cdot10^{-6}>0.023 .
+\]
+This proves the interior assertion.
+
+\section{Common notation for the two strips}
+For $\al\vdash k$, $\la=(n-k,\al)$ or its conjugate, use respectively
+$\eps(\nu)=1$ or $\eps(\nu)=\sgn(\nu)$. Put
+\[
+ T_\rho=\sum_{\nu\le\mu}\eps(\nu)
+  \prod_{d\ge1}\binom{m_d(\nu)}{m_d(\rho)},\qquad H_j=T_{(1^j)}.
+\]
+Here $m_d$ is the multiplicity of part $d$. By the first-row
+Jacobi--Trudi expansion in~\cite[Lemma 2.1]{A}, before or after
+the sign twist, the coefficient of $H_k$ in $S_\la(\mu)$ is $f^\al$.
+The remaining terms are indexed by $0\le i\le k$ and $\rho\vdash k-i$,
+with coefficients $(-1)^i\ch^{\al/(1^i)}(\rho)$ of absolute value
+at most $f^\al$ (zero if the skew diagram is invalid). Hence
+\[
+  S_\la(\mu)/f^\al\ge H_k-\sum_{b\ge1}\ \sum_{k-\ell(\rho)=b}|T_\rho|,
+\]
+with $\ell(\rho)$ the number of parts and the inner sum over the
+above indices. Write $\beta_\rho=\prod_{d\ge1} d^{-m_d(\rho)}$.
+Subtracting one from each part and deleting zeros shows that the
+sum of $\beta_\rho$ at deficit $b$ is at most $w_b$, where
+\[
+ W(z)=\sum_{b\ge0}w_b z^b=\frac1{1-z}
+            \prod_{d\ge1}(1-z^d/(d+1))^{-1}.
+\]
+The factor $(1-z)^{-1}$ counts $i$. Moreover $w_b\le2^b$ by bounding
+partitions by compositions and including the empty one.
+
+\section{Long rows. A strict minimum}\label{rows}
+Take the unsigned convention. We give details of the comparison
+\begin{equation}\label{unsigned}
+                     T_\rho\le\beta_\rho H_{\ell(\rho)} .
+\end{equation}
+For $c=m_1(\rho)$ and $0\le m\le n$ let
+\[
+ G_c(m)=\sum_{\sigma\vdash m,\ \sigma\cup1^{n-m}\le\mu}
+                 \binom{m_1(\sigma)}c,
+\]
+and set $G_c(m)=0$ for $m<0$. These values are nondecreasing by
+adjoining a one. For $h=m_d(\rho)>0$ and $d\ge2$, expand
+$\binom{m_d(\nu)}h=\sum_{a=h}^{m_d(\nu)}\binom{a-1}{h-1}$
+and remove $a$ parts $d$. Replacing all removed parts by ones can
+only lower the partition. For removal of total size $u$ the remaining
+fixed-point sum is bounded by $G_c(n-u)$. Thus we apply the operators
+$g(m)\mapsto\sum_{a\ge1}g(m-da)$, one for each part $d\ge2$ of
+$\rho$, to $G_c$ and evaluate at $n$. Each preserves monotonicity
+and is bounded by $1/d$ times the same operator at $d=1$, by grouping
+indices in intervals of length $d$. For $r=\ell(\rho)-c>0$, the final
+convolution uses
+$\sum_{e=1}^M\binom{e-1}{r-1}\binom{M-e}c=\binom M{r+c}$
+for $M=m_1(\nu)$. This gives~\eqref{unsigned}, with equality if $r=0$.
+
+For $0\le j\le n-2$ we have
+\begin{align}
+ (n-j)H_j&\le(j+1)H_{j+1}+2H_{j+2},\label{growth}\\
+ (j+1)H_{j+1}^2&\le H_j((j+2)H_{j+2}+H_{j+1}).\label{CS}
+\end{align}
+For~\eqref{growth} the difference on the left after subtracting
+$(j+1)H_{j+1}$ equals $\sum_{d\ge2}d T_{(d,1^j)}$.
+By the removal argument this is at most
+$\sum_{u=1}^n(\sum_{d\mid u,\,d\ge2}d)G_j(n-u)$.
+The partial divisor sums up to $J$ are at most $J(J-1)$, since
+$d\fl{J/d}\le J$ for $2\le d\le J$. Partial summation replaces
+the coefficients by $2(u-1)$, giving $2H_{j+2}$.
+Equation~\eqref{CS} is Cauchy--Schwarz with weights
+$\binom{m_1(\nu)}j$, omitting zero weights.
+
+Putting $r_i=H_{i+1}/H_i$ yields
+\[
+ n-i+1\le r_{i-1}(i+2r_i)
+ \le ((i+1)r_i+1)(i+2r_i)/i\quad(1\le i\le k-1).
+\]
+It follows that $r_i\ge5$ if $n\ge6i+55+60/i$. For $n\ge216$,
+$8k\le n$, this holds throughout by convexity and the two endpoints
+(or split at $i=10,19$). It also holds for $2\le k\le8$ and $n\ge200$.
+Thus $H_{k-b}\le5^{-b}H_k$ for $b<k$. For $b=k$ use
+$nH_0\le H_1+2H_2\le55\cdot 5^{-k}H_k$.
+Since $W(1/5)<1.412$,
+\[
+              S_\la(\mu)\ge (2-W(1/5)) f^\al H_k .
+\]
+Every nonidentity endpoint includes both $(1^n)$ and $(2,1^{n-2})$.
+Hence $H_k\ge\binom nk+\binom{n-2}k\ge(7/4)\binom nk$,
+using $k\le n/8$. Choosing the entries below the first row gives
+$d_\la\le f^\al\binom nk$. As $0.588\cdot7/4>1$, the minimum is strict.
+In particular $2\le k\le n/128$ already forces $n\ge256$.
+
+\section{Long columns}\label{columns}
+We now use the signed convention. For $\mu_1\le2$ write
+$\mu=(2^t,1^{n-2t})$. Restrict the representation to $t$ disjoint
+transpositions. For a sign eigenspace with $j$ minus signs, average
+over the products of $a$ of the $t$ transpositions, then sum over
+$a=0,\ldots,t$. Each product has the prescribed cycle type. The
+contribution per dimension of this eigenspace is
+\[
+ (t+1)\int_0^1(1-2u)^j\,du
+ =
+ \begin{cases}(t+1)/(j+1)&j\text{ even},\\0&j\text{ odd}.\end{cases}
+\]
+Indeed the weight of each subset of size $a$ follows from integrating
+$(t+1)u^a(1-u)^{t-a}$. This proves nonnegativity for all shapes.
+If all $j$ were odd the product of the $t$ transpositions would act
+by $-I$. In our column range the irreducible representation is
+neither trivial nor sign, and is faithful since $n\ge5$ and the
+only proper nontrivial normal subgroup is $A_n$. A scalar image would
+force a central element, which is impossible. Thus the sum is positive.
+
+Assume $\mu_1\ge3$. By~\cite[Theorem 1.1]{A} we need only handle
+$k>n/100$, so $k\ge21$. Let $L$ be the largest odd integer at most
+$\mu_1$, and set
+\[
+ a_j(v)=[x^v]\left(\frac{x}{1-x}\right)^j C_L(x),\qquad
+ C_L(x)=\prod_{d=1}^L(1-(-1)^{d-1}x^d)^{-1}.
+\]
+Use $m=n+1$, $A=a_{k-1}(m)$ and $R_i(v)=a_{i+1}(v)/a_i(v)$.
+The needed inputs from the corrected paper~\cite[Propositions 3.5 and 4.1]{A}
+are as follows, with $c=m_1(\rho)$ and $\ell=\ell(\rho)$.
+\begin{align}
+ H_k&\ge\sum_{a=1}^L a_{k-1}(n-a),\label{lower}\\
+ |T_\rho|/\beta_\rho&\le
+ \begin{cases}a_\ell(m)&c\ge2,\\
+ 2a_\ell(m+1)&c=1,\\
+ 2a_{\ell+1}(m+2)&c=0 .
+ \end{cases}\label{upper}
+\end{align}
+Nonnegativity follows from~\cite[(2.5)]{A}, namely
+\[
+ C_L(x)=\prod_{\substack{d\le L\\d\ {\rm odd}}}(1+x^d)
+ \prod_{\substack{L<e\le 2L\\e\ {\rm even}}}(1-x^e)^{-1}.
+\] For $j\ge2$,
+$a_j(v+1)=a_j(v)+a_{j-1}(v)$.
+
+Take $(R,h_0)=(6.3,4)$ for $L=3$ and $(5,6)$ otherwise. We claim
+$R_i(v)\ge R$ for $2\le i\le k-2$ and $m-h_0\le v\le m+2$.
+When $L=3$, inequality (5.3) of~\cite[Lemma 5.1]{A} gives
+$R_i(v)\ge(v-i)/(i+2)\ge(n-k-1)/k>6.3$.
+For $L\ge5$, Corollary 5.2 of~\cite{A} gives
+\[
+ v-i+1\le\frac i{i-1}(R_i+1)(R_i+i).
+\]
+If $R_i<5$, then $n<7i+40+36/(i-1)$. By convexity it suffices to
+exclude this at $2$ and $k-2$, which follows from $n\ge2048$ and
+$n-7k\ge2n/37$. Thus in these ranges
+\[
+ a_j(v)\le R^{j-k+1} a_{k-1}(v)\quad (1\le j\le k-1).
+\]
+For $j=1$ use $(v-1)a_1\le 2a_2+a_3$ from~\cite{A} and
+$2R+R^2\le v-1$. Put $z=1/R$. The step identity gives
+$a_{k-1}(v+1)\le(1+z)a_{k-1}(v)$.
+Consequently $H_k/A\ge\sum_{h=2}^{h_0}(1+z)^{-h}$.
+
+Sum the $c\ge2$ errors in~\eqref{upper} relative to $A$. They are at
+most $(W(z)-1)/z$. For $c\le1$, the inequality
+$k-i\ge2\ell-1$ yields $b\ge(k-1)/2\ge10$.
+The error per term is at most $2\beta_\rho(1+z)^2z^{b-2}$.
+Using $w_b\le2^b$ gives
+\[
+ \frac{S_\la(\mu)}{f^\al A}\ge
+ \sum_{h=2}^{h_0}(1+z)^{-h}-
+ \frac{W(z)-1}z-2(1+z)^2z^{-2}\frac{(2z)^{10}}{1-2z}.
+\]
+The following rational bounds prove Theorem~\ref{col}.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Case & Main term, lower & First error, upper & Second error, upper\\
+\midrule
+$L=3$ & $1.942$ & $1.913$ & $0.002$\\
+$L\ge5$ & $2.492$ & $2.056$ & $0.013$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the three headings give a lower bound on the main term and
+upper bounds on the two errors, respectively.
+
+\paragraph{Completion of Theorem~\ref{main}.}
+Outside the interior one of the first row or first column has defect
+$k<n/8$. For $k\ge2$ use Theorem~\ref{row} in the row case.
+For columns use Theorem~\ref{col} when $k\ge5$, and
+\cite[Theorem 1.1(2)]{A} when $2\le k\le4$.
+The trivial row is immediate. Returning to the unsigned convention for $(n-1,1)$,
+$nH_0=H_1+\sum_{d\ge2}dT_{(d)}\le\mu_1H_1$ by~\eqref{unsigned},
+so $H_1-H_0\ge0$. For the sign and conjugate standard rows use
+\cite[Section 9.4, Lemma 6.2 and Theorem 1.2]{Y}, respectively. This covers all
+shapes.
+
+\section{Finite strict minima and sharpness}\label{finite}
+For $2\le k\le8$ it remains to check $k+\al_1\le n\le199$.
+The script \texttt{sharp\_standalone.py} handles $12\,369$ valid
+pairs $(\al,n)$ using only integer arithmetic for the finite values.
+It constructs the coefficients in Section 5 from the vertical-strip
+Pieri rule and the Murnaghan--Nakayama rule. Here are details of how
+the computation certifies \emph{all} endpoints.
+
+In a band of orders with upper end $M$, write $r=m_1+2m_2$.
+Terms involving only $m_1,m_2$ are evaluated exactly. For a term involving
+some $m_d$, $d\ge3$, drop it if its coefficient is positive, and if it
+is negative replace each such $m_d$ by $\lfloor(M-r)/d\rfloor$. This
+gives a lower bound $b(m_1,m_2)$ for the character. Its dependence on
+the remaining parts has disappeared.
+
+At each size start with the block of ones and twos, in increasing
+multiplicity of twos. Store the total $B$ and least nonempty prefix
+$P$ for the lower bounds. On allowing a new largest part $d\ge3$,
+append the block obtained by adjoining $d$ to each already allowed
+partition of size $m-d$. The new part does not change $b$.
+In increasing order of $m\ge d$ the updates are therefore
+\[
+ P_m\gets\min(P_m,B_m+P_{m-d}),\qquad B_m\gets B_m+B_{m-d}.
+\]
+Retain separately the least prefix ending after the first block.
+Every such prefix contains that first block in full, so one may add
+back the difference between its true total and its lower bound.
+Inside the first block use the true values and exclude the identity
+endpoint. Whenever this certificate is insufficient the code evaluates
+true characters directly for the whole short range through the last
+unsettled size. It checks the initial term by the hook-length formula.
+The largest order with any nonidentity endpoint at or below the
+dimension is respectively
+\[
+ \begin{array}{c|rrrrrrr}
+ k&2&3&4&5&6&7&8\\ \hline
+ n&6&8&10&12&14&16&18
+ \end{array}
+\]
+and all prefixes checked are nonnegative. This combines with
+Section~\ref{rows} for $n\ge200$.
+
+There is a uniform obstruction at $n=2k+2$ for every $k\ge2$. Take
+$\la=(k+2,1^k)$ and $\mu=(2^3,1^{2k-4})$. The hook character on the
+class with $j$ transpositions is
+$[z^k](1+z)^{2k+1-j}(1-z)^j$ by exterior powers of the standard
+representation. For $j=1,2,3$ the coefficients are respectively
+$C_k,-C_k,-6C_{k-1}/(k+1)$, where $C_i=\binom{2i}{i}/(i+1)$.
+Thus $S_\la(\mu)<d_\la$. It remains interesting whether the strict
+identity minimum always starts at $2k+3$ for larger $k$.
+
+\section{Verification and limits}\label{numbers}
+The following bounds describe the finite comparisons underlying
+the estimates. The scripts use rational upper or lower bounds
+throughout, with decimal output for inspection only.
+\begin{itemize}
+\item In \texttt{exact.py}, $q=177/200$. Up to $j=500$ the product
+and two sums in Section~\ref{small} are bounded by upward rounding
+to multiples of $10^{-18}$. For the tails use $1-q^j\ge1-q^{501}$
+and the differentiated geometric series. For the product use
+$\prod(1-u_i)\ge1-\sum u_i$. This gives
+$Z<11233$, $A<98.47$, $B<1704$ and $15Z(A^2+B)/10^{10}<0.193$.
+The exponential upper bounds use degree sixteen followed by
+a geometric majorant for the remainder.
+\item For $P(0.986)$ round square roots up to multiples of $10^{-6}$.
+Through $\ell=1000$ the product is bounded above by a lower
+Taylor estimate for $e^{549}$. For the remaining logarithm use
+$\log(1+x)\le x$, $\sqrt\ell\le\ell$ and a geometric tail with
+denominator $(1-z^{1001})^2$. This adds less than $0.077$.
+\item For the strip bounds, \texttt{strips.py} retains the first three
+product factors in $W$ and bounds the remaining product by
+$(1-z^4/(5(1-z)))^{-1}$. The separate \texttt{strict.py}
+replay for $2\le k\le4$ covers $20\,426$ valid pairs through
+$n=2047$. It uses the earlier character-polynomial code.
+These ranges overlap and their counts should not be added.
+\end{itemize}
+
+\paragraph{Status.}
+This preprint presents a proposed proof. It has not been endorsed by the
+authors of any cited work. The Lean file proves the shuffled-sign
+recurrence, some growth and parameter inequalities, and scalar
+implications for the error margins. It does not formalize the full
+character theory, the comparison sums, or Theorem~\ref{main}.
+We would particularly welcome scrutiny of the collision and support
+bounds, the simultaneous restriction in Lemma~\ref{sign}, and the
+use of the marked-cycle estimates at different shifted arguments.
+
+\paragraph{Attribution.}
+Alp Albayrak directed this research. AI systems contributed substantially
+to the mathematical arguments, computation, writing and internal
+checks. We thank Lijie Yang for identifying the issue in the proof of
+Proposition 3.5 in the earlier long-column work and for suggesting
+the correction used in version 2.0.1. That exchange concerned the
+earlier paper.
+
+\begin{thebibliography}{9}
+\bibitem{A} A. Albayrak, \emph{Effective long-column strips for
+Sundaram's conjecture}, version 2.0.1, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25682210}{Zenodo 25682210}.
+\bibitem{FL} S. Fomin and N. Lulov,
+\href{https://www.mathnet.ru/eng/znsl4388}{\emph{On the number of rim
+hook tableaux}}, Zap. Nauchn. Sem. POMI 223 (1995), 219--226.
+\bibitem{JM} A. Savage,
+\href{https://alistairsavage.ca/mat5145/notes/MAT5145-Modern_group_theory.pdf}{\emph{Modern group theory}}, Section 3.4.4.
+\bibitem{S} S. Sundaram,
+\href{https://arxiv.org/abs/1808.01416}{\emph{On a positivity conjecture
+in the character table of $S_n$}}, Electron. J. Combin. 26 (2019), P1.1.
+\bibitem{Y} L. Yang,
+\href{https://arxiv.org/abs/2612.28218}{\emph{An asymptotic form of
+Sundaram's conjecture}}, arXiv:2612.28218v1, December 2026.
+\end{thebibliography}
+\end{document}

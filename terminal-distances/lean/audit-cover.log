@@ -1,0 +1,53 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN CentersFour
+cfa73dc67b4c91eb500c2c676e77b217efd5b86aede0b268494255f46c5d50ef  CentersFour.lean
+'Centers.Four.small_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Four.forced_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Four.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersFour
+PASS CentersFour
+BEGIN CentersFourClass
+00cad5f7e2bf3b4385004876e0b62d454dd0eef8690bf8db1a9d162b58c5a3e4  CentersFourClass.lean
+'Centers.Four.classify_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersFourClass
+PASS CentersFourClass
+BEGIN CentersCoverBase
+2e57b15107413a8427c8fa5cc9d0236f5715185783bf1f2adcde0233747bfcad  CentersCoverBase.lean
+'Centers.Cover.peak_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.uncovered_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersCoverBase
+PASS CentersCoverBase
+BEGIN CentersCoverBall
+158e15fe65c919eec85b0df3f81a1ec1346d50646d07eb9c837eca49cbcf5c9b  CentersCoverBall.lean
+'Centers.Cover.score_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.ball_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.local_peak_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersCoverBall
+PASS CentersCoverBall
+BEGIN CentersCoverAverage
+b4fcea78b6285bfd751215b5b4aa5f8bcc3632812fdecc8bcb144891e46c8374  CentersCoverAverage.lean
+'Centers.Cover.local_peak_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.five_or_more_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.perimeter_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.average_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.five_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersCoverAverage
+PASS CentersCoverAverage
+BEGIN CentersCoverFour
+8c1c8dafb4aaf5f03597d0d29d899f85bc7e471fad90303b422624474bd008b6  CentersCoverFour.lean
+'Centers.Cover.four_peak_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.four_peak_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.Cover.four_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersCoverFour
+PASS CentersCoverFour
+BEGIN CentersFourFinal
+ea0a532a636b30933949a8755f7cc2651f1551cb6f080132966e42105bf51d8b  CentersFourFinal.lean
+'Centers.four_peak_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersFourFinal
+PASS CentersFourFinal
+BEGIN CentersFourMean
+7e42f8daca4949ee75e7de15a35a9811a834b3236d652441c1d6982cc611d9fa  CentersFourMean.lean
+'Centers.four_peak_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CentersFourMean
+PASS CentersFourMean

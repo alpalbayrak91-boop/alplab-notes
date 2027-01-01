@@ -1,0 +1,31 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN TreeSpare
+fb27fdfb12138f56d60e0b284911033c1b47bb3de5332aac4caceb8b1647523b  TreeSpare.lean
+replaying TreeSpare
+PASS TreeSpare
+BEGIN TreeBags
+4f1536145190fc02a7ca06e4c09d35ff3f94b0aac60355a2293f80d5f4f4d1a1  TreeBags.lean
+replaying TreeBags
+PASS TreeBags
+BEGIN TreePair
+9a049f329a0b0c47418174138f0780ad095c24aeab99d478ea7df918e5b67a45  TreePair.lean
+'Terminals.Tree.pair_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TreePair
+PASS TreePair
+BEGIN TreeMain
+fff00ce5a7ab2b72d58d1ded071d6f7ea362483c700d2e288a7549c69e3aa332  TreeMain.lean
+'Terminals.Tree.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.Tree.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TreeMain
+PASS TreeMain
+BEGIN BudgetExact
+c3132f64c87a059cfb0108eff66790787c5d958d40baee3e4ee87107d056bca5  BudgetExact.lean
+'Terminals.STBudget.row_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.coverMin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.balanced_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.maximal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminals.STBudget.offdiag_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BudgetExact
+PASS BudgetExact

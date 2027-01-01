@@ -1,0 +1,15 @@
+mathlib 6ebcce37335bcb6bca64596e5d57bb3035648030
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BEGIN LeafPair
+fc20a9864c7435de1b655a77b812841721a6d959abb63da3acf06e9293a3ce6b  LeafPair.lean
+'Centers.leaf_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.two_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LeafPair
+PASS LeafPair
+BEGIN LeafArith
+440c6131dfd81808c1a2c21fe50752c4d20699849ffcd2b3c905de3c237b3cb5  LeafArith.lean
+'Centers.leaf_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.leaf_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centers.leaf_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LeafArith
+PASS LeafArith
