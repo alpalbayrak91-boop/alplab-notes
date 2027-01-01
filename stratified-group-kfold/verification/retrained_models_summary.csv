@@ -1,0 +1,17 @@
+study_id,scope_note,model_name,metric_name,score_172,sd_172,score_180,sd_180,delta_pp,auxiliary_metric_delta_pp,auxiliary_metric
+3d_taste_pred,Binary scaffold 5-fold (N=2157; G=1057; seed=59),Random Forest (Morgan FP),OOF Accuracy,0.8795,0.0509,0.8771,0.0626,-0.24,-0.28,OOF F1
+3d_taste_pred,Triclass scaffold 5-fold (N=2359; G=1118; seed=52),Random Forest (Morgan FP),OOF Accuracy,0.8109,0.0548,0.8042,0.0467,-0.67,+0.73,OOF F1
+soniva_unattributed,Speaker-grouped 5-fold (N=6383; G=602; seed=42),Random Forest,5-fold Mean Accuracy,0.8688,0.0241,0.8671,0.0147,-0.17,+0.36,Macro-F1
+soniva_unattributed,Speaker-grouped 5-fold (N=6383; G=602; seed=42),SVM,5-fold Mean Accuracy,0.8721,0.0259,0.8604,0.0332,-1.17,-0.88,Macro-F1
+sln_ml,Secondary 20x5 sensitivity (primary Nested LOOCV unaffected),Random Forest,Mean ROC-AUC (99 vs 100 folds),0.6731,0.1909,0.6759,0.1627,+0.28,,not tabulated
+sln_ml,Secondary 20x5 sensitivity (primary Nested LOOCV unaffected),XGBoost,Mean ROC-AUC (99 vs 100 folds),0.6492,0.1769,0.6445,0.1679,-0.47,,not tabulated
+sln_ml,Secondary 20x5 sensitivity (primary Nested LOOCV unaffected),SVM (RBF),Mean ROC-AUC (99 vs 100 folds),0.5444,0.1843,0.5125,0.1566,-3.19,,not tabulated
+sln_ml,Secondary 20x5 sensitivity (primary Nested LOOCV unaffected),Logistic Regression,Mean ROC-AUC (99 vs 100 folds),0.5616,0.2135,0.4950,0.1951,-6.65,,not tabulated
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),Naive Bayes,Fold-Mean Macro-F1,0.3024,0.0341,0.3314,0.0617,+2.90,+1.38,pooled OOF Macro-F1
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),Logistic Regression,Fold-Mean Macro-F1,0.2873,0.0485,0.3257,0.0882,+3.84,+3.09,pooled OOF Macro-F1
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),SVM (RBF),Fold-Mean Macro-F1,0.3201,0.0683,0.3515,0.0415,+3.14,+1.70,pooled OOF Macro-F1
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),KNN,Fold-Mean Macro-F1,0.2867,0.0299,0.2952,0.0269,+0.85,-0.27,pooled OOF Macro-F1
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),Decision Tree,Fold-Mean Macro-F1,0.2907,0.0364,0.3183,0.0524,+2.77,+2.06,pooled OOF Macro-F1
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),MLP,Fold-Mean Macro-F1,0.2998,0.0459,0.3273,0.0412,+2.75,+2.87,pooled OOF Macro-F1
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),Random Forest,Fold-Mean Macro-F1,0.2640,0.0370,0.2641,0.0377,+0.01,+0.50,pooled OOF Macro-F1
+respiratory_v1,Abandoned V1 5-fold SGKF (Table A2; NOT published Table 6),XGBoost,Fold-Mean Macro-F1,0.3020,0.0492,0.3411,0.0363,+3.91,+2.27,pooled OOF Macro-F1

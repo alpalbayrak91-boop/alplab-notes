@@ -1,0 +1,56 @@
+{
+  "trials": 500,
+  "versions": {
+    "1.7.2": {
+      "sklearn": "1.7.2",
+      "python": "3.11.2",
+      "numpy": "2.4.6",
+      "seed_170_fold_vector": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        2
+      ],
+      "native_matches_180": 0,
+      "backport_matches_180": 500,
+      "simulation_matches_172": 500,
+      "native_aggregate_sha256": "2a12447d8401f96f551b8bc24a1e1069321eae8d57fade832a19cc731412ad8a"
+    },
+    "1.8.0": {
+      "sklearn": "1.8.0",
+      "python": "3.11.2",
+      "numpy": "2.4.6",
+      "seed_170_fold_vector": [
+        0,
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "native_matches_180": 500,
+      "backport_matches_180": 500,
+      "simulation_matches_172": 500,
+      "native_aggregate_sha256": "c22b9e2f27ce03189013d6abc7eda63b6ac4a9fb26944e8694ade2099fab3b89"
+    },
+    "1.9.1": {
+      "sklearn": "1.9.1",
+      "python": "3.11.2",
+      "numpy": "2.4.6",
+      "seed_170_fold_vector": [
+        0,
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "native_matches_180": 500,
+      "backport_matches_180": 500,
+      "simulation_matches_172": 500,
+      "native_aggregate_sha256": "c22b9e2f27ce03189013d6abc7eda63b6ac4a9fb26944e8694ade2099fab3b89"
+    }
+  }
+}

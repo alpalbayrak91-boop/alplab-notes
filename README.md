@@ -4,6 +4,7 @@ Technical notes, formal verification artifacts, experimental protocols, datasets
 
 | Title | Result | Status |
 |---|---|---|
+| [Correction to the StratifiedGroupKFold audit](stratified-group-kfold/) | A corrected split can exceed a sampled maximum. Two six-group counterchecks, three runtime versions and a narrower interpretation of the model comparisons. | Methods correction v1.0.1 |
 | [An explicit threshold for Sundaram’s conjecture](sundaram-effective-strips/threshold/) | Proposed threshold n ≥ 10¹⁰, strict minima on long rows, exact numerical checks and eight Lean lemmas. | Preprint for review |
 | [Sharp terminal distance bounds](terminal-distances/) | Arbitrary pair demands, equality profiles, sharp stability and peak bounds with a 75-module Lean development. | Preprint for review |
 | [Self-monitoring backfire](elster-wuwei-lqg/) | Stochastic control model, delay and first-passage analysis, Python checks and Lean lemmas. | Technical note v1.0.2 |

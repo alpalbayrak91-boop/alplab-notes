@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\Urlmuskip=0mu plus 2mu\relax
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{gray!70!black}\itshape,
+  stringstyle=\color{green!45!black},
+  frame=single,
+  framesep=4pt,
+  rulecolor=\color{black!25},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+
+\definecolor{ink}{HTML}{153654}
+\definecolor{teal}{HTML}{086864}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\sffamily\color{ink}}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\hypersetup{pdftitle={What Fold Assignments Can Reveal About StratifiedGroupKFold},colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink} GROUPED CROSS-VALIDATION}
+\fancyhead[R]{\footnotesize\sffamily\color{ink} METHODS NOTE\quad /\quad 1 JANUARY 2027}
+\fancyfoot[L]{\small\sffamily\color{teal}What Fold Assignments Can Reveal About StratifiedGroupKFold}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\setlength{\footskip}{25pt}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\title{\textbf{\sffamily\color{ink}What Fold Assignments Can Reveal\\About StratifiedGroupKFold}}
+\author{Alp Albayrak\\
+\small Independent Researcher, Istanbul, T\"{u}rkiye \quad|\quad ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{1 January 2027 \quad $\cdot$ \quad Version 1.0.1}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Can the folds saved by a machine-learning study identify which implementation made them?
+We study a shuffle defect corrected in scikit-learn 1.8.0. The defect preserves group separation while it can change class balance. We derive the probability that the legacy and corrected mappings agree when all group priorities are distinct. With tied priorities, exhaustive enumeration on six groups shows that both mappings can produce nine of the same labelled fold assignments. A corrected split at seed 170 exceeds the maximum class spread found at seeds 0 through 99. In this example, the legacy mapping cannot produce that partition under \emph{any} group ordering. We give a procedure for checking candidate mappings and test an inverse-permutation adaptation on 500 synthetic inputs across three installed versions. Archived results from four datasets illustrate why model comparisons require separate interpretation.
+\end{abstract}
+
+\section{A shuffled table and two ways to read it}
+
+A grouped split keeps all observations of an entity together. Stratification has a separate goal, to keep the mix of classes similar across folds. A defect in the mapping between group identifiers and shuffled counts affected the second goal. The scikit-learn developers documented and fixed the implementation in pull request 32540, released in version 1.8.0 \cite{fix,release}. Here we ask what evidence remains when an archive contains the folds but lacks the exact runtime.
+
+Let \(M\) have one row per group in canonical identifier order, with \(M_{gc}\) observations of class \(c\) in group \(g\). Let \(G\) be the number of groups and \(K\) the number of folds. A permutation \(\pi\) puts the row of original group \(\pi(j)\) at position \(j\). Denote by \(a_j\) the fold the greedy routine assigns to position \(j\) of this shuffled table. For group \(g\), the two mappings give
+\[
+    L_g=a_g,\qquad C_g=a_{\pi^{-1}(g)}.
+\]
+The legacy rule \(L\) reads the position directly. The corrected rule \(C\) first finds where the group's row moved. Both assign a single fold to each group. When test observations are those of one fold and training observations form its complement, the group identifiers are disjoint by construction. This argument assumes that each identifier denotes a single entity consistently. It says nothing about duplicated entities under different identifiers or information passed through preprocessing.
+
+\key{Why the distinction matters.} In the 18-row example of issue 32478 \cite{issue}, a replay at seed 42 gives positive fractions of approximately \((0.667,0.250,0.286)\) under \(L\) and \((0.333,0.333,0.333)\) under \(C\). Both splits pass a train--test group-overlap check. An overlap check alone misses the imbalance.
+
+\newpage
+\section{When exact agreement is ambiguous}
+
+The solver sorts group rows in decreasing order of their within-row standard deviations, using the shuffled order to break ties. The greedy score depends on the current fold totals, class totals and candidate count row. For this analysis, fix the input table, canonical order, solver, numerical conventions and deterministic resolution of equal fold scores. Fold labels are retained unless stated otherwise.
+
+\key{Proposition.} If the group priorities are all distinct and \(n_k\) groups enter fold \(k\) under the corrected mapping, then for a uniformly random permutation of the \(G\) groups,
+\[
+  \Pr(L=C)=\frac{\prod_{k=1}^{K}n_k!}{G!}.
+\]
+Here \(n_k\) counts groups, even if their sample sizes differ.
+
+\textit{Proof.} Distinct priorities force the same sequence of original count rows into the solver for every initial permutation. Induction over the greedy steps therefore fixes the assignment \(C\). Position \(j\) receives fold \(C_{\pi(j)}\), so \(L_j=C_{\pi(j)}\). For equality, every original group must map to another group of its own fold. Permutations within the \(K\) fold classes can be chosen independently in \(\prod_k n_k!\) ways. Divide by \(G!\). \hfill\(\square\)
+
+For the binary rows \((1,1),(2,1),(3,1),(4,1),(1,5),(6,1)\) and \(K=3\), the absolute class-count differences are \(0,1,2,3,4,5\). The corrected fold vector is \((0,2,1,2,1,0)\). The match probability over all orders is \(2!^3/6!=1/90\). This probability assumes uniform orders. It does not assign probabilities to software versions or to a particular set of integer seeds.
+
+\section{A corrected partition outside a sampled reference}
+
+Consider a second binary table with \(K=3\). All priorities are equal. Each column below represents a group in canonical order, with 30 observations in total.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Group & 0&1&2&3&4&5\\
+\midrule
+Class 0 & 2&2&5&4&3&3\\
+Class 1 & 0&0&3&2&1&5\\
+Corrected fold at seed 170 & 0&0&2&2&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For nonempty folds let \(p_{kc}\) denote the fraction of class \(c\) in fold \(k\). Define the maximum within-class spread in percentage points by
+\[
+  D=100\max_c\left(\max_k p_{kc}-\min_k p_{kc}\right).
+\]
+On the corrected mapping, seeds 0 through 99 give a maximum \(D=100(23/56)\approx41.0714\). Fifty permutations of input rows at seed 42 add no new group orders, because the canonical count table is unchanged. At seed 170 the fold counts are \((7,1),(3,5),(9,5)\), giving \(D=100(5/8-1/8)=50\).
+
+\key{A screening flag can point in the wrong direction.} The seed-170 partition lies outside the sampled reference. Exhaustive enumeration on the next page shows that only the corrected mapping can produce it under the two specified mechanisms.
+
+\newpage
+\section{Exhaustive checks and actual software versions}
+
+For each table we evaluated all \(6!=720\) orderings of the six group identities. For each order we built a sample table with consecutive group labels in that order, ran the unshuffled solver once, and read its labels using each of the two mappings. This evaluates the full permutation space, including orders that may be rare or absent among a selected set of seeds. The solver was scikit-learn 1.9.1. We also checked the mappings against native software below.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Quantity} & \textbf{Distinct priorities} & \textbf{Tied priorities}\\
+\midrule
+Distinct labelled assignments under \(L\) & 90 & 35\\
+Distinct labelled assignments under \(C\) & 1 & 152\\
+Assignments in both sets & 1 & 9\\
+Orders for which \(L=C\) at the same order & 8 & 9\\
+\midrule
+Distinct partitions under \(L\), ignoring labels & 15 & 27\\
+Distinct partitions under \(C\), ignoring labels & 1 & 26\\
+Partitions in both sets & 1 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An assignment in both sets may arise from different underlying group orders. Counting shared outputs answers a different question from counting orders that give identical assignments. In the tied case, 57 of the 720 corrected orders produced a vector also attainable under the legacy rule. Four corrected orders gave the exact seed-170 vector. No legacy order produced even its unlabelled partition. Twelve corrected orders exceeded the finite spread reference, so \(12/720\) describes this table and reference only. The example was selected to demonstrate failure. It gives no estimate of the frequency of false alarms in practice.
+
+\key{Independent runtime comparison.} We generated 500 synthetic classification problems using a fixed NumPy random stream, varying the number of classes (2, 3 or 5), folds (2, 3, 4, 5 or 10), group sizes, and integer or string identifiers. One input in four had one row per group by design. We evaluated identical inputs in separate Python processes using three scikit-learn versions. Ordered train and test indices, including their lengths, were compared via SHA-256 fingerprints. All runs used Python 3.11.2 and NumPy 2.4.6.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Matching trials out of 500} & \textbf{1.7.2} & \textbf{1.8.0} & \textbf{1.9.1}\\
+\midrule
+Native shuffle versus native 1.8.0 & 0 & 500 & 500\\
+Inverse remapping versus native 1.8.0 & 500 & 500 & 500\\
+Legacy simulation versus native 1.7.2 & 500 & 500 & 500\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The native 1.7.2 fold vector at seed 170 was \((0,1,2,0,0,2)\). Native 1.8.0 and 1.9.1 both gave the corrected vector above. Both mappings give \(D=50\) at this seed, even though the partitions differ. Across the synthetic trials no group identifier crossed the training and test sets. The absence of an exact native match between 1.7.2 and 1.8.0 in this sample is consistent with the possibility of agreement demonstrated by the exhaustive designs.
+
+\newpage
+\section{What archived comparison scores can support}
+
+The companion tables summarize an earlier audit. Its screening log reported 13 executions, including two sample-data runs absent from the archive. The available table covers 11 repositories, ten comparisons on full inputs and one corrected control. We can check the stored overlap counts for those 11 only. Six rows document comparisons, three describe limited or secondary evidence, one has unknown split provenance and one is the control. These categories describe the available records. They do not establish the runtime of a published study.
+
+The archived model table contains 16 comparisons on four datasets. Identifiers, source references and revision hashes are given in the companion repository table. We report the displayed changes from 1.7.2 to 1.8.0 in percentage points. Rounding precludes interpreting these differences as changes reconstructed from raw correct counts. All reported differences agree with the rounded score columns to within 0.01 point. The distributed scripts check the summary arithmetic. They do not retrain these models or reproduce the original data pipelines.
+
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Comparison} & \textbf{Metric} & \textbf{Rows} & \textbf{Range (pp)}\\
+\midrule
+Scaffold grouping, two tasks & Pooled accuracy & 2 & $-0.67$ to $-0.24$\\
+Speaker grouping & Mean fold accuracy & 2 & $-1.17$ to $-0.17$\\
+Secondary repeated split & Mean ROC AUC & 4 & $-6.65$ to $+0.28$\\
+Superseded five-fold design & Mean fold macro-F1 & 8 & $+0.01$ to $+3.91$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All eight rows in the last comparison increased on the same split change. These models share observations and folds. The eight directions are descriptive. A sign test assuming eight independent replications lacks justification. When predictions are pooled across held-out folds, the changes range from \(-0.27\) to \(+3.09\) points. One direction reverses. Mean fold macro-F1 and pooled macro-F1 weight the predictions differently, particularly when a class is missing in a fold.
+
+The last row concerns a superseded appendix split. The final primary evaluation used a different procedure. The four AUC comparisons concern a secondary analysis with 99 versus 100 evaluable folds. The missing fold complicates paired comparisons. None of these summaries alone supports a claim of error by the investigators or a change to their primary findings.
+
+\section{A practical decision procedure}
+
+\key{First, fix the inputs.} Preserve the exact group encoding, class labels, row identifiers, fold labels, seed or random state, and library versions. For each candidate mechanism, compare stored test-group sets before comparing prediction scores. If fold names were reassigned, compare partitions up to relabelling. A mismatch rejects only the specified input and mechanism combination.
+
+\key{Next, separate plausibility from identification.} A finite-seed maximum is a screening statistic. A version pin strengthens the record, but a runtime log is better evidence of what executed. Rounded metrics can have multiple denominators. For example, true positives, positives, true negatives and negatives equal to \((1,2,3,4)\) or \((2,4,6,8)\) give exactly the same sensitivity, specificity and accuracy. A denominator inference requires separate size constraints and a uniqueness check.
+
+\newpage
+\section{Replaying corrected splits in a legacy installation}
+
+The adaptation assigns group \(g\) the integer identifier \(\pi^{-1}(g)\). When an unshuffled splitter sorts these new identifiers, its count table has row \(M_{\pi(j)}\) at position \(j\). It therefore sees the same rows as the corrected shuffled routine. The correspondence requires matching canonicalization, random-number generation, priority ordering, greedy score and tie-breaking conventions. Changing any of these warrants a new comparison.
+
+\begin{lstlisting}
+import numpy as np
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.utils import check_random_state
+
+def corrected_split(X, y, groups, k, seed):
+    ids, g = np.unique(groups, return_inverse=True)
+    if not 2 <= k <= len(ids):
+        raise ValueError("Require 2 <= k <= number of groups")
+    order = check_random_state(seed).permutation(len(ids))
+    inverse = np.empty_like(order)
+    inverse[order] = np.arange(len(ids))
+    cv = StratifiedGroupKFold(k, shuffle=False)
+    return cv.split(X, y, inverse[g])
+\end{lstlisting}
+
+Use an integer seed and a one-dimensional array of valid sortable group identifiers. Verify group disjointness, nonempty test folds, and class support for the chosen metric after splitting. When replicating an existing comparison, preserve the historical partition and report the corrected run separately. The adaptation is useful for environments that must retain an older estimator implementation. It cannot repair a misidentified group or recover an undocumented preprocessing step.
+
+\section*{Correction to version 1.0.0}
+The earlier note (\href{https://doi.org/10.5281/zenodo.25863210}{Zenodo 25863210}) overstated what can be inferred from a finite seed sweep and from rounded metrics. We withdraw its seed-invariant detection claim and the independence-based significance interpretation of the eight comparisons sharing a split. The original shuffle-mapping issue remains. This revision explains what can be checked directly.
+
+\section*{Materials, scope and disclosure}
+
+The archive contains the complete synthetic experiments, tabulated observational comparisons, code, environment details and reference outputs. The executable tests require no network access once dependencies are installed. The two six-group designs and the 500 synthetic trials are reproducible without third-party datasets. The archive does not include raw external datasets or underlying training logs. The code uses the MIT license. Text and summary tables use CC BY 4.0.
+
+Large language models assisted with screening, code development, numerical checks and writing. The contribution here is the mapping analysis, explicit identification limits, and reproducible tests. The software defect and its correction are credited to the upstream project.
+
+\begin{thebibliography}{9}\small
+\bibitem{fix} P. Folch and scikit-learn contributors. Correction to shuffled stratified group splitting. Pull request 32540, 2025. \url{https://github.com/scikit-learn/scikit-learn/pull/32540}
+\bibitem{release} Scikit-learn contributors. Release notes for version 1.8, model selection. \url{https://scikit-learn.org/stable/whats_new/v1.8.html}
+\bibitem{issue} Scikit-learn issue 32478. Reproducible example of stratification loss with shuffling, 2025. \url{https://github.com/scikit-learn/scikit-learn/issues/32478}
+\end{thebibliography}
+\end{document}

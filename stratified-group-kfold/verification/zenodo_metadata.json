@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "What Fold Assignments Can Reveal About StratifiedGroupKFold",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "publication_date": "2027-01-01",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Türkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "<p>Correction to https://doi.org/10.5281/zenodo.25863210. This version withdraws the seed-invariant detection claim and the independence-based significance interpretation of eight comparisons on a shared split.</p><p>Can saved cross-validation folds identify the implementation that created them? We derive an exact agreement probability when group priorities are distinct. With tied priorities, a corrected split exceeds a 100-seed spread reference and lies outside the legacy support even after fold relabelling. The six-group examples enumerate all 720 orders for each design.</p><p>We compare 500 synthetic inputs across scikit-learn 1.7.2, 1.8.0 and 1.9.1. The inverse-permutation adaptation matches native 1.8.0 on all 500 in each environment. Eleven archived repository summaries and 16 model comparisons on four datasets are descriptive. Their raw data and training logs are outside this package.</p><p>Large language models assisted with screening, implementation, numerical checks and writing. Code is MIT licensed. Text and tables are CC BY 4.0.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "version": "1.0.1",
+    "keywords": [
+      "scikit-learn",
+      "StratifiedGroupKFold",
+      "grouped cross-validation",
+      "reproducibility",
+      "permutation enumeration",
+      "identifiability"
+    ]
+  }
+}

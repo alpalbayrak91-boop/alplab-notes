@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: Please cite the methods note if you use these examples or software.
+title: What Fold Assignments Can Reveal About StratifiedGroupKFold
+version: 1.0.1
+date-released: '2027-01-01'
+authors:
+- family-names: Albayrak
+  given-names: Alp
+  orcid: https://orcid.org/0009-0008-9737-4477
+  affiliation: Independent Researcher, Istanbul, Türkiye
+license:
+- CC-BY-4.0
+- MIT
+keywords:
+- scikit-learn
+- StratifiedGroupKFold
+- grouped cross-validation
+- reproducibility
+- permutation enumeration
+- identifiability
