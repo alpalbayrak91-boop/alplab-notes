@@ -1,0 +1,54 @@
+name: Verify Paperless Lean 4 Cores (v1.0.0)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "paperless-lean4-cores-v1/**"
+      - ".github/workflows/verify-paperless-lean4-cores-v1.yml"
+  pull_request:
+    paths:
+      - "paperless-lean4-cores-v1/**"
+      - ".github/workflows/verify-paperless-lean4-cores-v1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-paperless-lean4-cores:
+    name: SHA-256 + Python -B/-O Audit + Pure-Init Lean 4.37.1 (21 Cores)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify frozen v1.0.0 SHA-256 manifest and file count
+        working-directory: paperless-lean4-cores-v1
+        run: |
+          python3 -B -O -W error -c "import hashlib, pathlib, sys; d = hashlib.sha256(pathlib.Path('SHA256SUMS.txt').read_bytes()).hexdigest(); sys.exit(0 if d == '6593c45531f07cea32ee0d22a275bc2ecd43a5c829ec7f39ae17971adec0f953' else 1)"
+          sha256sum -c SHA256SUMS.txt
+          test "$(find . -type f | wc -l)" -eq 25
+
+      - name: Run Gate-0/1/2 auditor and unit tests (-B and -B -O -W error)
+        working-directory: paperless-lean4-cores-v1
+        run: |
+          python3 -B -W error -m unittest discover -s . -p "test_*.py" -v
+          python3 -B -O -W error -m unittest discover -s . -p "test_*.py" -v
+          python3 -B -O -W error audit_paperless_lean_cores.py --cores-dir cores > /tmp/paperless_audit.json
+
+      - name: Install Lean 4 (v4.37.1) and type-check all 21 zero-import Pure-Init cores
+        working-directory: paperless-lean4-cores-v1
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          ~/.elan/bin/lean --version
+          for f in cores/*.lean; do
+            echo "Checking $f"
+            ~/.elan/bin/lean "$f"
+          done
